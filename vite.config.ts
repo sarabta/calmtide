@@ -1,0 +1,102 @@
+import react from '@vitejs/plugin-react';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
+
+/**
+ * Two builds from one codebase:
+ *   vite build              → dist/      loaded by Electron from file://
+ *   vite build --mode web   → dist-web/  a static, installable, offline-capable site
+ */
+
+const SITE = 'https://calmtide.org/';
+const DESCRIPTION =
+  'Slow left-right stimulation, calming imagery, paced breathing and grounding to ease anxiety. Free, private, works offline. Not a substitute for therapy.';
+
+// No network access for the page itself. The web build additionally allows its own offline worker and manifest.
+const csp = (web: boolean) =>
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; " +
+  "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" +
+  (web ? "; worker-src 'self'; manifest-src 'self'" : '');
+
+const WEB_HEAD = `
+    <meta name="description" content="${DESCRIPTION}" />
+    <meta name="theme-color" content="#10151c" />
+    <link rel="canonical" href="${SITE}" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${SITE}" />
+    <meta property="og:title" content="Calmtide" />
+    <meta property="og:description" content="${DESCRIPTION}" />
+    <meta property="og:image" content="${SITE}og.png" />
+    <meta name="twitter:card" content="summary_large_image" />`;
+
+const NOSCRIPT = `
+    <noscript>
+      <div style="max-width:640px;margin:48px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#e6ecf2">
+        <h1>Calmtide</h1>
+        <p>${DESCRIPTION}</p>
+        <p>Calmtide runs entirely in your browser and needs JavaScript switched on.</p>
+      </div>
+    </noscript>`;
+
+function htmlPlugin(web: boolean, build: boolean): Plugin {
+  return {
+    name: 'calmtide-html',
+    transformIndexHtml: (html) =>
+      html
+        // The strict policy is left out of the dev server, where hot reload needs inline scripts and a websocket.
+        .replace('<!-- csp -->', build ? `<meta http-equiv="Content-Security-Policy" content="${csp(web)}" />` : '')
+        .replace('<!-- head -->', web ? WEB_HEAD.trim() : '')
+        .replace('<!-- noscript -->', web ? NOSCRIPT.trim() : '')
+        .replace('<title>Calmtide</title>', web ? '<title>Calmtide · Calming exercises for anxiety</title>' : '<title>Calmtide</title>'),
+  };
+}
+
+/** Writes sw.js with the exact list of built files, so the site keeps working with no connection. */
+function offlineWorker(outDir: string): Plugin {
+  const skip = new Set(['sw.js', '.htaccess', '_headers', 'robots.txt', 'og.png']);
+  const walk = (dir: string, base = ''): string[] =>
+    readdirSync(dir).flatMap((name) => {
+      const rel = base ? `${base}/${name}` : name;
+      return statSync(path.join(dir, name)).isDirectory() ? walk(path.join(dir, name), rel) : [rel];
+    });
+  return {
+    name: 'calmtide-offline-worker',
+    apply: 'build',
+    closeBundle() {
+      const files = walk(outDir).filter((f) => !skip.has(f)).sort();
+      const hash = createHash('sha256');
+      for (const f of files) hash.update(f).update(readFileSync(path.join(outDir, f)));
+      const version = hash.digest('hex').slice(0, 12);
+      const assets = ['./', ...files.map((f) => `./${f}`)];
+      const template = readFileSync('web/sw.template.js', 'utf8');
+      writeFileSync(
+        path.join(outDir, 'sw.js'),
+        template.replace('__VERSION__', version).replace('__ASSETS__', JSON.stringify(assets, null, 2)),
+      );
+    },
+  };
+}
+
+export default defineConfig(({ mode, command }) => {
+  const web = mode === 'web';
+  const outDir = web ? 'dist-web' : 'dist';
+  return {
+    // Relative asset paths: the desktop build is loaded from file://, and the web build can sit in any folder.
+    base: './',
+    publicDir: web ? 'web/public' : false,
+    plugins: [react(), htmlPlugin(web, command === 'build'), ...(web ? [offlineWorker(outDir)] : [])],
+    build: { outDir, emptyOutDir: true, target: web ? 'es2022' : 'chrome140' },
+    server: { port: 5173, strictPort: true },
+    preview: { port: 4173, strictPort: true },
+    test: { include: ['tests/**/*.test.ts'], environment: 'node' },
+  };
+});

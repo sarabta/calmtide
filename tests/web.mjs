@@ -1,0 +1,182 @@
+// End-to-end check of the web build (dist-web/), on a desktop and a phone-sized browser.
+//   npm run test:web
+// Set CALMTIDE_SHOTS=<dir> to also save screenshots there.
+import assert from 'node:assert/strict';
+import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+const root = path.resolve('dist-web');
+const shots = process.env.CALMTIDE_SHOTS;
+if (shots) mkdirSync(shots, { recursive: true });
+
+/* ---- a plain static file server, like any web host ---- */
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
+const server = http.createServer((req, res) => {
+  let file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (!file.startsWith(root)) return res.writeHead(403).end();
+  if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  if (!existsSync(file)) return res.writeHead(404).end('not found');
+  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
+  createReadStream(file).pipe(res);
+});
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const base = `http://127.0.0.1:${server.address().port}/`;
+
+const step = (msg) => console.log(`  ✓ ${msg}`);
+const shot = async (page, name) => shots && page.screenshot({ path: path.join(shots, `${name}.png`) });
+const nav = (page, name) => page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name, exact: true });
+const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+const onboard = async (page) => {
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByText('I understand this is a self-care tool').click();
+  await page.getByRole('button', { name: 'Begin' }).click();
+};
+
+const browser = await chromium.launch();
+try {
+  console.log('Calmtide web build');
+
+  /* ================= desktop browser ================= */
+  const desktop = await browser.newContext({ viewport: { width: 1280, height: 820 }, deviceScaleFactor: shots ? 2 : 1 });
+  const page = await desktop.newPage();
+  const external = [];
+  const blocked = [];
+  page.on('request', (r) => !r.url().startsWith(base) && !r.url().startsWith('data:') && external.push(r.url()));
+  page.on('console', (m) => /Content Security Policy/i.test(m.text()) && blocked.push(m.text()));
+  await page.goto(base);
+
+  const head = await page.evaluate(() => ({
+    title: document.title,
+    csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content ?? '',
+    description: document.querySelector('meta[name=description]')?.content ?? '',
+    manifest: document.querySelector('link[rel=manifest]')?.getAttribute('href'),
+    canonical: document.querySelector('link[rel=canonical]')?.href,
+  }));
+  assert.match(head.title, /Calmtide/);
+  assert.match(head.csp, /connect-src 'none'/);
+  assert.ok(head.description.length > 60);
+  assert.equal(head.canonical, 'https://calmtide.org/');
+  step('page has its title, description, canonical address and a strict content policy');
+
+  await page.getByText('Nothing leaves this device.').waitFor();
+  await onboard(page);
+  await nav(page, 'Home').waitFor();
+  await page.getByRole('radio', { name: '3', exact: true }).click();
+  await shot(page, 'web-desktop-home');
+  step('onboarding and home work in a plain browser, with browser wording');
+
+  // The offline worker installs and caches every file.
+  const cached = await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    for (let i = 0; i < 50; i++) {
+      const keys = await caches.keys();
+      if (keys.length) {
+        const entries = await (await caches.open(keys[0])).keys();
+        if (entries.length >= 10) return entries.length;
+      }
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    return 0;
+  });
+  assert.ok(cached >= 10, `expected the app to be cached, found ${cached} files`);
+  step(`offline worker cached ${cached} files`);
+
+  // A stimulation set runs, and a session is saved in the browser.
+  await nav(page, 'Free practice').click();
+  await page.getByRole('button', { name: 'Skip and begin' }).click();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.waitForTimeout(700);
+  assert.equal(await page.getByRole('button', { name: 'Pause' }).count(), 1);
+  await page.getByRole('button', { name: 'End & save' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click();
+  assert.equal(await page.locator('.history tbody tr').count(), 1);
+  step('stimulation runs and the session is saved to browser storage');
+
+  // With the network gone, a reload still gives the full app and the saved data.
+  await page.waitForTimeout(400);
+  await desktop.setOffline(true);
+  await page.reload();
+  await nav(page, 'Progress').click();
+  assert.equal(await page.locator('.history tbody tr').count(), 1);
+  await page.goto(`${base}privacy.html`);
+  await page.getByRole('heading', { name: 'Privacy' }).waitFor();
+  await desktop.setOffline(false);
+  step('works with no connection after the first visit, including the privacy page');
+
+  assert.deepEqual(external, [], 'the site must not contact any other host');
+  assert.deepEqual(blocked, [], 'nothing the app does should trip its own content policy');
+  step('no requests to any other host, and no content-policy violations');
+  await desktop.close();
+
+  /* ================= phone ================= */
+  const phone = await browser.newContext({ ...devices['iPhone 13'] });
+  const m = await phone.newPage();
+  await m.goto(base);
+  assert.ok((await overflow(m)) <= 0, 'onboarding overflows sideways');
+  await shot(m, 'web-phone-welcome');
+  await onboard(m);
+  await m.getByRole('button', { name: 'Menu' }).waitFor();
+  assert.equal(await nav(m, 'Progress').isVisible(), false);
+
+  for (const name of ['Home', 'Exercises', 'Progress', 'Learn & safety', 'Settings']) {
+    await m.getByRole('button', { name: 'Menu' }).click();
+    if (name === 'Exercises') await shot(m, 'web-phone-menu');
+    await nav(m, name).click();
+    await m.waitForTimeout(150);
+    assert.ok((await overflow(m)) <= 0, `${name} overflows sideways on a phone`);
+    assert.equal(await nav(m, name).isVisible(), false, 'menu should close after choosing');
+  }
+  await m.getByRole('button', { name: 'Menu' }).click();
+  await nav(m, 'Home').click();
+  await m.getByRole('radio', { name: '5', exact: true }).click();
+  await shot(m, 'web-phone-home');
+  step('phone layout: menu opens and closes, and no screen scrolls sideways');
+
+  // A guided exercise on the phone, then the window-filling stage with its own Stop button.
+  await m.locator('.suggest .card', { hasText: 'Butterfly hug' }).click();
+  await m.getByRole('button', { name: 'Skip and begin' }).click();
+  assert.ok((await overflow(m)) <= 0, 'exercise text overflows sideways');
+  await m.getByRole('button', { name: 'Continue' }).click();
+  await m.getByRole('button', { name: 'Start' }).click();
+  await m.waitForTimeout(900);
+  assert.ok((await overflow(m)) <= 0, 'stage overflows sideways');
+  await shot(m, 'web-phone-butterfly');
+  await m.getByRole('button', { name: 'Full screen' }).click();
+  const box = await m.locator('.stage').boundingBox();
+  const view = m.viewportSize();
+  assert.ok(box.width >= view.width - 1 && box.height >= view.height - 1, 'stage should fill the window');
+  await m.getByRole('button', { name: 'Stop and ground' }).click();
+  await m.getByRole('heading', { name: 'You stopped. Good call.' }).waitFor();
+  assert.ok((await overflow(m)) <= 0, 'grounding overlay overflows sideways');
+  await shot(m, 'web-phone-ground');
+  await m.getByRole('button', { name: 'I feel steadier' }).click();
+  await m.getByRole('button', { name: 'Save' }).click();
+  await m.getByRole('button', { name: 'Done' }).click();
+  step('guided exercise on a phone: stage fills the window and Stop & ground is reachable inside it');
+  await phone.close();
+
+  /* ================= phone held sideways ================= */
+  const wide = await browser.newContext({ ...devices['iPhone 13 landscape'] });
+  const l = await wide.newPage();
+  await l.goto(base);
+  await onboard(l);
+  await l.getByRole('button', { name: 'Menu' }).click();
+  await nav(l, 'Free practice').click();
+  await l.getByRole('button', { name: 'Skip and begin' }).click();
+  await l.getByRole('button', { name: 'Full screen' }).click();
+  await l.getByRole('button', { name: 'Start' }).click();
+  await l.waitForTimeout(450);
+  await shot(l, 'web-phone-landscape-stage');
+  assert.equal(await l.getByRole('button', { name: 'Stop and ground' }).isVisible(), true);
+  step('sideways phone: the dot has the whole screen to travel');
+  await wide.close();
+
+  console.log('All checks passed.');
+} finally {
+  await browser.close();
+  server.close();
+}

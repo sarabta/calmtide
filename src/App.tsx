@@ -1,0 +1,104 @@
+import { useEffect, useState } from 'react';
+import { Icon } from './components/Icon';
+import { Onboarding } from './components/Onboarding';
+import { useData } from './lib/store';
+import { Exercises, Home } from './views/Home';
+import { Learn } from './views/Learn';
+import { Practice } from './views/Practice';
+import { Progress } from './views/Progress';
+import { Runner } from './views/Runner';
+import { Settings } from './views/Settings';
+
+export type View =
+  | { name: 'home' }
+  | { name: 'exercises' }
+  | { name: 'run'; id: string }
+  | { name: 'free' }
+  | { name: 'clinician' }
+  | { name: 'progress' }
+  | { name: 'learn' }
+  | { name: 'settings' };
+
+export type Go = (view: View) => void;
+
+const NAV: { name: Exclude<View['name'], 'run'>; label: string; icon: string }[] = [
+  { name: 'home', label: 'Home', icon: 'home' },
+  { name: 'exercises', label: 'Exercises', icon: 'grid' },
+  { name: 'free', label: 'Free practice', icon: 'sway' },
+  { name: 'progress', label: 'Progress', icon: 'chart' },
+  { name: 'clinician', label: 'With my therapist', icon: 'pair' },
+  { name: 'learn', label: 'Learn & safety', icon: 'book' },
+  { name: 'settings', label: 'Settings', icon: 'cog' },
+];
+
+export function App() {
+  const data = useData();
+  const [view, setView] = useState<View>({ name: 'home' });
+  const [runKey, setRunKey] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const go: Go = (v) => {
+    setView(v);
+    setRunKey((k) => k + 1);
+    setMenuOpen(false);
+    window.scrollTo(0, 0);
+  };
+
+  // Theme: explicit choice, or follow the operating system.
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: light)');
+    const apply = () => {
+      const theme = data.settings.theme === 'system' ? (media.matches ? 'light' : 'dark') : data.settings.theme;
+      document.documentElement.dataset.theme = theme;
+    };
+    apply();
+    media.addEventListener('change', apply);
+    return () => media.removeEventListener('change', apply);
+  }, [data.settings.theme]);
+
+  if (!data.onboardedAt) return <Onboarding />;
+
+  if (view.name === 'run') return <Runner key={runKey} id={view.id} go={go} />;
+
+  return (
+    <div className={`shell ${menuOpen ? 'menu-open' : ''}`}>
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true" />
+          Calmtide
+        </div>
+        <button className="btn ghost icon" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          <Icon name={menuOpen ? 'x' : 'menu'} size={22} />
+        </button>
+      </header>
+      <nav className="sidebar" aria-label="Main">
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true" />
+          Calmtide
+        </div>
+        {NAV.map((item) => (
+          <button
+            key={item.name}
+            className={`nav-item ${view.name === item.name ? 'on' : ''}`}
+            aria-current={view.name === item.name ? 'page' : undefined}
+            onClick={() => go({ name: item.name } as View)}
+          >
+            <Icon name={item.icon} /> {item.label}
+          </button>
+        ))}
+        <p className="sidebar-foot">
+          <Icon name="lock" size={14} /> Private and offline
+        </p>
+      </nav>
+      <main className="main">
+        {view.name === 'home' && <Home go={go} />}
+        {view.name === 'exercises' && <Exercises go={go} />}
+        {view.name === 'free' && <Practice key={`free-${runKey}`} mode="self" go={go} />}
+        {view.name === 'clinician' && <Practice key={`clin-${runKey}`} mode="clinician" go={go} />}
+        {view.name === 'progress' && <Progress />}
+        {view.name === 'learn' && <Learn />}
+        {view.name === 'settings' && <Settings />}
+      </main>
+    </div>
+  );
+}

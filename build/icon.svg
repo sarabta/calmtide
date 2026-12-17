@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2632"/>
+      <stop offset="1" stop-color="#0d1218"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.36" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#d6f6f1"/>
+      <stop offset="0.5" stop-color="#7fd1c7"/>
+      <stop offset="1" stop-color="#2f7f77"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7fd1c7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7fd1c7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#bg)"/>
+  <path d="M232 560 Q512 720 792 560" fill="none" stroke="#7fd1c7" stroke-opacity="0.35" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="232" cy="560" r="26" fill="#7fd1c7" fill-opacity="0.45"/>
+  <circle cx="792" cy="560" r="26" fill="#7fd1c7" fill-opacity="0.45"/>
+  <circle cx="512" cy="452" r="250" fill="url(#glow)"/>
+  <circle cx="512" cy="452" r="138" fill="url(#orb)"/>
+</svg>
