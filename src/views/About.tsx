@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
+import { GUIDES } from '../../web/guide-list';
 import { bridge } from '../lib/bridge';
 
 const SITE = 'https://calmtide.org';
@@ -204,6 +205,22 @@ export function About({ onStart }: { onStart?: () => void }) {
           </p>
         </div>
       </section>
+
+      {!bridge.isDesktop && (
+        <section className="about-split">
+          <h2>Guides</h2>
+          <ul className="about-guides">
+            {GUIDES.map((g) => (
+              <li key={g.slug}>
+                <a className="link" href={`./${g.slug}/`}>
+                  {g.title}
+                </a>
+                <span>{g.blurb}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {landing && (
         <section className="about-cta">

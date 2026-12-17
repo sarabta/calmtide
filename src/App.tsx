@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './components/Icon';
 import { Onboarding } from './components/Onboarding';
+import { exerciseById } from './content/exercises';
 import { bridge } from './lib/bridge';
 import { useData } from './lib/store';
 import { About } from './views/About';
@@ -24,6 +25,16 @@ export type View =
 
 export type Go = (view: View) => void;
 
+/** Guide pages link straight to an exercise with /?start=<id>; read it once, then tidy the address. */
+function readStart(): View | null {
+  const start = new URLSearchParams(window.location.search).get('start');
+  if (!start) return null;
+  window.history.replaceState(null, '', window.location.pathname);
+  if (start === 'free') return { name: 'free' };
+  return exerciseById(start) ? { name: 'run', id: start } : null;
+}
+const START = readStart();
+
 const NAV: { name: Exclude<View['name'], 'run'>; label: string; icon: string }[] = [
   { name: 'home', label: 'Home', icon: 'home' },
   { name: 'exercises', label: 'Exercises', icon: 'grid' },
@@ -37,10 +48,11 @@ const NAV: { name: Exclude<View['name'], 'run'>; label: string; icon: string }[]
 
 export function App() {
   const data = useData();
-  const [view, setView] = useState<View>({ name: 'home' });
+  const [view, setView] = useState<View>(START ?? { name: 'home' });
   const [runKey, setRunKey] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [entered, setEntered] = useState(false);
+  // Someone arriving from a guide has already read what Calmtide is, so skip the front page for them.
+  const [entered, setEntered] = useState(START !== null);
 
   const go: Go = (v) => {
     setView(v);

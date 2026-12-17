@@ -1870,3 +1870,26 @@ a.link {
     grid-template-columns: 1fr;
   }
 }
+
+.about-guides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
+}
+.about-guides a {
+  display: block;
+  font-size: 17px;
+}
+.about-guides span {
+  display: block;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+@media (max-width: 860px) {
+  .about-guides {
+    grid-template-columns: 1fr;
+  }
+}

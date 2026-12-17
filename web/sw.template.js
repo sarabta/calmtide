@@ -1,17 +1,20 @@
 /* Calmtide offline worker. Generated at build time: do not edit dist-web/sw.js by hand.
  *
- * Every file of the app is cached on first visit, so later visits work with no connection.
- * A new deployment changes VERSION, which installs a fresh cache and drops the old one.
+ * Every file of the site is cached on first visit, so later visits work with no connection.
+ * Pages are fetched fresh whenever there is a connection, so a new release shows up on the next
+ * load; the cached copy is used only when offline or when the network is too slow to answer.
  */
 const VERSION = '__VERSION__';
 const CACHE = `calmtide-${VERSION}`;
 const ASSETS = __ASSETS__;
+const PAGE_TIMEOUT_MS = 3500;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
+      // 'reload' skips the browser's HTTP cache, so a new release never stores stale files.
+      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -25,24 +28,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+async function freshPage(request, cache) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PAGE_TIMEOUT_MS);
+  try {
+    const response = await fetch(request, { cache: 'no-cache', signal: controller.signal });
+    if (response.ok) return response;
+    throw new Error(`status ${response.status}`);
+  } catch {
+    return (await cache.match(request, { ignoreSearch: true })) || (await cache.match('./index.html')) || Response.error();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
-      const cached = await cache.match(request, { ignoreSearch: true });
-      if (cached) return cached;
-      try {
-        return await fetch(request);
-      } catch (error) {
-        // Offline and not cached: fall back to the app itself for page loads.
-        if (request.mode === 'navigate') {
-          const shell = await cache.match('./index.html');
-          if (shell) return shell;
-        }
-        throw error;
-      }
+      // Pages: network first. Everything else has a fingerprint in its name or rarely changes: cache first.
+      if (request.mode === 'navigate') return freshPage(request, cache);
+      return (await cache.match(request, { ignoreSearch: true })) || fetch(request);
     })(),
   );
 });

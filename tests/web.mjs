@@ -109,6 +109,8 @@ try {
   assert.equal(await page.locator('.history tbody tr').count(), 1);
   await page.goto(`${base}privacy.html`);
   await page.getByRole('heading', { name: 'Privacy' }).waitFor();
+  await page.goto(`${base}butterfly-hug/`);
+  await page.getByRole('heading', { name: 'The butterfly hug: how to do it' }).waitFor();
   await desktop.setOffline(false);
   step('works with no connection after the first visit, including the privacy page');
 
@@ -116,6 +118,63 @@ try {
   assert.deepEqual(blocked, [], 'nothing the app does should trip its own content policy');
   step('no requests to any other host, and no content-policy violations');
   await desktop.close();
+
+  /* ================= guide pages (what search engines index) ================= */
+  const sitemap = await (await fetch(`${base}sitemap.xml`)).text();
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
+  const slugs = locs.filter((u) => /calmtide\.org\/[a-z-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
+  assert.equal(slugs.length, 9, `expected 9 guides in the sitemap, found ${slugs.length}`);
+  assert.ok(locs.every((u) => u.startsWith('https://calmtide.org/')));
+  assert.match(await (await fetch(`${base}robots.txt`)).text(), /Sitemap: https:\/\/calmtide\.org\/sitemap\.xml/);
+
+  const reader = await browser.newContext({ ...devices['iPhone 13'], javaScriptEnabled: false });
+  const g = await reader.newPage();
+  const guideProblems = [];
+  g.on('response', (r) => r.status() >= 400 && guideProblems.push(`${r.status()} ${r.url()}`));
+  const titles = new Set();
+  for (const slug of slugs) {
+    await g.goto(`${base}${slug}/`);
+    const info = await g.evaluate(() => ({
+      title: document.title,
+      h1: document.querySelectorAll('h1').length,
+      canonical: document.querySelector('link[rel=canonical]')?.href,
+      description: document.querySelector('meta[name=description]')?.content ?? '',
+      words: document.querySelector('article').innerText.split(/\s+/).length,
+      data: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).map((d) => d['@type']),
+      start: document.querySelector('a.btn.big')?.getAttribute('href') ?? '',
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+    }));
+    assert.equal(info.h1, 1, `${slug}: exactly one h1`);
+    assert.equal(info.canonical, `https://calmtide.org/${slug}/`);
+    assert.ok(info.description.length >= 120 && info.description.length <= 165, `${slug}: description length ${info.description.length}`);
+    assert.ok(info.words >= 350, `${slug}: only ${info.words} words`);
+    assert.deepEqual(info.data, ['Article', 'FAQPage', 'BreadcrumbList']);
+    assert.match(info.start, /^\.\.\/\?start=[a-z-]+$/);
+    assert.ok(info.overflow <= 0, `${slug} overflows sideways on a phone`);
+    titles.add(info.title);
+  }
+  assert.equal(titles.size, slugs.length, 'every guide needs its own title');
+  assert.deepEqual(guideProblems, []);
+  await g.goto(`${base}butterfly-hug/`);
+  await shot(g, 'web-guide-phone');
+  await reader.close();
+  step(`${slugs.length} guide pages: readable without JavaScript, unique titles, structured data, in the sitemap`);
+
+  // A guide's button drops a new visitor into the matching exercise, via the safety check.
+  const visitor = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+  const v = await visitor.newPage();
+  await v.goto(`${base}butterfly-hug/`);
+  await v.getByRole('link', { name: /Start the paced butterfly hug/ }).first().click();
+  await v.getByRole('heading', { name: 'What this is, and is not' }).waitFor();
+  assert.equal(new URL(v.url()).search, '', 'the ?start= marker should be tidied away');
+  await v.getByRole('button', { name: 'Continue' }).click();
+  await v.getByText('I understand this is a self-care tool').click();
+  await v.getByRole('button', { name: 'Begin' }).click();
+  await v.getByRole('heading', { name: 'Butterfly hug', level: 1 }).waitFor();
+  await v.goto(`${base}?start=not-a-real-exercise`);
+  await v.getByRole('navigation', { name: 'Main' }).waitFor();
+  await visitor.close();
+  step('a guide button leads through the safety check into its exercise; unknown links fall back to home');
 
   /* ================= phone ================= */
   const phone = await browser.newContext({ ...devices['iPhone 13'] });

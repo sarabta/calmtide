@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { buildGuides } from './web/build-guides';
 
 /**
  * Two builds from one codebase:
@@ -36,7 +37,19 @@ const WEB_HEAD = `
     <meta property="og:title" content="Calmtide" />
     <meta property="og:description" content="${DESCRIPTION}" />
     <meta property="og:image" content="${SITE}og.png" />
-    <meta name="twitter:card" content="summary_large_image" />`;
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Calmtide',
+      url: SITE,
+      description: DESCRIPTION,
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })}</script>`;
 
 const NOSCRIPT = `
     <noscript>
@@ -60,9 +73,9 @@ function htmlPlugin(web: boolean, build: boolean): Plugin {
   };
 }
 
-/** Writes sw.js with the exact list of built files, so the site keeps working with no connection. */
+/** Writes the guide pages and sitemap, then sw.js with the exact list of built files so the site works offline. */
 function offlineWorker(outDir: string): Plugin {
-  const skip = new Set(['sw.js', '.htaccess', '_headers', 'robots.txt', 'og.png']);
+  const skip = new Set(['sw.js', '.htaccess', '_headers', 'robots.txt', 'og.png', 'sitemap.xml']);
   const walk = (dir: string, base = ''): string[] =>
     readdirSync(dir).flatMap((name) => {
       const rel = base ? `${base}/${name}` : name;
@@ -72,11 +85,14 @@ function offlineWorker(outDir: string): Plugin {
     name: 'calmtide-offline-worker',
     apply: 'build',
     closeBundle() {
+      buildGuides(outDir, SITE);
       const files = walk(outDir).filter((f) => !skip.has(f)).sort();
       const hash = createHash('sha256');
       for (const f of files) hash.update(f).update(readFileSync(path.join(outDir, f)));
       const version = hash.digest('hex').slice(0, 12);
-      const assets = ['./', ...files.map((f) => `./${f}`)];
+      // Folder pages are requested as "/name/", so cache that address as well as the file behind it.
+      const folders = files.filter((f) => f.endsWith('/index.html')).map((f) => `./${f.slice(0, -'index.html'.length)}`);
+      const assets = ['./', ...folders, ...files.map((f) => `./${f}`)];
       const template = readFileSync('web/sw.template.js', 'utf8');
       writeFileSync(
         path.join(outDir, 'sw.js'),
