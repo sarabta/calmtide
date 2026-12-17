@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './components/Icon';
 import { Onboarding } from './components/Onboarding';
+import { bridge } from './lib/bridge';
 import { useData } from './lib/store';
+import { About } from './views/About';
 import { Exercises, Home } from './views/Home';
 import { Learn } from './views/Learn';
 import { Practice } from './views/Practice';
@@ -17,6 +19,7 @@ export type View =
   | { name: 'clinician' }
   | { name: 'progress' }
   | { name: 'learn' }
+  | { name: 'about' }
   | { name: 'settings' };
 
 export type Go = (view: View) => void;
@@ -28,6 +31,7 @@ const NAV: { name: Exclude<View['name'], 'run'>; label: string; icon: string }[]
   { name: 'progress', label: 'Progress', icon: 'chart' },
   { name: 'clinician', label: 'With my therapist', icon: 'pair' },
   { name: 'learn', label: 'Learn & safety', icon: 'book' },
+  { name: 'about', label: 'About', icon: 'heart' },
   { name: 'settings', label: 'Settings', icon: 'cog' },
 ];
 
@@ -36,6 +40,7 @@ export function App() {
   const [view, setView] = useState<View>({ name: 'home' });
   const [runKey, setRunKey] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [entered, setEntered] = useState(false);
 
   const go: Go = (v) => {
     setView(v);
@@ -56,7 +61,11 @@ export function App() {
     return () => media.removeEventListener('change', apply);
   }, [data.settings.theme]);
 
-  if (!data.onboardedAt) return <Onboarding />;
+  if (!data.onboardedAt) {
+    // Website visitors first see what Calmtide is and that it is free; the desktop app goes straight to setup.
+    if (!bridge.isDesktop && !entered) return <About onStart={() => setEntered(true)} />;
+    return <Onboarding startPage={bridge.isDesktop ? 0 : 1} />;
+  }
 
   if (view.name === 'run') return <Runner key={runKey} id={view.id} go={go} />;
 
@@ -87,7 +96,7 @@ export function App() {
           </button>
         ))}
         <p className="sidebar-foot">
-          <Icon name="lock" size={14} /> Private and offline
+          <Icon name="lock" size={14} /> Free, private and offline
         </p>
       </nav>
       <main className="main">
@@ -97,6 +106,7 @@ export function App() {
         {view.name === 'clinician' && <Practice key={`clin-${runKey}`} mode="clinician" go={go} />}
         {view.name === 'progress' && <Progress />}
         {view.name === 'learn' && <Learn />}
+        {view.name === 'about' && <About />}
         {view.name === 'settings' && <Settings />}
       </main>
     </div>

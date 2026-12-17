@@ -1,6 +1,9 @@
 # Calmtide
 
-A private, offline desktop app that uses the **stabilisation side of EMDR** to help ease anxiety: slow left-right (bilateral)
+**Free for everyone, at [calmtide.org](https://calmtide.org).** No subscription, no account, no adverts. Made for people who
+cannot pay for tools like this, and for the therapists and community workers who support them.
+
+A private, offline app (website and desktop) that uses the **stabilisation side of EMDR** to help ease anxiety: slow left-right (bilateral)
 stimulation paired with calming imagery, plus paced breathing and grounding.
 
 It is a self-care tool. **It is not EMDR therapy, not a medical device, and does not treat any condition.** It never asks you to bring

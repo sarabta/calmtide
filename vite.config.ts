@@ -13,7 +13,7 @@ import { defineConfig } from 'vitest/config';
 
 const SITE = 'https://calmtide.org/';
 const DESCRIPTION =
-  'Slow left-right stimulation, calming imagery, paced breathing and grounding to ease anxiety. Free, private, works offline. Not a substitute for therapy.';
+  'A free tool for easing anxiety, open to everyone: slow left-right exercises from EMDR practice, paced breathing and grounding. No subscription, no account, no adverts. Private and works offline.';
 
 // No network access for the page itself. The web build additionally allows its own offline worker and manifest.
 const csp = (web: boolean) =>
@@ -43,7 +43,7 @@ const NOSCRIPT = `
       <div style="max-width:640px;margin:48px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#e6ecf2">
         <h1>Calmtide</h1>
         <p>${DESCRIPTION}</p>
-        <p>Calmtide runs entirely in your browser and needs JavaScript switched on.</p>
+        <p>Calmtide is free for everyone. It runs entirely in your browser and needs JavaScript switched on.</p>
       </div>
     </noscript>`;
 
@@ -56,7 +56,7 @@ function htmlPlugin(web: boolean, build: boolean): Plugin {
         .replace('<!-- csp -->', build ? `<meta http-equiv="Content-Security-Policy" content="${csp(web)}" />` : '')
         .replace('<!-- head -->', web ? WEB_HEAD.trim() : '')
         .replace('<!-- noscript -->', web ? NOSCRIPT.trim() : '')
-        .replace('<title>Calmtide</title>', web ? '<title>Calmtide · Calming exercises for anxiety</title>' : '<title>Calmtide</title>'),
+        .replace('<title>Calmtide</title>', web ? '<title>Calmtide · Free calming exercises for anxiety</title>' : '<title>Calmtide</title>'),
   };
 }
 

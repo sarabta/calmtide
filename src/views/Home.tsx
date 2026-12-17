@@ -36,7 +36,7 @@ export function Home({ go }: { go: Go }) {
     <div className="page">
       <header className="page-head">
         <h1>{greeting()}</h1>
-        <p className="lead">A few quiet minutes. Check in first, and the app will suggest where to start.</p>
+        <p className="lead">A few quiet minutes, free for everyone. Check in first, and Calmtide will suggest where to start.</p>
       </header>
 
       {data.safety.needsSupport && (

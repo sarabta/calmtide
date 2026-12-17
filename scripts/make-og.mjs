@@ -10,7 +10,7 @@ const html = `<style>
   p{font-size:34px;line-height:1.35;margin:0;color:#98a6b5;max-width:640px}
   small{display:block;margin-top:38px;font-size:24px;color:#7fd1c7;font-weight:600}
 </style>
-<div><h1>Calmtide</h1><p>A few quiet minutes: slow left-right stimulation, breathing and grounding to ease anxiety.</p><small>Free · Private · Works offline</small></div>
+<div><h1>Calmtide</h1><p>A free tool for easing anxiety: slow left-right exercises, breathing and grounding.</p><small>Free for everyone · No sign-up · Private</small></div>
 <div style="justify-self:end">${icon}</div>`;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

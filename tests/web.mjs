@@ -30,7 +30,8 @@ const shot = async (page, name) => shots && page.screenshot({ path: path.join(sh
 const nav = (page, name) => page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name, exact: true });
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const onboard = async (page) => {
-  await page.getByRole('button', { name: 'Continue' }).click();
+  // First-time visitors land on the public front page, then go through the safety check.
+  await page.getByRole('button', { name: /Start now/ }).first().click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByText('I understand this is a self-care tool').click();
   await page.getByRole('button', { name: 'Begin' }).click();
@@ -62,7 +63,11 @@ try {
   assert.equal(head.canonical, 'https://calmtide.org/');
   step('page has its title, description, canonical address and a strict content policy');
 
-  await page.getByText('Nothing leaves this device.').waitFor();
+  await page.getByText('Free for everyone').first().waitFor();
+  await page.getByRole('heading', { name: 'Why it is free' }).waitFor();
+  await page.getByText('No subscription', { exact: true }).waitFor();
+  await shot(page, 'web-desktop-front');
+  step('first-time visitors see a public front page that says what it is and that it is free');
   await onboard(page);
   await nav(page, 'Home').waitFor();
   await page.getByRole('radio', { name: '3', exact: true }).click();
@@ -116,13 +121,19 @@ try {
   const phone = await browser.newContext({ ...devices['iPhone 13'] });
   const m = await phone.newPage();
   await m.goto(base);
-  assert.ok((await overflow(m)) <= 0, 'onboarding overflows sideways');
-  await shot(m, 'web-phone-welcome');
+  assert.ok((await overflow(m)) <= 0, 'front page overflows sideways');
+  // Sections must stack, never overlap (each starts at or below the end of the one before).
+  const overlaps = await m.evaluate(() => {
+    const boxes = [...document.querySelectorAll('.about > *')].map((el) => el.getBoundingClientRect());
+    return boxes.filter((b, i) => i > 0 && b.top < boxes[i - 1].bottom - 1).length;
+  });
+  assert.equal(overlaps, 0, 'front page sections overlap on a phone');
+  await shot(m, 'web-phone-front');
   await onboard(m);
   await m.getByRole('button', { name: 'Menu' }).waitFor();
   assert.equal(await nav(m, 'Progress').isVisible(), false);
 
-  for (const name of ['Home', 'Exercises', 'Progress', 'Learn & safety', 'Settings']) {
+  for (const name of ['Home', 'Exercises', 'Progress', 'Learn & safety', 'About', 'Settings']) {
     await m.getByRole('button', { name: 'Menu' }).click();
     if (name === 'Exercises') await shot(m, 'web-phone-menu');
     await nav(m, name).click();

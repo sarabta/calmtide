@@ -4,8 +4,8 @@ import { update } from '../lib/store';
 import { Icon } from './Icon';
 
 /** First-run: what this is, what it is not, and a short self-check that shapes the defaults. */
-export function Onboarding() {
-  const [page, setPage] = useState(0);
+export function Onboarding({ startPage = 0 }: { startPage?: number }) {
+  const [page, setPage] = useState(startPage);
   const [photosensitive, setPhotosensitive] = useState(false);
   const [needsSupport, setNeedsSupport] = useState(false);
   const [agreed, setAgreed] = useState(false);
@@ -47,6 +47,9 @@ export function Onboarding() {
               </li>
               <li>
                 <Icon name="lock" /> Private. Works offline. Nothing leaves {bridge.place}.
+              </li>
+              <li>
+                <Icon name="heart" /> Free for everyone. No subscription, no account, no adverts.
               </li>
             </ul>
             <div className="row end">

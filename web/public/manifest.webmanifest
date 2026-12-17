@@ -1,7 +1,7 @@
 {
   "name": "Calmtide",
   "short_name": "Calmtide",
-  "description": "Slow left-right stimulation, calming imagery, paced breathing and grounding to ease anxiety. Private and offline.",
+  "description": "A free tool for easing anxiety, open to everyone: slow left-right exercises, paced breathing and grounding. Private and offline.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
