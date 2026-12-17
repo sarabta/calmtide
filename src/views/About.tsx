@@ -8,6 +8,8 @@ import { getLang, t } from '../lib/i18n';
 
 const SITE = 'https://calmtide.org';
 const SOURCE = 'https://github.com/sarabta/calmtide';
+/** Set to true once the first desktop release has been published on GitHub, so the buttons have files to point at. */
+const DESKTOP_RELEASED = false;
 const DOWNLOAD = `${SOURCE}/releases/latest/download/`;
 const DOWNLOADS: [string, string][] = [
   ['Windows', 'Calmtide-win-x64.exe'],
@@ -215,7 +217,7 @@ export function About({ onStart }: { onStart?: () => void }) {
         </div>
       </section>
 
-      {!bridge.isDesktop && (
+      {!bridge.isDesktop && DESKTOP_RELEASED && (
         <section className="about-split">
           <h2>{t('Desktop app')}</h2>
           <div>

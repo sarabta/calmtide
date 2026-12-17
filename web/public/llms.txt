@@ -42,7 +42,3 @@ Every guide is also available in Arabic under https://calmtide.org/ar/ (for exam
 - [Arabic version](https://calmtide.org/?lang=ar)
 - [Privacy](https://calmtide.org/privacy.html)
 - [Source code](https://github.com/sarabta/calmtide)
-
-## Desktop app
-
-- [Free downloads for Windows, macOS and Linux](https://github.com/sarabta/calmtide/releases/latest)

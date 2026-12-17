@@ -51,7 +51,12 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           ls -la artifacts
-          gh release create "$TAG" artifacts/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Calmtide ${TAG#v}" \
-            --notes "Free desktop app for Windows, macOS and Linux, in English and Arabic. The downloads are not code-signed, so Windows and macOS show a warning on first launch. The web version is at https://calmtide.org."
+          # A release drafted by hand on GitHub already exists for this tag: add the files to it.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" artifacts/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Calmtide ${TAG#v}" \
+              --notes "Free desktop app for Windows, macOS and Linux, in English and Arabic. The downloads are not code-signed, so Windows and macOS show a warning on first launch. The web version is at https://calmtide.org."
+          fi
