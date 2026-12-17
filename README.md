@@ -62,9 +62,10 @@ if any string lacks a translation, and the web test walks every screen in Arabic
 
 ### Search visibility
 
-The web build also writes nine static guide pages (`/butterfly-hug/`, `/bilateral-stimulation/`, `/what-is-emdr/` and so on), each
-answering one group of real searches and linking into the matching exercise with `/?start=<exercise id>`. Their text lives in
-`web/guides.ts`; the list is in `web/guide-list.ts`. The build also writes `sitemap.xml`, and fails if a guide is too thin or its
+The web build also writes fourteen static guide pages in English (`/butterfly-hug/`, `/box-breathing/`, `/what-is-emdr/` and so
+on) and the same fourteen in Arabic under `/ar/`, each answering one group of real searches and linking into the matching
+exercise with `/?start=<exercise id>`. Their text lives in `web/guides.ts` and `web/guides.ar.ts`; the lists are in
+`web/guide-list.ts`. The build also writes `sitemap.xml`, and fails if a guide is too thin or its
 description is too long for a search snippet. Guide pages contain no JavaScript.
 
 Differences from the desktop app: data is kept in browser storage (not an encrypted file), the address and sharing details in

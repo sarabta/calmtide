@@ -24,6 +24,13 @@ Calmtide is a self-care tool. It is not EMDR therapy, not a medical device, and 
 - [A free online EMDR tool](https://calmtide.org/free-online-emdr-tool/)
 - [A free online EMDR light bar](https://calmtide.org/emdr-light-bar/)
 - [Can you do EMDR on yourself?](https://calmtide.org/self-emdr-at-home/)
+- [Box breathing: how to do it](https://calmtide.org/box-breathing/)
+- [Cyclic sighing: how to do it](https://calmtide.org/cyclic-sighing/)
+- [The 5-4-3-2-1 grounding technique](https://calmtide.org/5-4-3-2-1-grounding/)
+- [The calm place exercise](https://calmtide.org/calm-place-exercise/)
+- [The container exercise](https://calmtide.org/container-exercise/)
+
+Every guide is also available in Arabic under https://calmtide.org/ar/ (for example https://calmtide.org/ar/butterfly-hug/).
 
 ## Other
 

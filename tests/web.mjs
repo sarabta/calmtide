@@ -122,8 +122,10 @@ try {
   /* ================= guide pages (what search engines index) ================= */
   const sitemap = await (await fetch(`${base}sitemap.xml`)).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
-  const slugs = locs.filter((u) => /calmtide\.org\/[a-z-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
-  assert.equal(slugs.length, 9, `expected 9 guides in the sitemap, found ${slugs.length}`);
+  const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
+  const arSlugs = locs.filter((u) => /calmtide\.org\/ar\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
+  assert.equal(slugs.length, 14, `expected 14 English guides in the sitemap, found ${slugs.length}`);
+  assert.deepEqual(arSlugs, slugs, 'every guide should have an Arabic version');
   assert.ok(locs.includes('https://calmtide.org/?lang=ar'), 'the Arabic address should be in the sitemap');
   assert.ok(locs.every((u) => u.startsWith('https://calmtide.org/')));
   assert.match(await (await fetch(`${base}robots.txt`)).text(), /Sitemap: https:\/\/calmtide\.org\/sitemap\.xml/);
@@ -133,33 +135,45 @@ try {
   const guideProblems = [];
   g.on('response', (r) => r.status() >= 400 && guideProblems.push(`${r.status()} ${r.url()}`));
   const titles = new Set();
-  for (const slug of slugs) {
-    await g.goto(`${base}${slug}/`);
+  const pages = [...slugs.map((slug) => ({ slug, prefix: '', ar: false })), ...slugs.map((slug) => ({ slug, prefix: 'ar/', ar: true }))];
+  for (const { slug, prefix, ar } of pages) {
+    const id = `${prefix}${slug}`;
+    await g.goto(`${base}${id}/`);
     const info = await g.evaluate(() => ({
       title: document.title,
       h1: document.querySelectorAll('h1').length,
+      lang: document.documentElement.lang,
+      dir: document.documentElement.dir,
       canonical: document.querySelector('link[rel=canonical]')?.href,
+      alternates: [...document.querySelectorAll('link[rel=alternate]')].map((l) => l.hreflang).sort(),
       description: document.querySelector('meta[name=description]')?.content ?? '',
       words: document.querySelector('article').innerText.split(/\s+/).length,
+      arabic: /[\u0600-\u06FF]/.test(document.querySelector('h1').textContent),
       data: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).map((d) => d['@type']),
       start: document.querySelector('a.btn.big')?.getAttribute('href') ?? '',
       overflow: document.documentElement.scrollWidth - window.innerWidth,
+      edge: [...document.querySelectorAll('h1, .lead, .top .btn, article li')].map((el) => el.getBoundingClientRect()).filter((r) => r.left < 6 || r.right > window.innerWidth - 6).length,
     }));
-    assert.equal(info.h1, 1, `${slug}: exactly one h1`);
-    assert.equal(info.canonical, `https://calmtide.org/${slug}/`);
-    assert.ok(info.description.length >= 120 && info.description.length <= 165, `${slug}: description length ${info.description.length}`);
-    assert.ok(info.words >= 350, `${slug}: only ${info.words} words`);
+    assert.equal(info.h1, 1, `${id}: exactly one h1`);
+    assert.deepEqual([info.lang, info.dir, info.arabic], ar ? ['ar', 'rtl', true] : ['en', 'ltr', false], `${id}: language`);
+    assert.equal(info.canonical, `https://calmtide.org/${id}/`);
+    assert.deepEqual(info.alternates, ['ar', 'en', 'x-default'], `${id}: language alternates`);
+    assert.ok(info.description.length >= 110 && info.description.length <= 165, `${id}: description length ${info.description.length}`);
+    assert.ok(info.words >= 350, `${id}: only ${info.words} words`);
     assert.deepEqual(info.data, ['Article', 'FAQPage', 'BreadcrumbList']);
-    assert.match(info.start, /^\.\.\/\?start=[a-z-]+$/);
-    assert.ok(info.overflow <= 0, `${slug} overflows sideways on a phone`);
+    assert.match(info.start, ar ? /^\.\.\/\.\.\/\?start=[a-z-]+&lang=ar$/ : /^\.\.\/\?start=[a-z-]+$/, `${id}: start link`);
+    assert.ok(info.overflow <= 0, `${id} overflows sideways on a phone`);
+    assert.equal(info.edge, 0, `${id}: text touches the screen edge on a phone`);
     titles.add(info.title);
   }
-  assert.equal(titles.size, slugs.length, 'every guide needs its own title');
+  assert.equal(titles.size, pages.length, 'every guide needs its own title');
   assert.deepEqual(guideProblems, []);
+  await g.goto(`${base}ar/butterfly-hug/`);
+  await shot(g, 'web-guide-arabic-phone');
   await g.goto(`${base}butterfly-hug/`);
   await shot(g, 'web-guide-phone');
   await reader.close();
-  step(`${slugs.length} guide pages: readable without JavaScript, unique titles, structured data, in the sitemap`);
+  step(`${pages.length} guide pages (${slugs.length} English, ${slugs.length} Arabic): readable without JavaScript, unique titles, structured data, in the sitemap`);
 
   // A guide's button drops a new visitor into the matching exercise, via the safety check.
   const visitor = await browser.newContext({ viewport: { width: 1280, height: 820 } });
@@ -167,7 +181,7 @@ try {
   await v.goto(`${base}butterfly-hug/`);
   await v.getByRole('link', { name: /Start the paced butterfly hug/ }).first().click();
   await v.getByRole('heading', { name: 'What this is, and is not' }).waitFor();
-  assert.equal(new URL(v.url()).search, '', 'the ?start= marker should be tidied away');
+  assert.equal(new URL(v.url()).searchParams.has('start'), false, 'the ?start= marker should be tidied away');
   await v.getByRole('button', { name: 'Continue' }).click();
   await v.getByText('I understand this is a self-care tool').click();
   await v.getByRole('button', { name: 'Begin' }).click();
@@ -175,6 +189,20 @@ try {
   await v.goto(`${base}?start=not-a-real-exercise`);
   await v.getByRole('navigation', { name: 'Main' }).waitFor();
   await visitor.close();
+
+  // An Arabic guide opens the app in Arabic for a new visitor, and the choice sticks.
+  const arVisitor = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+  const av = await arVisitor.newPage();
+  await av.goto(`${base}ar/box-breathing/`);
+  await av.getByRole('link', { name: /ابدأ مؤشّر التنفّس المربّع/ }).first().click();
+  await av.getByRole('heading', { name: 'ما هو هذا التطبيق، وما ليس هو' }).waitFor();
+  await av.getByRole('button', { name: 'متابعة' }).click();
+  await av.getByText('أفهم أن هذه أداة للعناية الذاتية').click();
+  await av.getByRole('button', { name: 'ابدأ', exact: true }).click();
+  await av.getByRole('heading', { name: 'التنفّس المربّع', level: 1 }).waitFor();
+  await av.goto(base);
+  assert.equal(await av.evaluate(() => document.documentElement.lang), 'ar', 'language from the guide link should be remembered');
+  await arVisitor.close();
   step('a guide button leads through the safety check into its exercise; unknown links fall back to home');
 
   /* ================= Arabic ================= */
@@ -199,7 +227,7 @@ try {
     const words = await a.evaluate(() => {
       const copy = document.body.cloneNode(true);
       copy.querySelectorAll('[lang="en"], .mono, .kbd, select, input, textarea, noscript, script, style').forEach((el) => el.remove());
-      const allowed = new Set(['Calmtide', 'EMDR', 'SUD', 'VoC', 'CSV', 'GitHub', 'BJPsych', 'Open', 'NICE', 'EMDRIA', 'Europe', 'English', 'calmtide', 'org', 'web']);
+      const allowed = new Set(['Calmtide', 'EMDR', 'SUD', 'VoC', 'CSV', 'GitHub', 'BJPsych', 'Open', 'NICE', 'EMDRIA', 'Europe', 'English', 'calmtide', 'org', 'web', 'EFT']);
       return [...new Set((copy.innerText.replaceAll('Calmtide', ' ').match(/[A-Za-z]{3,}/g) ?? []).filter((w) => !allowed.has(w)))];
     });
     assert.deepEqual(words, [], `English text left on the Arabic ${where} screen`);

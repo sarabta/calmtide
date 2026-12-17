@@ -28,9 +28,13 @@ export type Go = (view: View) => void;
 
 /** Guide pages link straight to an exercise with /?start=<id>; read it once, then tidy the address. */
 function readStart(): View | null {
-  const start = new URLSearchParams(window.location.search).get('start');
+  const params = new URLSearchParams(window.location.search);
+  const start = params.get('start');
   if (!start) return null;
-  window.history.replaceState(null, '', window.location.pathname);
+  // Remove only our marker; anything else in the address (such as ?lang=ar) stays.
+  params.delete('start');
+  const rest = params.toString();
+  window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''));
   if (start === 'free') return { name: 'free' };
   return exerciseById(start) ? { name: 'run', id: start } : null;
 }

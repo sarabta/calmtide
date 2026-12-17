@@ -33,6 +33,8 @@ export const SOURCES = {
   jarero: 'Jarero I., Artigas L. The EMDR therapy butterfly hug method for self-administered bilateral stimulation.',
   shapiro: 'Shapiro F. (2018). Eye Movement Desensitization and Reprocessing (EMDR) therapy: basic principles, protocols and procedures (3rd ed.). Guilford Press.',
   who: 'World Health Organization. Guidelines for the management of conditions specifically related to stress.',
+  fincham:
+    'Fincham G. et al. (2023). Effect of breathwork on stress and mental health: a meta-analysis of randomised-controlled trials. Scientific Reports, 13.',
   balban: 'Balban M. et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1).',
 } as const;
 
@@ -431,5 +433,251 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       { q: 'Are EMDR apps a replacement for therapy?', a: 'No. They can provide the left-right stimulation and calming exercises, but not the assessment, guidance and safety that a therapist provides.' },
     ],
     sources: ['waterman', 'shapiro', 'yunitri'],
+  },
+
+  'box-breathing': {
+    metaTitle: 'Box breathing: how to do it, with a free guided timer',
+    description:
+      'Box breathing is four equal counts: in, hold, out, hold. Learn the steps, what the research says, and follow a free on-screen pacer with no sign-up.',
+    h1: 'Box breathing: how to do it',
+    lead: 'Box breathing is a simple pattern of four equal parts: breathe in, hold, breathe out, hold. It gives a busy mind one steady thing to follow.',
+    start: 'breath-box',
+    startLabel: 'Start the box breathing pacer',
+    sections: [
+      {
+        h: 'Steps',
+        html: `<ol>
+<li><strong>Breathe in</strong> through your nose for a count of four.</li>
+<li><strong>Hold</strong> gently for four. No straining.</li>
+<li><strong>Breathe out</strong> slowly for four.</li>
+<li><strong>Rest</strong> with your lungs empty for four.</li>
+<li>Repeat for two to four minutes.</li>
+</ol>
+<p>Picture tracing the four sides of a square, one side for each part. That is where the name comes from.</p>`,
+      },
+      {
+        h: 'Follow a pacer instead of counting',
+        html: `<p>Counting in your head is one more thing to think about. Calmtide shows a circle that grows as you breathe in, stays still while you hold, and shrinks as you breathe out, with the seconds counted for you. A soft tone marks each change, so it works with your eyes closed. It is free and needs no account.</p>`,
+      },
+      {
+        h: 'What the research says',
+        html: `<p>Slow, paced breathing has reasonable evidence. A 2023 meta-analysis of randomised trials found that breathing practices lower stress and, more modestly, anxiety. In a 2023 Stanford trial, five minutes a day of box breathing improved mood over a month, though a long-exhale pattern called cyclic sighing did slightly better.</p>
+<p>The fair summary: box breathing is a sound, low-risk way to steady yourself. It is not a treatment for an anxiety disorder.</p>`,
+      },
+      {
+        h: 'If the holds feel uncomfortable',
+        html: `<ul>
+<li>Shorten every part to a count of three.</li>
+<li>Skip the holds and simply breathe in for four and out for six.</li>
+<li>If you feel dizzy or tingly, stop and breathe normally.</li>
+<li>If you are pregnant or have a heart or lung condition, check with your doctor before practising breath-holds.</li>
+</ul>`,
+      },
+      {
+        h: 'When to use it',
+        html: `<p>Before something demanding: an exam, an interview, a hard conversation. It is also useful when your thoughts are racing and you need a single, simple task to hold on to. For a spike of panic, a long exhale usually works faster.</p>`,
+      },
+    ],
+    faq: [
+      { q: 'How long should I do box breathing?', a: 'Two to four minutes is enough to notice a difference. Five minutes a day builds the habit.' },
+      { q: 'Is box breathing the same as 4-7-8 breathing?', a: 'No. Box breathing uses four equal counts. 4-7-8 breathing uses a longer hold and a much longer exhale.' },
+      { q: 'Can box breathing stop a panic attack?', a: 'It can help you regain a sense of control. Many people find a long, slow exhale works faster in the first moments, then switch to box breathing.' },
+    ],
+    sources: ['balban', 'fincham'],
+  },
+
+  '5-4-3-2-1-grounding': {
+    metaTitle: '5-4-3-2-1 grounding technique: steps and a free guide',
+    description:
+      'The 5-4-3-2-1 technique uses your five senses to bring you back to the present when anxiety or panic rises. Clear steps and a free guided version.',
+    h1: 'The 5-4-3-2-1 grounding technique',
+    lead: 'When anxiety pulls you into your head, your senses can bring you back to the room. The 5-4-3-2-1 technique gives you a simple order to follow.',
+    start: 'grounding',
+    startLabel: 'Start guided 5-4-3-2-1 grounding',
+    sections: [
+      {
+        h: 'Steps',
+        html: `<p>Go slowly. Say each thing out loud or in your head.</p>
+<ol>
+<li><strong>Five things you can see.</strong> Colours, shapes, light and shadow.</li>
+<li><strong>Four things you can feel.</strong> Your feet in your shoes, the chair under you, the air on your skin.</li>
+<li><strong>Three things you can hear.</strong> Near sounds and far ones.</li>
+<li><strong>Two things you can smell.</strong> Or two smells you like, if nothing is in the air.</li>
+<li><strong>One thing you can taste.</strong> Or take one slow sip of water.</li>
+</ol>
+<p>Finish with three slow breaths, letting each out-breath run long.</p>`,
+      },
+      {
+        h: 'Why it helps',
+        html: `<p>Anxiety and panic drag attention towards what might happen next. Naming what is in front of you gives your attention a different job, in the present, where things are usually more manageable than they feel. The counting adds just enough structure to follow when thinking is hard.</p>`,
+      },
+      {
+        h: 'A guided version',
+        html: `<p>Calmtide walks you through the five senses one at a time, with a circle to tap for each thing you notice, then paces three slow breaths. It also asks how you feel before and after, so you can see whether it helps you. It is free and works offline, which matters when you need it away from home.</p>`,
+      },
+      {
+        h: 'How strong is the evidence?',
+        html: `<p>Grounding is taught widely in trauma-informed care and in therapies such as DBT, and it carries very little risk. The 5-4-3-2-1 sequence itself has not been tested in its own clinical trials. Treat it as a useful skill for difficult moments, not as a treatment.</p>`,
+      },
+      {
+        h: 'Tips',
+        html: `<ul>
+<li>Practise once or twice when you are calm, so it is familiar when you need it.</li>
+<li>If a sense is hard to use, skip it. The order is a guide, not a rule.</li>
+<li>Pressing your feet into the floor or holding something cold adds a strong physical anchor.</li>
+<li>If you often feel unreal or far away, mention it to a doctor or therapist.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: 'What is the 5-4-3-2-1 rule for anxiety?', a: 'Name five things you can see, four you can feel, three you can hear, two you can smell and one you can taste, to bring your attention back to the present.' },
+      { q: 'Does 5-4-3-2-1 grounding work for panic attacks?', a: 'Many people find it helps them ride out a panic attack. It has not been formally tested, and it works best alongside slow breathing.' },
+      { q: 'Can children use it?', a: 'Yes. It works well as a game: “find five blue things”. An adult should stay with a child who is distressed.' },
+    ],
+    sources: ['fincham'],
+  },
+
+  'cyclic-sighing': {
+    metaTitle: 'Cyclic sighing: the double-inhale breathing technique',
+    description:
+      'Cyclic sighing is two inhales through the nose and one long exhale through the mouth. How to do it, the Stanford study behind it, and a free guided pacer.',
+    h1: 'Cyclic sighing: how to do it',
+    lead: 'Cyclic sighing is a breathing pattern built on a natural sigh: two breaths in through the nose, then one long breath out through the mouth.',
+    start: 'breath-sigh',
+    startLabel: 'Start the cyclic sighing pacer',
+    sections: [
+      {
+        h: 'Steps',
+        html: `<ol>
+<li><strong>Breathe in</strong> through your nose until your lungs feel comfortably full.</li>
+<li><strong>Take a second, shorter sip of air</strong> through your nose to fill them completely.</li>
+<li><strong>Breathe out slowly</strong> through your mouth, all the way, for roughly twice as long as the in-breaths.</li>
+<li>Repeat for about five minutes.</li>
+</ol>
+<p>The long exhale is the part that slows you down. Keep it comfortable; there is no need to force the air out.</p>`,
+      },
+      {
+        h: 'The study behind it',
+        html: `<p>In a 2023 trial at Stanford, 111 volunteers practised one of three breathing exercises, or mindfulness meditation, for five minutes a day over a month. All groups felt better and less anxious. Cyclic sighing produced the largest improvement in mood, and the benefit grew the more days people practised. It also lowered resting breathing rate.</p>
+<p>It is one study, of modest size, so it is encouraging and not the final word.</p>`,
+      },
+      {
+        h: 'Follow a pacer',
+        html: `<p>Getting the rhythm right is easier with something to follow. Calmtide shows a circle that fills, tops up, then slowly empties, with the seconds shown and a soft tone at each change. The exercise runs for five minutes and can be paused at any point. It is free, with no account.</p>`,
+      },
+      {
+        h: 'When to use it',
+        html: `<ul>
+<li><strong>In the moment:</strong> one to three sighs can take the edge off a spike of stress.</li>
+<li><strong>As a habit:</strong> five minutes a day is what the study tested.</li>
+<li><strong>Before sleep:</strong> the long exhales are a gentle way to wind down.</li>
+</ul>`,
+      },
+      {
+        h: 'Take care',
+        html: `<p>If you feel light-headed or tingly, stop and breathe normally for a while. This is slow breathing, not fast or forceful breathing. If you have a heart or lung condition, check with your doctor first.</p>`,
+      },
+    ],
+    faq: [
+      { q: 'How many cyclic sighs should I do?', a: 'For quick relief, one to three. As a daily practice, about five minutes.' },
+      { q: 'Is cyclic sighing better than box breathing?', a: 'In one trial it improved mood slightly more. Both are reasonable; use whichever feels more comfortable.' },
+      { q: 'Why two inhales?', a: 'The second, shorter inhale fully fills the lungs, which sets up a longer, more complete exhale.' },
+    ],
+    sources: ['balban', 'fincham'],
+  },
+
+  'calm-place-exercise': {
+    metaTitle: 'Calm place exercise (safe place): a free guided version',
+    description:
+      'The calm place, or safe place, exercise builds a mental image you can return to when you feel anxious. Steps from EMDR practice, with a free guided version.',
+    h1: 'The calm place exercise',
+    lead: 'The calm place exercise, also called the safe place exercise, builds a detailed mental image of somewhere you feel at ease, so that you can return to it when you need to steady yourself.',
+    start: 'calm-place',
+    startLabel: 'Start the guided calm place exercise',
+    sections: [
+      {
+        h: 'Steps',
+        html: `<ol>
+<li><strong>Choose a place</strong>, real or imagined, where you feel calm: a beach, a room, a forest path. Pick somewhere with no difficult memories attached.</li>
+<li><strong>Fill in the detail.</strong> What do you see? What do you hear? What is the temperature, the light, the smell of the air?</li>
+<li><strong>Notice your body.</strong> Where does the calm show up?</li>
+<li><strong>Strengthen it</strong> with a few slow sets of left-right stimulation: following a slowly moving dot, or tapping your knees in turn.</li>
+<li><strong>Choose a cue word</strong> that goes with the place, such as “still” or “home”.</li>
+<li><strong>Practise recalling it</strong> with the word alone.</li>
+</ol>`,
+      },
+      {
+        h: 'Where it comes from',
+        html: `<p>This is one of the first skills taught in EMDR therapy, in the preparation phase, before any work on difficult memories. Therapists teach it so that clients have a reliable way to settle themselves between sessions. You do not need to be in therapy to use it.</p>`,
+      },
+      {
+        h: 'A guided version',
+        html: `<p>Calmtide takes you through each step, with quiet pauses for the imagery and three short sets of a slow moving dot to help it settle. It remembers the name of your place and your cue word, and uses them in later exercises. It is free and private: what you type stays on your own device.</p>`,
+      },
+      {
+        h: 'If it does not feel calm',
+        html: `<p>Some people find that a “safe” place brings up mixed feelings, or that no place feels safe. That is common, and it is the reason many therapists now say “calm place”. Try a different image, an imagined place, or simply a pleasant activity. If nothing feels settling, use breathing or grounding instead, and consider talking it through with a therapist.</p>
+<p><strong>One rule:</strong> if anything upsetting starts to come up, stop, open your eyes and look around the room.</p>`,
+      },
+      {
+        h: 'Does the left-right part matter?',
+        html: `<p>It is standard practice, but the evidence is mixed. At least one laboratory study questioned whether it adds much to the imagery. If you prefer, do the exercise with the imagery and slow breathing alone.</p>`,
+      },
+    ],
+    faq: [
+      { q: 'Is the calm place the same as the safe place exercise?', a: 'Yes. Many therapists prefer “calm place” because not everyone has a place that feels completely safe.' },
+      { q: 'How often should I practise?', a: 'A few minutes a day for the first week makes it much easier to call up under stress.' },
+      { q: 'Can I use a real place?', a: 'Yes, as long as it has no difficult memories attached. An imagined place works equally well.' },
+    ],
+    sources: ['shapiro', 'hornsveld'],
+  },
+
+  'container-exercise': {
+    metaTitle: 'Container exercise: set worries aside (free guided version)',
+    description:
+      'The container exercise is a visualisation for setting intrusive worries aside until a better time. Steps from EMDR practice, and a free guided version.',
+    h1: 'The container exercise',
+    lead: 'The container exercise is a way to set worries and intrusive thoughts down for a while, so they stop interrupting your day or keeping you awake.',
+    start: 'container',
+    startLabel: 'Start the guided container exercise',
+    sections: [
+      {
+        h: 'Steps',
+        html: `<ol>
+<li><strong>Imagine a container</strong> strong enough to hold whatever is bothering you: a vault, a chest, a shipping container, a jar with a tight lid.</li>
+<li><strong>Make it secure.</strong> Decide what it is made of and how it locks. Only you can open it.</li>
+<li><strong>Let things flow in.</strong> Without looking closely at any one of them, let the worries, images and to-do lists move inside, like smoke or sand or sheets of paper.</li>
+<li><strong>Close and lock it.</strong></li>
+<li><strong>Check the seal.</strong> If something leaks, strengthen it: thicker walls, another lock, or send it somewhere far away.</li>
+<li><strong>Notice the space that is left</strong> in your mind and body.</li>
+</ol>`,
+      },
+      {
+        h: 'What it is for',
+        html: `<p>The container is not about pushing things away for good. It is about choosing when to deal with them. People use it at bedtime, between therapy sessions, or before something that needs their full attention.</p>`,
+      },
+      {
+        h: 'A guided version',
+        html: `<p>Calmtide walks you through each step with quiet, timed pauses, then pairs the lighter feeling afterwards with two short sets of slow left-right movement. It remembers your container, so next time you can go straight to it. It is free and private.</p>`,
+      },
+      {
+        h: 'Where it comes from',
+        html: `<p>Therapists teach the container in the preparation phase of EMDR and in other trauma-informed approaches, as a way to close a session safely. It has been used clinically for many years, but it has not been tested in trials on its own.</p>`,
+      },
+      {
+        h: 'Tips',
+        html: `<ul>
+<li>Make the container as detailed as you like. The more real it feels, the better it holds.</li>
+<li>If the same worry keeps escaping, it may need attention: write it down and decide when you will deal with it.</li>
+<li>What you put away is best opened again with support, especially if it is linked to trauma.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: 'Is the container exercise avoidance?', a: 'No. Avoidance means never facing something. The container postpones it to a time and place where you can face it properly.' },
+      { q: 'What if I cannot visualise well?', a: 'Use words or a physical action instead: write the worries on paper and put them in a real box or drawer.' },
+      { q: 'When should I open the container?', a: 'At a time you choose, when you are steady, and ideally with a therapist if the contents are painful.' },
+    ],
+    sources: ['shapiro'],
   },
 };

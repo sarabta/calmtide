@@ -16,4 +16,27 @@ export const GUIDES: GuideMeta[] = [
   { slug: 'free-online-emdr-tool', title: 'Free online EMDR tool', blurb: 'A free tool for the calming side of EMDR, with no sign-up.' },
   { slug: 'emdr-light-bar', title: 'Online EMDR light bar', blurb: 'A free on-screen alternative to a light bar.' },
   { slug: 'self-emdr-at-home', title: 'Can you do EMDR on yourself?', blurb: 'What is safe to do at home, and what is not.' },
+  { slug: 'box-breathing', title: 'Box breathing', blurb: 'Four equal counts, with a free guided pacer.' },
+  { slug: 'cyclic-sighing', title: 'Cyclic sighing', blurb: 'The double-inhale, long-exhale breathing technique.' },
+  { slug: '5-4-3-2-1-grounding', title: '5-4-3-2-1 grounding', blurb: 'Use your five senses to come back to the present.' },
+  { slug: 'calm-place-exercise', title: 'Calm place exercise', blurb: 'Build a mental place you can return to.' },
+  { slug: 'container-exercise', title: 'Container exercise', blurb: 'Set worries aside until a better time.' },
+];
+
+/** Arabic names for the same guides, in the same order. Their pages live under /ar/. */
+export const GUIDES_AR: GuideMeta[] = [
+  { slug: 'bilateral-stimulation', title: 'التحفيز الثنائي', blurb: 'ما هو، وأنواعه الثلاثة، وكيف تجرّبه مجانًا.' },
+  { slug: 'bilateral-stimulation-music', title: 'موسيقى وأصوات التحفيز الثنائي', blurb: 'صوت يتنقل بين الأذنين للتهدئة، ولماذا تحتاج إلى سماعات.' },
+  { slug: 'butterfly-hug', title: 'عناق الفراشة', blurb: 'خطوات واضحة وتمرين مجاني بإيقاع مضبوط.' },
+  { slug: 'emdr-tapping', title: 'الربت في EMDR', blurb: 'كيف يعمل الربت، وبماذا يختلف عن تقنية EFT.' },
+  { slug: 'what-is-emdr', title: 'ما هو علاج EMDR؟', blurb: 'شرح مبسّط للعلاج بحركات العين.' },
+  { slug: 'emdr-for-anxiety', title: 'علاج EMDR للقلق', blurb: 'ماذا تقول الأبحاث، وما الذي يمكنك فعله بنفسك.' },
+  { slug: 'free-online-emdr-tool', title: 'أداة EMDR مجانية على الإنترنت', blurb: 'أداة مجانية للجانب المهدّئ من EMDR، بلا تسجيل.' },
+  { slug: 'emdr-light-bar', title: 'شريط ضوء EMDR على الشاشة', blurb: 'بديل مجاني على الشاشة لشريط الضوء.' },
+  { slug: 'self-emdr-at-home', title: 'هل يمكن تطبيق EMDR على نفسك؟', blurb: 'ما الآمن فعله في البيت، وما ليس كذلك.' },
+  { slug: 'box-breathing', title: 'التنفّس المربّع', blurb: 'أربع عدّات متساوية، مع مؤشّر إيقاع مجاني.' },
+  { slug: 'cyclic-sighing', title: 'التنهّد الدوري', blurb: 'شهيق مزدوج ثم زفير طويل.' },
+  { slug: '5-4-3-2-1-grounding', title: 'تمرين التأريض 5-4-3-2-1', blurb: 'استخدم حواسك الخمس لتعود إلى الحاضر.' },
+  { slug: 'calm-place-exercise', title: 'تمرين المكان الهادئ', blurb: 'ابنِ مكانًا في ذهنك تعود إليه.' },
+  { slug: 'container-exercise', title: 'تمرين الحاوية', blurb: 'ضع الهموم جانبًا إلى وقت أنسب.' },
 ];

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GUIDES } from '../../web/guide-list';
+import { GUIDES, GUIDES_AR } from '../../web/guide-list';
 import { Icon } from '../components/Icon';
 import { LangSwitch } from '../components/LangSwitch';
 import { Rich } from '../components/Rich';
@@ -212,11 +212,10 @@ export function About({ onStart }: { onStart?: () => void }) {
         <section className="about-split">
           <h2>{t('Guides')}</h2>
           <div>
-            {getLang() === 'ar' && <p className="hint">{t('The guides are in English for now.')}</p>}
-            <ul className="about-guides" dir="ltr" lang="en">
-              {GUIDES.map((g) => (
+            <ul className="about-guides">
+              {(getLang() === 'ar' ? GUIDES_AR : GUIDES).map((g) => (
                 <li key={g.slug}>
-                  <a className="link" href={`./${g.slug}/`}>
+                  <a className="link" href={getLang() === 'ar' ? `./ar/${g.slug}/` : `./${g.slug}/`}>
                     {g.title}
                   </a>
                   <span>{g.blurb}</span>
