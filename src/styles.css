@@ -1936,3 +1936,11 @@ html[lang='ar'] .about-hero h1 {
 [dir='rtl'] .toggle input:checked + .toggle-track::after {
   transform: translateX(-16px);
 }
+
+a.btn {
+  text-decoration: none;
+  color: var(--text);
+}
+a.btn.primary {
+  color: var(--accent-ink);
+}

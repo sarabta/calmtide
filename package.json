@@ -1,7 +1,7 @@
 {
   "name": "calmtide",
   "productName": "Calmtide",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "EMDR-informed bilateral stimulation, resourcing and breathing exercises to ease anxiety. Private, offline desktop app.",
   "author": "Calmtide",
   "license": "MIT",
@@ -68,7 +68,13 @@
     },
     "mac": {
       "target": [
-        "dmg"
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
       ],
       "category": "public.app-category.healthcare-fitness",
       "icon": "build/icon.png"
@@ -81,7 +87,7 @@
       "icon": "build/icon.png",
       "syncDesktopName": true
     },
-    "artifactName": "Calmtide-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Calmtide-${os}-${arch}.${ext}",
     "publish": null
   },
   "desktopName": "calmtide.desktop"

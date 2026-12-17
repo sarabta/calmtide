@@ -79,7 +79,7 @@ function htmlPlugin(web: boolean, build: boolean): Plugin {
 
 /** Writes the guide pages and sitemap, then sw.js with the exact list of built files so the site works offline. */
 function offlineWorker(outDir: string): Plugin {
-  const skip = new Set(['sw.js', '.htaccess', '_headers', 'robots.txt', 'og.png', 'sitemap.xml', 'llms.txt']);
+  const skip = new Set(['sw.js', '.htaccess', '_headers', 'robots.txt', 'og.png', 'sitemap.xml', 'llms.txt', '331ee2c13ed1c98cae2240a85c648f7f.txt']);
   const walk = (dir: string, base = ''): string[] =>
     readdirSync(dir).flatMap((name) => {
       const rel = base ? `${base}/${name}` : name;

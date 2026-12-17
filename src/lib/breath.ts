@@ -13,7 +13,7 @@ export interface BreathPhase {
 }
 
 export interface BreathPattern {
-  id: 'coherent' | 'sigh' | 'box' | 'long-exhale';
+  id: 'coherent' | 'sigh' | 'box' | 'long-exhale' | '478';
   name: string;
   summary: string;
   phases: BreathPhase[];
@@ -48,6 +48,16 @@ export const BREATH_PATTERNS: Record<BreathPattern['id'], BreathPattern> = {
       { kind: 'hold', label: 'Hold', hint: 'softly, no strain', seconds: 4, from: 1, to: 1 },
       { kind: 'out', label: 'Breathe out', hint: 'count of four', seconds: 4, from: 1, to: 0 },
       { kind: 'hold', label: 'Rest', hint: 'lungs empty, relaxed', seconds: 4, from: 0, to: 0 },
+    ],
+  },
+  '478': {
+    id: '478',
+    name: '4-7-8 breathing',
+    summary: 'In for four, hold for seven, out for eight.',
+    phases: [
+      { kind: 'in', label: 'Breathe in', hint: 'quietly through your nose', seconds: 4, from: 0, to: 1 },
+      { kind: 'hold', label: 'Hold', hint: 'softly, no strain', seconds: 7, from: 1, to: 1 },
+      { kind: 'out', label: 'Breathe out', hint: 'slowly through your mouth', seconds: 8, from: 1, to: 0 },
     ],
   },
   'long-exhale': {

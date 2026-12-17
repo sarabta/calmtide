@@ -8,6 +8,13 @@ import { getLang, t } from '../lib/i18n';
 
 const SITE = 'https://calmtide.org';
 const SOURCE = 'https://github.com/sarabta/calmtide';
+const DOWNLOAD = `${SOURCE}/releases/latest/download/`;
+const DOWNLOADS: [string, string][] = [
+  ['Windows', 'Calmtide-win-x64.exe'],
+  ['Mac (Apple chip)', 'Calmtide-mac-arm64.dmg'],
+  ['Mac (Intel)', 'Calmtide-mac-x64.dmg'],
+  ['Linux', 'Calmtide-linux-x86_64.AppImage'],
+];
 
 const INSIDE: [string, string][] = [
   [
@@ -207,6 +214,25 @@ export function About({ onStart }: { onStart?: () => void }) {
           )}
         </div>
       </section>
+
+      {!bridge.isDesktop && (
+        <section className="about-split">
+          <h2>{t('Desktop app')}</h2>
+          <div>
+            <p>
+              {t('Prefer an app on your computer? The desktop version is the same tool, free, and keeps its data in an encrypted file on your machine.')}
+            </p>
+            <div className="row wrap">
+              {DOWNLOADS.map(([label, file]) => (
+                <a key={file} className="btn" href={DOWNLOAD + file}>
+                  {t(label)}
+                </a>
+              ))}
+            </div>
+            <p className="hint">{t('The downloads are not code-signed, so Windows and macOS show a warning the first time you open them.')}</p>
+          </div>
+        </section>
+      )}
 
       {!bridge.isDesktop && (
         <section className="about-split">

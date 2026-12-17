@@ -124,7 +124,7 @@ try {
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
   const arSlugs = locs.filter((u) => /calmtide\.org\/ar\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
-  assert.equal(slugs.length, 14, `expected 14 English guides in the sitemap, found ${slugs.length}`);
+  assert.equal(slugs.length, 19, `expected 19 English guides in the sitemap, found ${slugs.length}`);
   assert.deepEqual(arSlugs, slugs, 'every guide should have an Arabic version');
   assert.ok(locs.includes('https://calmtide.org/?lang=ar'), 'the Arabic address should be in the sitemap');
   assert.ok(locs.every((u) => u.startsWith('https://calmtide.org/')));
@@ -161,7 +161,7 @@ try {
     assert.ok(info.description.length >= 110 && info.description.length <= 165, `${id}: description length ${info.description.length}`);
     assert.ok(info.words >= 350, `${id}: only ${info.words} words`);
     assert.deepEqual(info.data, ['Article', 'FAQPage', 'BreadcrumbList']);
-    assert.match(info.start, ar ? /^\.\.\/\.\.\/\?start=[a-z-]+&lang=ar$/ : /^\.\.\/\?start=[a-z-]+$/, `${id}: start link`);
+    assert.match(info.start, ar ? /^\.\.\/\.\.\/\?start=[a-z0-9-]+&lang=ar$/ : /^\.\.\/\?start=[a-z0-9-]+$/, `${id}: start link`);
     assert.ok(info.overflow <= 0, `${id} overflows sideways on a phone`);
     assert.equal(info.edge, 0, `${id}: text touches the screen edge on a phone`);
     titles.add(info.title);
@@ -227,7 +227,7 @@ try {
     const words = await a.evaluate(() => {
       const copy = document.body.cloneNode(true);
       copy.querySelectorAll('[lang="en"], .mono, .kbd, select, input, textarea, noscript, script, style').forEach((el) => el.remove());
-      const allowed = new Set(['Calmtide', 'EMDR', 'SUD', 'VoC', 'CSV', 'GitHub', 'BJPsych', 'Open', 'NICE', 'EMDRIA', 'Europe', 'English', 'calmtide', 'org', 'web', 'EFT']);
+      const allowed = new Set(['Calmtide', 'EMDR', 'SUD', 'VoC', 'CSV', 'GitHub', 'BJPsych', 'Open', 'NICE', 'EMDRIA', 'Europe', 'English', 'calmtide', 'org', 'web', 'EFT', 'Apple', 'Intel']);
       return [...new Set((copy.innerText.replaceAll('Calmtide', ' ').match(/[A-Za-z]{3,}/g) ?? []).filter((w) => !allowed.has(w)))];
     });
     assert.deepEqual(words, [], `English text left on the Arabic ${where} screen`);

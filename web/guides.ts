@@ -680,4 +680,244 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
     ],
     sources: ['shapiro'],
   },
+
+  '4-7-8-breathing': {
+    metaTitle: '4-7-8 breathing: how to do it, with a free guided pacer',
+    description:
+      '4-7-8 breathing is in for four, hold for seven, out for eight. Learn the steps, what is known about it, who should skip it, and follow a free pacer.',
+    h1: '4-7-8 breathing: how to do it',
+    lead: '4-7-8 breathing is a slow pattern with a long hold and an even longer exhale: in for four, hold for seven, out for eight. Many people use it to wind down before sleep.',
+    start: 'breath-478',
+    startLabel: 'Start the 4-7-8 pacer',
+    sections: [
+      {
+        h: 'Steps',
+        html: `<ol>
+<li><strong>Breathe in</strong> quietly through your nose for a count of four.</li>
+<li><strong>Hold</strong> your breath for a count of seven. Keep it soft, with no straining.</li>
+<li><strong>Breathe out</strong> slowly through your mouth for a count of eight.</li>
+<li><strong>Repeat for four rounds.</strong> That takes a little over a minute.</li>
+</ol>
+<p>The counts matter less than the ratio. If seven and eight feel too long, count faster and keep the same proportions.</p>`,
+      },
+      {
+        h: 'Follow a pacer',
+        html: `<p>Calmtide shows a circle that fills as you breathe in, stays full while you hold, and empties slowly as you breathe out, with the seconds counted for you and a soft tone at each change. It runs for four rounds and can be repeated. It is free, with no account.</p>`,
+      },
+      {
+        h: 'What is known about it',
+        html: `<p>The pattern was popularised by the physician Andrew Weil and comes from yogic breathing. It has been studied far less than its popularity suggests. What does have reasonable evidence is slow breathing in general: a 2023 meta-analysis of randomised trials found that breathing practices lower stress and, modestly, anxiety. A long exhale, which 4-7-8 has, is the common feature of the patterns that calm people fastest.</p>`,
+      },
+      {
+        h: 'Who should skip it',
+        html: `<ul>
+<li>If you are pregnant, or have a heart or lung condition, avoid breath-holds unless your doctor agrees.</li>
+<li>If you feel dizzy, tingly or short of breath, stop and breathe normally.</li>
+<li>If holding your breath makes you more anxious, use a pattern with no hold, such as cyclic sighing or four in, six out.</li>
+</ul>`,
+      },
+      {
+        h: 'When to use it',
+        html: `<p>At bedtime, after waking in the night, or when you have a minute to slow down. It is not well suited to the first moments of a panic attack, when a long hold can feel like too much; start with slow exhales and grounding instead.</p>`,
+      },
+    ],
+    faq: [
+      { q: 'How many rounds of 4-7-8 breathing should I do?', a: 'Start with four rounds. After a few weeks of practice some people go up to eight.' },
+      { q: 'Does 4-7-8 breathing help you sleep?', a: 'Many people find it helps them settle. It has not been well tested as a sleep treatment, so treat it as a wind-down habit.' },
+      { q: 'Is 4-7-8 breathing safe?', a: 'For most healthy adults, yes. Avoid breath-holds in pregnancy or with a heart or lung condition unless your doctor agrees, and stop if you feel dizzy.' },
+    ],
+    sources: ['fincham', 'balban'],
+  },
+
+  'panic-attack-grounding': {
+    metaTitle: 'Panic attack: what to do right now (free grounding guide)',
+    description:
+      'In a panic attack, slow your out-breath and bring your attention back to the room. Simple steps that help, when to get medical help, and a free guided exercise.',
+    h1: 'Panic attack: what to do right now',
+    lead: 'A panic attack is a sudden wave of intense fear with strong physical symptoms. It is frightening and it passes. These steps can help you ride it out.',
+    start: 'grounding',
+    startLabel: 'Start guided grounding now',
+    sections: [
+      {
+        h: 'First, right now',
+        html: `<ol>
+<li><strong>Breathe out slowly.</strong> Make the out-breath longer than the in-breath. Do not try to take big breaths in.</li>
+<li><strong>Press your feet into the floor.</strong> Feel the ground or the chair holding you.</li>
+<li><strong>Name what you can see.</strong> Five things in front of you, out loud if you can.</li>
+<li><strong>Remind yourself:</strong> this is panic, it peaks and it passes, usually within minutes.</li>
+<li><strong>Stay where you are if it is safe.</strong> Let the wave pass before you move on.</li>
+</ol>`,
+      },
+      {
+        h: 'When to get medical help',
+        html: `<p>Panic symptoms can look like other problems. <strong>Call your local emergency number</strong> if you have chest pain or pressure, pain spreading to your arm or jaw, fainting, or trouble breathing that does not ease, or if this is your first episode and you are not sure what it is. It is always reasonable to be checked.</p>`,
+      },
+      {
+        h: 'What a panic attack is',
+        html: `<p>It is the body's alarm system firing when there is no immediate danger. Common symptoms are a racing heart, shortness of breath, chest tightness, dizziness, shaking, sweating, tingling, and a feeling of unreality or of losing control. Symptoms usually peak within about ten minutes and then fade, leaving you tired.</p>`,
+      },
+      {
+        h: 'A guided exercise',
+        html: `<p>Calmtide's grounding exercise walks you through your five senses one at a time, then paces three slow breaths. Its Stop &amp; ground screen offers the same help at any moment, with a breathing circle to follow. It is free and works offline, so it is there when you need it.</p>`,
+      },
+      {
+        h: 'Between attacks',
+        html: `<ul>
+<li>Practise slow breathing for a few minutes a day, so it is familiar when panic comes.</li>
+<li>Cut back on caffeine if you notice it sets attacks off.</li>
+<li>Recurring panic attacks are very treatable. Cognitive behavioural therapy has the strongest evidence. See a doctor or a licensed mental-health professional.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: 'How long does a panic attack last?', a: 'Most peak within about ten minutes and ease over the following minutes, though some tiredness and unease can linger.' },
+      { q: 'Can a panic attack hurt you?', a: 'A panic attack itself is not dangerous, though it feels as if it is. If you are unsure whether it is panic, or you have chest pain, get medical help.' },
+      { q: 'Should I breathe into a paper bag?', a: 'No. It is no longer recommended. Slow your breathing by lengthening the out-breath instead.' },
+    ],
+    sources: ['fincham', 'balban'],
+  },
+
+  'light-stream-exercise': {
+    metaTitle: 'Light stream exercise: a free guided relaxation from EMDR',
+    description:
+      'The light stream exercise uses the image of a healing light to ease tension held in the body. Steps from EMDR practice, and a free guided version.',
+    h1: 'The light stream exercise',
+    lead: 'The light stream is a guided visualisation for physical tension: a knot in the stomach, a tight chest, a clenched jaw. You picture a soothing light flowing through the place that feels tense.',
+    start: 'light-stream',
+    startLabel: 'Start the guided light stream',
+    sections: [
+      {
+        h: 'Steps',
+        html: `<ol>
+<li><strong>Find the tension.</strong> Scan your body and notice where unease sits most strongly.</li>
+<li><strong>Describe it.</strong> If it had a shape, what would it be? A size, a colour, a temperature, a texture?</li>
+<li><strong>Choose a colour</strong> you associate with calm or healing.</li>
+<li><strong>Imagine light of that colour</strong> coming in through the top of your head. Its source is endless.</li>
+<li><strong>Direct the light at the shape.</strong> Let it flow into and around it. Notice what happens to its size and colour.</li>
+<li><strong>Let the light fill your whole body</strong>, from your head down to your feet.</li>
+</ol>`,
+      },
+      {
+        h: 'Why it works for some people',
+        html: `<p>Describing a sensation as a shape puts a little distance between you and it: you are observing it, not caught in it. The imagery then gives your attention something soothing to stay with. You are describing a body sensation only; there is no need to think about why it is there.</p>`,
+      },
+      {
+        h: 'A guided version',
+        html: `<p>Calmtide leads you through each step with unhurried, timed pauses and a soft bell when it is time to move on, then pairs the eased feeling with two short sets of slow left-right movement. It is free and private.</p>`,
+      },
+      {
+        h: 'Where it comes from',
+        html: `<p>The light stream is taught in the preparation phase of EMDR therapy and is often used to close a session calmly. It has long clinical use but has not been tested in trials on its own. If visualising is hard for you, slow breathing or the butterfly hug may suit you better.</p>
+<p><strong>One rule:</strong> if anything upsetting comes up, stop, open your eyes and look around the room.</p>`,
+      },
+    ],
+    faq: [
+      { q: 'What if the tension does not change?', a: 'That is common at first. Stay with the light a little longer, or switch to slow breathing. Persistent pain should be checked by a doctor.' },
+      { q: 'How long does the light stream take?', a: 'About five minutes. It can be shortened to a minute or two once you know it.' },
+      { q: 'Do I need to believe in anything for it to work?', a: 'No. It is an imagery exercise for directing attention, with no belief required.' },
+    ],
+    sources: ['shapiro'],
+  },
+
+  'emdr-resourcing': {
+    metaTitle: 'EMDR resourcing: what it is, and a free exercise to try',
+    description:
+      'Resourcing in EMDR means strengthening inner qualities such as calm, courage or feeling supported before any trauma work. How it is done, and a free exercise.',
+    h1: 'EMDR resourcing: building inner resources',
+    lead: 'In EMDR, resourcing means deliberately strengthening helpful inner states, such as calm, courage or the feeling of being supported, so that you have something steady to draw on.',
+    start: 'inner-strength',
+    startLabel: 'Start the inner strength exercise',
+    sections: [
+      {
+        h: 'What a resource is',
+        html: `<ul>
+<li><strong>A memory</strong> of a time you felt capable, calm or cared for.</li>
+<li><strong>A person or figure</strong>, real or imagined, who carries a quality you need: someone protective, wise or kind.</li>
+<li><strong>A place</strong> where you feel at ease.</li>
+<li><strong>A symbol or image</strong> that stands for strength to you.</li>
+</ul>`,
+      },
+      {
+        h: 'How it is done',
+        html: `<ol>
+<li>Choose a quality that would help you now.</li>
+<li>Find a memory, person or image that holds it.</li>
+<li>Bring it to mind in detail and notice where you feel it in your body.</li>
+<li>Strengthen it with a few slow, short sets of left-right stimulation.</li>
+<li>Give it a cue word.</li>
+<li>Picture yourself carrying it into an ordinary moment in the days ahead.</li>
+</ol>
+<p>Therapists call the fuller version Resource Development and Installation.</p>`,
+      },
+      {
+        h: 'Why therapists use it',
+        html: `<p>Before working on difficult memories, an EMDR therapist makes sure the client can settle themselves and has enough steadiness to draw on. For people with a long history of stress or trauma, this preparation can take several sessions, and it is useful in its own right.</p>`,
+      },
+      {
+        h: 'A free exercise',
+        html: `<p>Calmtide's inner strength exercise follows these steps: you name a quality, recall where it comes from, strengthen it with slow sets, and rehearse taking it forward. The calm place exercise is another resource of the same kind. Both are free.</p>
+<p><strong>One rule:</strong> keep to positive material. If the memory turns difficult, stop and choose a different one.</p>`,
+      },
+      {
+        h: 'How strong is the evidence?',
+        html: `<p>Resourcing is standard in EMDR and widely valued by clinicians. The research is thinner: it rests mostly on clinical experience, and at least one laboratory study questioned whether the left-right stimulation adds to positive imagery. The imagery itself is doing much of the work.</p>`,
+      },
+    ],
+    faq: [
+      { q: 'Can I do resourcing on my own?', a: 'Yes. Unlike trauma processing, resourcing uses only positive material and is commonly practised at home.' },
+      { q: 'Why slow stimulation for resourcing?', a: 'Slow, short sets are used to strengthen a pleasant state. Fast, long sets are for reprocessing memories in therapy.' },
+      { q: 'What if I cannot think of a good memory?', a: 'Use a person you admire, a character from a story, or an animal or place that carries the quality. It does not have to be your own memory.' },
+    ],
+    sources: ['shapiro', 'hornsveld'],
+  },
+
+  'calming-exercises-for-anxiety': {
+    metaTitle: 'Calming exercises for anxiety: 8 you can do now, free',
+    description:
+      'Eight calming exercises for anxiety and stress, from slow breathing to grounding and the butterfly hug, with what each is best for. All free and guided.',
+    h1: 'Calming exercises for anxiety',
+    lead: 'When anxiety or stress builds, a few minutes of the right exercise can bring it down. Here are eight, with what each is best for. All of them are free and guided in Calmtide.',
+    start: 'breath-sigh',
+    startLabel: 'Start with five minutes of slow breathing',
+    sections: [
+      {
+        h: 'For a sudden spike',
+        html: `<ul>
+<li><strong><a href="../panic-attack-grounding/">Grounding during panic</a>.</strong> Long out-breaths and attention on the room.</li>
+<li><strong><a href="../5-4-3-2-1-grounding/">5-4-3-2-1 grounding</a>.</strong> Use your five senses to come back to the present.</li>
+<li><strong><a href="../cyclic-sighing/">Cyclic sighing</a>.</strong> Two inhales, one long exhale. The fastest breathing pattern to learn.</li>
+</ul>`,
+      },
+      {
+        h: 'For everyday tension',
+        html: `<ul>
+<li><strong><a href="../butterfly-hug/">The butterfly hug</a>.</strong> Slow alternating taps on your chest. No screen needed.</li>
+<li><strong><a href="../box-breathing/">Box breathing</a>.</strong> Four equal counts, for steadying focus.</li>
+<li><strong><a href="../light-stream-exercise/">The light stream</a>.</strong> For tension held in the body.</li>
+</ul>`,
+      },
+      {
+        h: 'For worry and trouble sleeping',
+        html: `<ul>
+<li><strong><a href="../container-exercise/">The container</a>.</strong> Set worries aside until a better time.</li>
+<li><strong><a href="../4-7-8-breathing/">4-7-8 breathing</a>.</strong> A slow pattern for winding down at bedtime.</li>
+<li><strong><a href="../calm-place-exercise/">The calm place</a>.</strong> A mental place to return to.</li>
+</ul>`,
+      },
+      {
+        h: 'Which have the best evidence?',
+        html: `<p>Slow breathing is the best supported. A 2023 meta-analysis of randomised trials found that breathing practices lower stress and, modestly, anxiety, and a 2023 trial found five minutes a day improved mood over a month. Grounding and the imagery exercises are widely taught and low-risk, with less formal research behind them. The most useful exercise is the one you will actually do, so try a few and keep what works.</p>`,
+      },
+      {
+        h: 'When exercises are not enough',
+        html: `<p>These are skills for difficult moments, not a treatment for an anxiety disorder. If anxiety keeps returning, stops you doing ordinary things, or comes with panic attacks, see a doctor or a licensed mental-health professional. If you are in danger or thinking about ending your life, call your local emergency number now.</p>`,
+      },
+    ],
+    faq: [
+      { q: 'What is the quickest way to calm anxiety?', a: 'Lengthen your out-breath. One to three slow sighs, with the exhale twice as long as the inhale, works within a minute for many people.' },
+      { q: 'How often should I practise?', a: 'A few minutes a day builds the skill, so it is available when you need it. Trials of breathing practice used five minutes a day.' },
+      { q: 'Are these exercises free?', a: 'Yes. Calmtide is free for everyone, with no account, subscription or adverts.' },
+    ],
+    sources: ['fincham', 'balban', 'shapiro'],
+  },
 };

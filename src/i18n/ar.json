@@ -404,5 +404,16 @@
   "A short safety check comes first. It takes under a minute.": "يسبق ذلك تفقّد قصير للسلامة، لا يستغرق دقيقة.",
   "Calmtide · free for everyone · calmtide.org": "Calmtide · مجاني للجميع · calmtide.org",
   "Not a medical device. Does not diagnose, treat or cure any condition.": "ليس جهازًا طبيًا. لا يشخّص أي حالة ولا يعالجها ولا يشفيها.",
-  "web": "ويب"
+  "web": "ويب",
+  "4-7-8 breathing": "تنفّس 4-7-8",
+  "In for four, hold for seven, out for eight.": "شهيق لأربع، حبس لسبع، زفير لثمانٍ.",
+  "quietly through your nose": "بهدوء من أنفك",
+  "slowly through your mouth": "ببطء من فمك",
+  "Desktop app": "تطبيق سطح المكتب",
+  "Prefer an app on your computer? The desktop version is the same tool, free, and keeps its data in an encrypted file on your machine.": "تفضّل تطبيقًا على حاسوبك؟ نسخة سطح المكتب هي الأداة نفسها، مجانية، وتحفظ بياناتها في ملف مشفّر على جهازك.",
+  "Windows": "ويندوز",
+  "Mac (Apple chip)": "ماك (معالج Apple)",
+  "Mac (Intel)": "ماك (معالج Intel)",
+  "Linux": "لينكس",
+  "The downloads are not code-signed, so Windows and macOS show a warning the first time you open them.": "ملفات التنزيل غير موقّعة رقميًا، لذلك يعرض ويندوز وماك تحذيرًا عند فتحها أول مرة."
 }

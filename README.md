@@ -16,7 +16,7 @@ up a distressing memory. See [docs/RESEARCH.md](docs/RESEARCH.md) for the eviden
 | | |
 |---|---|
 | **Check-in** | Rate distress 0 to 10; the app suggests where to start. High distress gets grounding and breathing first, not imagery. |
-| **10 guided exercises** | Calm place, butterfly hug, container, light stream, inner strength, four elements, 5-4-3-2-1 grounding, cyclic sighing, coherent breathing, box breathing. |
+| **11 guided exercises** | Calm place, butterfly hug, container, light stream, inner strength, four elements, 5-4-3-2-1 grounding, cyclic sighing, coherent breathing, box breathing, 4-7-8 breathing. |
 | **Free practice** | Slow, short sets with your own settings. Capped at 0.8 Hz and 16 passes. |
 | **Three channels** | A moving dot (6 paths, 3 shapes), stereo tones (4 timbres, alternating or gliding), and game-controller pulses. Optional background waves. |
 | **Stop & ground** | Always one click or `Esc` away. Silences everything and walks you back to the room. |
@@ -62,8 +62,8 @@ if any string lacks a translation, and the web test walks every screen in Arabic
 
 ### Search visibility
 
-The web build also writes fourteen static guide pages in English (`/butterfly-hug/`, `/box-breathing/`, `/what-is-emdr/` and so
-on) and the same fourteen in Arabic under `/ar/`, each answering one group of real searches and linking into the matching
+The web build also writes nineteen static guide pages in English (`/butterfly-hug/`, `/box-breathing/`, `/what-is-emdr/` and so
+on) and the same nineteen in Arabic under `/ar/`, each answering one group of real searches and linking into the matching
 exercise with `/?start=<exercise id>`. Their text lives in `web/guides.ts` and `web/guides.ar.ts`; the lists are in
 `web/guide-list.ts`. The build also writes `sitemap.xml`, and fails if a guide is too thin or its
 description is too long for a search snippet. Guide pages contain no JavaScript.

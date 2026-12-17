@@ -485,6 +485,31 @@ export const EXERCISES: Exercise[] = [
       },
     ],
   },
+  {
+    id: 'breath-478',
+    title: '4-7-8 breathing',
+    category: 'breath',
+    minutes: 2,
+    tagline: 'In for four, hold for seven, out for eight.',
+    goodFor: 'Winding down at bedtime. Four rounds are enough to begin with.',
+    steps: [
+      {
+        kind: 'read',
+        title: 'How it works',
+        body: [
+          'Breathe in quietly through your nose for four, hold for seven, then breathe out slowly through your mouth for eight. The long hold and longer exhale slow everything down.',
+          'Begin with four rounds. If the hold feels like a strain, or you feel light-headed, stop and breathe normally; cyclic sighing is a gentler alternative. Skip breath-holds if you are pregnant or have a heart or lung condition, unless your doctor agrees.',
+        ],
+      },
+      {
+        kind: 'breath',
+        title: '4-7-8 breathing',
+        body: ['Follow the circle for four rounds.'],
+        pattern: '478',
+        seconds: 76,
+      },
+    ],
+  },
 ];
 
 export const SENSES: { count: number; sense: string; hint: string }[] = [
