@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { detectLang, missing, setLang } from './lib/i18n';
 import { chooseLang, flush, getData, loadStore } from './lib/store';
+import { startOfflineSupport } from './lib/update';
 import './styles.css';
 
 // Lets tests confirm that nothing on screen fell back to English while Arabic is selected.
@@ -27,6 +28,4 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // Web build only: cache the app so it keeps working with no connection.
-if (import.meta.env.MODE === 'web' && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined));
-}
+if (import.meta.env.MODE === 'web') startOfflineSupport();

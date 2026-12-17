@@ -33,7 +33,8 @@ async function freshPage(request, cache) {
   const timer = setTimeout(() => controller.abort(), PAGE_TIMEOUT_MS);
   try {
     const response = await fetch(request, { cache: 'no-cache', signal: controller.signal });
-    if (response.ok) return response;
+    // A redirect (for example an address typed without its last slash) is handed back for the browser to follow.
+    if (response.ok || response.type === 'opaqueredirect') return response;
     throw new Error(`status ${response.status}`);
   } catch {
     return (await cache.match(request, { ignoreSearch: true })) || (await cache.match('./index.html')) || Response.error();

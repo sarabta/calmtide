@@ -2,7 +2,7 @@
 //   npm run test:web
 // Set CALMTIDE_SHOTS=<dir> to also save screenshots there.
 import assert from 'node:assert/strict';
-import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import http from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -14,7 +14,12 @@ if (shots) mkdirSync(shots, { recursive: true });
 
 /* ---- a plain static file server, like any web host ---- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
+let release = 0; // raised by the test to imitate publishing a new version of the site
 const server = http.createServer((req, res) => {
+  if (release && new URL(req.url, 'http://x').pathname === '/sw.js') {
+    res.writeHead(200, { 'content-type': 'text/javascript' });
+    return res.end(readFileSync(path.join(root, 'sw.js'), 'utf8').replace(/const VERSION = '[^']+'/, `const VERSION = 'release-${release}'`));
+  }
   let file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!file.startsWith(root)) return res.writeHead(403).end();
   if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html');
@@ -360,6 +365,30 @@ try {
   assert.equal(await l.getByRole('button', { name: 'Stop and ground' }).isVisible(), true);
   step('sideways phone: the dot has the whole screen to travel');
   await wide.close();
+
+  /* ================= a new release reaches a browser that already has the site ================= */
+  const returning = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+  const r = await returning.newPage();
+  await r.goto(base);
+  await onboard(r);
+  await r.evaluate(() => navigator.serviceWorker.ready);
+  await r.reload();
+  await nav(r, 'Free practice').click();
+  await r.evaluate(() => (window.stillTheSamePage = true));
+  release = 1;
+  // Coming back to the tab is when the site asks whether there is something newer.
+  await r.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await r.waitForFunction(async () => (await caches.keys()).includes('calmtide-release-1'), null, { timeout: 15000 });
+  await r.waitForTimeout(600);
+  assert.equal(await r.evaluate(() => window.stillTheSamePage), true, 'the page must not reload during practice');
+  const reloaded = r.waitForEvent('load');
+  await nav(r, 'Home').click();
+  await reloaded;
+  await nav(r, 'Home').waitFor();
+  assert.equal(await r.evaluate(() => window.stillTheSamePage), undefined);
+  assert.deepEqual(await r.evaluate(() => caches.keys()), ['calmtide-release-1']);
+  step('a new release is picked up when the tab comes back, and loads once practice is over');
+  await returning.close();
 
   console.log('All checks passed.');
 } finally {

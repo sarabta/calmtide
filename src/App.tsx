@@ -4,6 +4,7 @@ import { Onboarding } from './components/Onboarding';
 import { exerciseById } from './content/exercises';
 import { bridge } from './lib/bridge';
 import { useData } from './lib/store';
+import { setBusy } from './lib/update';
 import { About } from './views/About';
 import { Exercises, Home } from './views/Home';
 import { Learn } from './views/Learn';
@@ -77,6 +78,12 @@ export function App() {
     media.addEventListener('change', apply);
     return () => media.removeEventListener('change', apply);
   }, [data.settings.theme]);
+
+  // A new release of the website never reloads the page under someone who is mid-exercise or mid-setup.
+  const occupied = view.name === 'run' || view.name === 'free' || view.name === 'clinician' || (!data.onboardedAt && entered);
+  useEffect(() => {
+    setBusy(occupied);
+  }, [occupied]);
 
   if (!data.onboardedAt) {
     // Website visitors first see what Calmtide is and that it is free; the desktop app goes straight to setup.
