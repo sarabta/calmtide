@@ -27,6 +27,9 @@ const WEB_HEAD = `
     <meta name="theme-color" content="#10151c" />
     <meta name="google-site-verification" content="nCBBCfghVBdG5kJRMVULTROADCyPU4QKl9HbpnEJO28" />
     <link rel="canonical" href="${SITE}" />
+    <link rel="alternate" hreflang="en" href="${SITE}" />
+    <link rel="alternate" hreflang="ar" href="${SITE}?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
@@ -76,7 +79,7 @@ function htmlPlugin(web: boolean, build: boolean): Plugin {
 
 /** Writes the guide pages and sitemap, then sw.js with the exact list of built files so the site works offline. */
 function offlineWorker(outDir: string): Plugin {
-  const skip = new Set(['sw.js', '.htaccess', '_headers', 'robots.txt', 'og.png', 'sitemap.xml']);
+  const skip = new Set(['sw.js', '.htaccess', '_headers', 'robots.txt', 'og.png', 'sitemap.xml', 'llms.txt']);
   const walk = (dir: string, base = ''): string[] =>
     readdirSync(dir).flatMap((name) => {
       const rel = base ? `${base}/${name}` : name;

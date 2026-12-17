@@ -1,10 +1,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { flush, loadStore } from './lib/store';
+import { detectLang, missing, setLang } from './lib/i18n';
+import { flush, getData, loadStore } from './lib/store';
 import './styles.css';
 
+// Lets tests confirm that nothing on screen fell back to English while Arabic is selected.
+(window as unknown as { calmtideMissingText: Set<string> }).calmtideMissingText = missing;
+
 void loadStore().then(() => {
+  setLang(detectLang(getData().settings.lang));
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />

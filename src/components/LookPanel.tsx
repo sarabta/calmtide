@@ -1,6 +1,7 @@
 import { audio } from '../lib/audio';
 import { controllerName, pulse } from '../lib/haptics';
 import type { AmbientKind, AudioMode, BlsLook, Easing, PathKind, ShapeKind, ToneKind } from '../lib/types';
+import { t } from '../lib/i18n';
 
 const COLORS = ['#7fd1c7', '#8fb8f2', '#c3a6f0', '#f2b880', '#f0a3b1', '#b9dba0', '#f4f1ea'];
 const BACKGROUNDS = ['#0d1218', '#000000', '#14202b', '#1d1a26', '#e9e5dc'];
@@ -95,76 +96,76 @@ export function LookPanel({ look, onChange, photosensitive }: { look: BlsLook; o
   return (
     <div className="panel-sections">
       <section>
-        <h4>Channels</h4>
+        <h4>{t('Channels')}</h4>
         <Toggle
-          label="Moving dot"
+          label={t('Moving dot')}
           checked={look.visual}
           onChange={(v) => set('visual', v)}
-          hint={photosensitive ? 'You reported sensitivity to moving light. Check with your doctor before turning this on.' : undefined}
+          hint={photosensitive ? t('You reported sensitivity to moving light. Check with your doctor before turning this on.') : undefined}
         />
-        <Toggle label="Left-right sound" checked={look.audio} onChange={(v) => set('audio', v)} hint="Needs headphones" />
+        <Toggle label={t('Left-right sound')} checked={look.audio} onChange={(v) => set('audio', v)} hint={t('Needs headphones')} />
         <Toggle
-          label="Controller pulses"
+          label={t('Controller pulses')}
           checked={look.haptic}
           onChange={(v) => {
             set('haptic', v);
             if (v) pulse('left');
           }}
-          hint={look.haptic ? (pad ? `Connected: ${pad.slice(0, 40)}` : 'Press any button on a game controller to connect it') : 'Hold a game controller for tactile taps'}
+          hint={look.haptic ? (pad ? t('Connected: {name}', { name: pad.slice(0, 40) }) : t('Press any button on a game controller to connect it')) : t('Hold a game controller for tactile taps')}
         />
       </section>
 
       <section>
-        <h4>Movement</h4>
+        <h4>{t('Movement')}</h4>
         <label className="select">
-          <span className="field-label">Path</span>
+          <span className="field-label">{t('Path')}</span>
           <select value={look.path} onChange={(e) => set('path', e.target.value as PathKind)}>
             {PATHS.map(([v, l]) => (
               <option key={v} value={v}>
-                {l}
+                {t(l)}
               </option>
             ))}
           </select>
         </label>
         <label className="select">
-          <span className="field-label">Motion</span>
+          <span className="field-label">{t('Motion')}</span>
           <select value={look.easing} onChange={(e) => set('easing', e.target.value as Easing)}>
-            <option value="smooth">Smooth (slows at the edges)</option>
-            <option value="linear">Even speed</option>
+            <option value="smooth">{t('Smooth (slows at the edges)')}</option>
+            <option value="linear">{t('Even speed')}</option>
           </select>
         </label>
-        <Range label="Travel" value={look.travel} min={0.4} max={1} step={0.02} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set('travel', v)} />
+        <Range label={t('Travel')} value={look.travel} min={0.4} max={1} step={0.02} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set('travel', v)} />
       </section>
 
       <section>
-        <h4>Appearance</h4>
+        <h4>{t('Appearance')}</h4>
         <label className="select">
-          <span className="field-label">Shape</span>
+          <span className="field-label">{t('Shape')}</span>
           <select value={look.shape} onChange={(e) => set('shape', e.target.value as ShapeKind)}>
             {SHAPES.map(([v, l]) => (
               <option key={v} value={v}>
-                {l}
+                {t(l)}
               </option>
             ))}
           </select>
         </label>
-        <Range label="Size" value={look.size} min={20} max={96} step={2} format={(v) => `${v}px`} onChange={(v) => set('size', v)} />
-        <Swatches label="Colour" value={look.color} options={COLORS} onChange={(v) => set('color', v)} />
-        <Swatches label="Background" value={look.background} options={BACKGROUNDS} onChange={(v) => set('background', v)} />
-        <Toggle label="Soft trail" checked={look.trail} onChange={(v) => set('trail', v)} />
+        <Range label={t('Size')} value={look.size} min={20} max={96} step={2} format={(v) => `${v}px`} onChange={(v) => set('size', v)} />
+        <Swatches label={t('Colour')} value={look.color} options={COLORS} onChange={(v) => set('color', v)} />
+        <Swatches label={t('Background')} value={look.background} options={BACKGROUNDS} onChange={(v) => set('background', v)} />
+        <Toggle label={t('Soft trail')} checked={look.trail} onChange={(v) => set('trail', v)} />
       </section>
 
       <section>
-        <h4>Sound</h4>
+        <h4>{t('Sound')}</h4>
         <label className="select">
-          <span className="field-label">Style</span>
+          <span className="field-label">{t('Style')}</span>
           <select value={look.audioMode} onChange={(e) => set('audioMode', e.target.value as AudioMode)}>
-            <option value="alternate">A tone on each side</option>
-            <option value="glide">One tone that travels</option>
+            <option value="alternate">{t('A tone on each side')}</option>
+            <option value="glide">{t('One tone that travels')}</option>
           </select>
         </label>
         <label className="select">
-          <span className="field-label">Tone</span>
+          <span className="field-label">{t('Tone')}</span>
           <select
             value={look.tone}
             onChange={(e) => {
@@ -176,23 +177,23 @@ export function LookPanel({ look, onChange, photosensitive }: { look: BlsLook; o
           >
             {TONES.map(([v, l]) => (
               <option key={v} value={v}>
-                {l}
+                {t(l)}
               </option>
             ))}
           </select>
         </label>
-        <Range label="Volume" value={look.volume} min={0} max={1} step={0.05} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set('volume', v)} />
+        <Range label={t('Volume')} value={look.volume} min={0} max={1} step={0.05} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set('volume', v)} />
         <label className="select">
-          <span className="field-label">Background sound</span>
+          <span className="field-label">{t('Background sound')}</span>
           <select value={look.ambient} onChange={(e) => set('ambient', e.target.value as AmbientKind)}>
-            <option value="off">None</option>
-            <option value="ocean">Slow waves</option>
-            <option value="brown">Steady low noise</option>
+            <option value="off">{t('None')}</option>
+            <option value="ocean">{t('Slow waves')}</option>
+            <option value="brown">{t('Steady low noise')}</option>
           </select>
         </label>
         {look.ambient !== 'off' && (
           <Range
-            label="Background volume"
+            label={t('Background volume')}
             value={look.ambientVolume}
             min={0}
             max={1}

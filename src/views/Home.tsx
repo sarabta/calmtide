@@ -2,19 +2,20 @@ import { useState } from 'react';
 import type { Go } from '../App';
 import { Icon } from '../components/Icon';
 import { Sud } from '../components/Sud';
-import { EXERCISES, exerciseById, suggestFor, type Category, type Exercise } from '../content/exercises';
+import { allExercises, exerciseById, suggestFor, type Category, type Exercise } from '../content/exercises';
 import { computeStats, useData } from '../lib/store';
+import { t } from '../lib/i18n';
 
 const CATEGORY_LABEL: Record<Category, string> = { resource: 'Resource', breath: 'Breathing', ground: 'Grounding' };
 
 export function ExerciseCard({ ex, go, featured }: { ex: Exercise; go: Go; featured?: boolean }) {
   return (
     <button className={`card exercise ${featured ? 'featured' : ''}`} onClick={() => go({ name: 'run', id: ex.id })}>
-      <span className={`tag tag-${ex.category}`}>{CATEGORY_LABEL[ex.category]}</span>
+      <span className={`tag tag-${ex.category}`}>{t(CATEGORY_LABEL[ex.category])}</span>
       <strong>{ex.title}</strong>
       <span className="card-text">{featured ? ex.goodFor : ex.tagline}</span>
       <span className="card-foot">
-        {ex.minutes} min <Icon name="arrow" size={16} />
+        {ex.minutes}{' '}{t('min')}{' '}<Icon name="arrow" size={16} />
       </span>
     </button>
   );
@@ -35,16 +36,15 @@ export function Home({ go }: { go: Go }) {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>{greeting()}</h1>
-        <p className="lead">A few quiet minutes, free for everyone. Check in first, and Calmtide will suggest where to start.</p>
+        <h1>{t(greeting())}</h1>
+        <p className="lead">{t('A few quiet minutes, free for everyone. Check in first, and Calmtide will suggest where to start.')}</p>
       </header>
 
       {data.safety.needsSupport && (
         <p className="callout">
-          You told us you are carrying a lot. Use these exercises alongside professional support, keep sessions short, and stop at the
-          first sign of distress.{' '}
+          {t('You told us you are carrying a lot. Use these exercises alongside professional support, keep sessions short, and stop at the first sign of distress.')}{' '}
           <button className="link" onClick={() => go({ name: 'learn' })}>
-            Support options
+            {t('Support options')}
           </button>
         </p>
       )}
@@ -53,7 +53,7 @@ export function Home({ go }: { go: Go }) {
         <Sud value={sud} onChange={setSud} />
         {pick && (
           <div className="suggest">
-            <p>{pick.message}</p>
+            <p>{t(pick.message)}</p>
             <div className="grid three">
               {pick.ids.map((id) => (
                 <ExerciseCard key={id} ex={exerciseById(id)!} go={go} featured />
@@ -61,9 +61,9 @@ export function Home({ go }: { go: Go }) {
             </div>
             {sud !== null && sud >= 9 && (
               <p className="hint">
-                If this feels unmanageable or you feel unsafe, please reach out to someone now.{' '}
+                {t('If this feels unmanageable or you feel unsafe, please reach out to someone now.')}{' '}
                 <button className="link" onClick={() => go({ name: 'learn' })}>
-                  See support options
+                  {t('See support options')}
                 </button>
               </p>
             )}
@@ -73,7 +73,7 @@ export function Home({ go }: { go: Go }) {
 
       {!pick && (
         <section>
-          <h2>{data.sessions.length ? 'Good places to start' : 'New here? Start with one of these'}</h2>
+          <h2>{data.sessions.length ? t('Good places to start') : t('New here? Start with one of these')}</h2>
           <div className="grid three">
             {starters.map((ex) => (
               <ExerciseCard key={ex.id} ex={ex} go={go} featured />
@@ -85,43 +85,43 @@ export function Home({ go }: { go: Go }) {
       <section className="grid two">
         <button className="card action" onClick={() => go({ name: 'free' })}>
           <Icon name="sway" size={22} />
-          <strong>Free practice</strong>
-          <span className="card-text">Slow left-right stimulation with your own settings.</span>
+          <strong>{t('Free practice')}</strong>
+          <span className="card-text">{t('Slow left-right stimulation with your own settings.')}</span>
         </button>
         <button className="card action" onClick={() => go({ name: 'exercises' })}>
           <Icon name="grid" size={22} />
-          <strong>All {EXERCISES.length} exercises</strong>
-          <span className="card-text">Resources, breathing and grounding.</span>
+          <strong>{t('All {n} exercises', { n: allExercises().length })}</strong>
+          <span className="card-text">{t('Resources, breathing and grounding.')}</span>
         </button>
       </section>
 
       <section className="grid four stats">
         <div className="stat">
           <strong>{stats.count}</strong>
-          <span>sessions</span>
+          <span>{t('sessions')}</span>
         </div>
         <div className="stat">
           <strong>{stats.minutes}</strong>
-          <span>minutes</span>
+          <span>{t('minutes')}</span>
         </div>
         <div className="stat">
           <strong>{stats.streak}</strong>
-          <span>day streak</span>
+          <span>{t('day streak')}</span>
         </div>
         <div className="stat">
           <strong>{stats.avgDrop === null ? '–' : `${stats.avgDrop > 0 ? '−' : stats.avgDrop < 0 ? '+' : ''}${Math.abs(stats.avgDrop).toFixed(1)}`}</strong>
-          <span>average change in distress</span>
+          <span>{t('average change in distress')}</span>
         </div>
       </section>
 
       {(data.resources.calmPlace || data.resources.cueWord || data.resources.strength) && (
         <section className="card resources">
-          <h3>Your resources</h3>
+          <h3>{t('Your resources')}</h3>
           <div className="chips">
-            {data.resources.calmPlace && <span className="chip">Calm place · {data.resources.calmPlace}</span>}
-            {data.resources.cueWord && <span className="chip">Cue word · “{data.resources.cueWord}”</span>}
-            {data.resources.strength && <span className="chip">Strength · {data.resources.strength}</span>}
-            {data.resources.container && <span className="chip">Container · {data.resources.container}</span>}
+            {data.resources.calmPlace && <span className="chip">{t('Calm place ·')}{' '}{data.resources.calmPlace}</span>}
+            {data.resources.cueWord && <span className="chip">{t('Cue word · “')}{data.resources.cueWord}”</span>}
+            {data.resources.strength && <span className="chip">{t('Strength ·')}{' '}{data.resources.strength}</span>}
+            {data.resources.container && <span className="chip">{t('Container ·')}{' '}{data.resources.container}</span>}
           </div>
         </section>
       )}
@@ -138,15 +138,15 @@ export function Exercises({ go }: { go: Go }) {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>Exercises</h1>
-        <p className="lead">Each one checks in with you before and after, so you can see what helps.</p>
+        <h1>{t('Exercises')}</h1>
+        <p className="lead">{t('Each one checks in with you before and after, so you can see what helps.')}</p>
       </header>
       {groups.map(([cat, title, blurb]) => (
         <section key={cat}>
-          <h2>{title}</h2>
-          <p className="hint">{blurb}</p>
+          <h2>{t(title)}</h2>
+          <p className="hint">{t(blurb)}</p>
           <div className="grid three">
-            {EXERCISES.filter((e) => e.category === cat).map((ex) => (
+            {allExercises().filter((e) => e.category === cat).map((ex) => (
               <ExerciseCard key={ex.id} ex={ex} go={go} />
             ))}
           </div>

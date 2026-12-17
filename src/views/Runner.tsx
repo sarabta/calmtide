@@ -10,6 +10,7 @@ import { audio } from '../lib/audio';
 import { bridge } from '../lib/bridge';
 import { addSession, newId, update, useData } from '../lib/store';
 import { SELF_GUIDED_MAX_HZ, type BlsLook, type Resources } from '../lib/types';
+import { t } from '../lib/i18n';
 
 type Phase = 'before' | 'steps' | 'after' | 'summary';
 
@@ -76,12 +77,12 @@ export function Runner({ id, go }: { id: string; go: Go }) {
     <div className={`runner ${data.settings.largeText ? 'large-text' : ''}`}>
       <header className="runner-top">
         <button className="btn ghost" onClick={() => (phase === 'steps' ? setPhase('after') : go({ name: 'exercises' }))}>
-          <Icon name="x" /> {phase === 'steps' ? 'End early' : 'Close'}
+          <Icon name="x" /> {phase === 'steps' ? t('End early') : t('Close')}
         </button>
         <div className="runner-title">
           <strong>{ex.title}</strong>
           {phase === 'steps' && (
-            <div className="dots" aria-label={`Step ${index + 1} of ${ex.steps.length}`}>
+            <div className="dots" aria-label={t('Step {n} of {m}', { n: index + 1, m: ex.steps.length })}>
               {ex.steps.map((_, i) => (
                 <span key={i} className={i < index ? 'done' : i === index ? 'on' : ''} />
               ))}
@@ -89,8 +90,8 @@ export function Runner({ id, go }: { id: string; go: Go }) {
           )}
         </div>
         {phase === 'steps' ? (
-          <button className="btn warn" onClick={stopAndGround} title="Esc">
-            <Icon name="anchor" /> Stop &amp; ground
+          <button className="btn warn" onClick={stopAndGround} title={t('Esc')}>
+            <Icon name="anchor" />{' '}{t('Stop & ground')}
           </button>
         ) : (
           <span className="runner-spacer" />
@@ -101,19 +102,18 @@ export function Runner({ id, go }: { id: string; go: Go }) {
         <div className="runner-card">
           <h1>{ex.title}</h1>
           <p className="lead">{ex.goodFor}</p>
-          <p className="hint">About {ex.minutes} minutes. Sit comfortably, about an arm’s length from the screen. Headphones help.</p>
+          <p className="hint">{t('About {n} minutes. Sit comfortably, about an arm’s length from the screen. Headphones help.', { n: ex.minutes })}</p>
           <Sud value={before} onChange={setBefore} />
           {before !== null && before >= 7 && ex.category === 'resource' && (
             <p className="callout">
-              That is high. Imagery works best when you are a little steadier. Consider{' '}
+              {t('That is high. Imagery works best when you are a little steadier. Try one of these first:')}{' '}
               <button className="link" onClick={() => go({ name: 'run', id: 'grounding' })}>
-                grounding
+                {t('grounding')}
               </button>{' '}
-              or{' '}
+              {t('or')}{' '}
               <button className="link" onClick={() => go({ name: 'run', id: 'breath-sigh' })}>
-                cyclic sighing
+                {t('cyclic sighing')}
               </button>{' '}
-              first.
             </p>
           )}
           <div className="row end">
@@ -124,7 +124,7 @@ export function Runner({ id, go }: { id: string; go: Go }) {
                 setPhase('steps');
               }}
             >
-              {before === null ? 'Skip and begin' : 'Begin'} <Icon name="arrow" />
+              {before === null ? t('Skip and begin') : t('Begin')} <Icon name="arrow" />
             </button>
           </div>
         </div>
@@ -146,15 +146,15 @@ export function Runner({ id, go }: { id: string; go: Go }) {
 
       {phase === 'after' && (
         <div className="runner-card">
-          <h1>{completed ? 'Nicely done.' : 'Checking in'}</h1>
-          <Sud value={after} onChange={setAfter} label="How distressed do you feel now?" />
+          <h1>{completed ? t('Nicely done.') : t('Checking in')}</h1>
+          <Sud value={after} onChange={setAfter} label={t('How distressed do you feel now?')} />
           <label className="field">
-            <span className="field-label">Anything you want to remember? (optional, stays on {bridge.place})</span>
+            <span className="field-label">{t('Anything you want to remember? (optional, stays on {place})', { place: t(bridge.place) })}</span>
             <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1000} />
           </label>
           <div className="row end">
             <button className="btn primary big" onClick={save}>
-              Save <Icon name="check" />
+              {t('Save')}{' '}<Icon name="check" />
             </button>
           </div>
         </div>
@@ -162,21 +162,20 @@ export function Runner({ id, go }: { id: string; go: Go }) {
 
       {phase === 'summary' && (
         <div className="runner-card">
-          <h1>Saved</h1>
+          <h1>{t('Saved')}</h1>
           {before !== null && after !== null ? (
             <p className="lead">
-              {after < before && `Your distress went from ${before} to ${after}.`}
-              {after === before && `Your distress stayed at ${after}. That happens; the effect often builds with practice.`}
-              {after > before && `Your distress went from ${before} up to ${after}.`}
+              {after < before && t('Your distress went from {a} to {b}.', { a: before, b: after })}
+              {after === before && t('Your distress stayed at {b}. That happens; the effect often builds with practice.', { b: after })}
+              {after > before && t('Your distress went from {a} up to {b}.', { a: before, b: after })}
             </p>
           ) : (
-            <p className="lead">Rating before and after helps you see what works for you.</p>
+            <p className="lead">{t('Rating before and after helps you see what works for you.')}</p>
           )}
           {worse && (
             <>
               <p className="callout">
-                If you feel worse than when you started, be gentle with yourself and do not push on. Ground yourself, do something
-                ordinary and physical, and consider talking this through with a professional.
+                {t('If you feel worse than when you started, be gentle with yourself and do not push on. Ground yourself, do something ordinary and physical, and consider talking this through with a professional.')}
               </p>
               <SupportInfo />
             </>
@@ -184,11 +183,11 @@ export function Runner({ id, go }: { id: string; go: Go }) {
           <div className="row end">
             {worse && id !== 'grounding' && (
               <button className="btn" onClick={() => go({ name: 'run', id: 'grounding' })}>
-                <Icon name="anchor" /> Ground now
+                <Icon name="anchor" />{' '}{t('Ground now')}
               </button>
             )}
             <button className="btn primary" onClick={() => go({ name: 'home' })}>
-              Done
+              {t('Done')}
             </button>
           </div>
         </div>
@@ -204,7 +203,7 @@ export function Runner({ id, go }: { id: string; go: Go }) {
         />
       )}
       {support && (
-        <Modal title="Support" onClose={() => setSupport(false)}>
+        <Modal title={t('Support')} onClose={() => setSupport(false)}>
           <SupportInfo />
         </Modal>
       )}
@@ -226,16 +225,16 @@ interface StepProps {
 }
 
 function StepView({ step, resources, look, last, stageRef, onSet, onNext, onStop }: StepProps) {
-  const t = (s: string) => fill(s, resources);
-  const nextLabel = last ? 'Finish' : 'Continue';
+  const f = (s: string) => fill(s, resources);
+  const nextLabel = last ? t('Finish') : t('Continue');
   const [done, setDone] = useState(false);
   const [hz, setHz] = useState(step.kind === 'bls' ? step.speedHz : 0.5);
 
   const head = (
     <div className="step-head">
-      <h1>{t(step.title)}</h1>
+      <h1>{f(step.title)}</h1>
       {step.body.map((p, i) => (
-        <p key={i}>{t(p)}</p>
+        <p key={i}>{f(p)}</p>
       ))}
     </div>
   );
@@ -277,7 +276,7 @@ function StepView({ step, resources, look, last, stageRef, onSet, onNext, onStop
         <div className="runner-card">
           {head}
           <Countdown seconds={step.seconds} sound={look.audio ? look.volume : 0} onDone={() => setDone(true)} />
-          <div className="row end">{nextBtn(done, done ? nextLabel : 'Continue when ready')}</div>
+          <div className="row end">{nextBtn(done, done ? nextLabel : t('Continue when ready'))}</div>
         </div>
       );
 
@@ -286,7 +285,7 @@ function StepView({ step, resources, look, last, stageRef, onSet, onNext, onStop
         <div className="runner-wide">
           {head}
           <BreathPacer pattern={step.pattern} seconds={step.seconds} sound={look.audio} volume={look.volume} onDone={() => setDone(true)} />
-          <div className="row end">{nextBtn(done, done ? nextLabel : 'Skip')}</div>
+          <div className="row end">{nextBtn(done, done ? nextLabel : t('Skip'))}</div>
         </div>
       );
 
@@ -303,13 +302,13 @@ function StepView({ step, resources, look, last, stageRef, onSet, onNext, onStop
             look={look}
             maxHz={SELF_GUIDED_MAX_HZ}
             butterfly={step.butterfly}
-            restText={t(step.between)}
-            idleText={step.butterfly ? 'Cross your arms over your chest. Start when you are ready.' : 'Keep your head still and let only your eyes move.'}
+            restText={f(step.between)}
+            idleText={step.butterfly ? t('Cross your arms over your chest. Start when you are ready.') : t('Keep your head still and let only your eyes move.')}
             onSpeedChange={setHz}
             onSetEnd={onSet}
             onDone={() => setDone(true)}
             onStop={onStop}
-            extra={nextBtn(done, done ? nextLabel : 'Skip')}
+            extra={nextBtn(done, done ? nextLabel : t('Skip'))}
           />
         </div>
       );
@@ -338,7 +337,7 @@ function Countdown({ seconds, sound, onDone }: { seconds: number; sound: number;
   const r = 26;
   const c = 2 * Math.PI * r;
   return (
-    <div className="countdown" role="timer" aria-label={`${left} seconds left`}>
+    <div className="countdown" role="timer" aria-label={t('{n} seconds left', { n: left })}>
       <svg width="64" height="64" viewBox="0 0 64 64">
         <circle cx="32" cy="32" r={r} className="countdown-track" />
         <circle
@@ -351,7 +350,7 @@ function Countdown({ seconds, sound, onDone }: { seconds: number; sound: number;
           transform="rotate(-90 32 32)"
         />
       </svg>
-      <span>{left > 0 ? `Take your time · ${left}s` : 'Whenever you are ready'}</span>
+      <span>{left > 0 ? t('Take your time · {n}s', { n: left }) : t('Whenever you are ready')}</span>
     </div>
   );
 }
@@ -368,16 +367,16 @@ function Senses({ head, nextLabel, onNext }: { head: React.ReactNode; nextLabel:
           <div key={s.sense} className={`sense ${i === row ? 'on' : ''} ${found[i]! >= s.count ? 'done' : ''}`}>
             <div>
               <strong>
-                {s.count} {s.sense}
+                {s.count} {t(s.sense)}
               </strong>
-              <span className="hint">{s.hint}</span>
+              <span className="hint">{t(s.hint)}</span>
             </div>
             <div className="sense-dots">
               {Array.from({ length: s.count }, (_, k) => (
                 <button
                   key={k}
                   className={`sense-dot ${k < found[i]! ? 'on' : ''}`}
-                  aria-label={`${s.sense}: ${k + 1} of ${s.count}`}
+                  aria-label={t('{sense}: {k} of {n}', { sense: t(s.sense), k: k + 1, n: s.count })}
                   aria-pressed={k < found[i]!}
                   disabled={i !== row || k !== found[i]}
                   onClick={() => setFound(found.map((n, j) => (j === i ? n + 1 : n)))}
@@ -389,7 +388,7 @@ function Senses({ head, nextLabel, onNext }: { head: React.ReactNode; nextLabel:
       </div>
       <div className="row end">
         <button className={`btn ${allDone ? 'primary' : ''}`} onClick={onNext}>
-          {allDone ? nextLabel : 'Skip'} <Icon name="arrow" />
+          {allDone ? nextLabel : t('Skip')} <Icon name="arrow" />
         </button>
       </div>
     </div>

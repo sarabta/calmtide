@@ -1,0 +1,32 @@
+# Calmtide
+
+> Calmtide (https://calmtide.org) is a free, private web and desktop tool for easing anxiety. It offers slow left-right (bilateral) stimulation paired with calming imagery, drawn from the preparation phase of EMDR therapy, plus paced breathing and grounding exercises. There is no subscription, account, advert or tracking. It is available in English and Arabic and works offline.
+
+Calmtide is a self-care tool. It is not EMDR therapy, not a medical device, and does not diagnose, treat or cure any condition. It never asks the user to bring up a distressing memory; reprocessing traumatic memories should be done with a trained EMDR clinician. Self-guided stimulation is deliberately limited to slow, short sets.
+
+## What it includes
+
+- Guided exercises: calm place, butterfly hug, container, light stream, inner strength, four elements
+- Breathing pacers: cyclic sighing, coherent breathing, box breathing
+- 5-4-3-2-1 sensory grounding, and a Stop & ground button on every screen
+- Free practice with a moving dot, stereo tones, or tapping, with adjustable speed, path and sound
+- A separate screen for therapist-led sessions, with reprocessing speeds and a SUD / VoC log
+- Distress check-in before and after each session, with a private progress history
+
+## Guides
+
+- [Bilateral stimulation: what it is and how to try it](https://calmtide.org/bilateral-stimulation/)
+- [Bilateral stimulation music and sounds](https://calmtide.org/bilateral-stimulation-music/)
+- [The butterfly hug: how to do it](https://calmtide.org/butterfly-hug/)
+- [EMDR tapping: how it works](https://calmtide.org/emdr-tapping/)
+- [What is EMDR?](https://calmtide.org/what-is-emdr/)
+- [EMDR for anxiety: what the research says](https://calmtide.org/emdr-for-anxiety/)
+- [A free online EMDR tool](https://calmtide.org/free-online-emdr-tool/)
+- [A free online EMDR light bar](https://calmtide.org/emdr-light-bar/)
+- [Can you do EMDR on yourself?](https://calmtide.org/self-emdr-at-home/)
+
+## Other
+
+- [Arabic version](https://calmtide.org/?lang=ar)
+- [Privacy](https://calmtide.org/privacy.html)
+- [Source code](https://github.com/sarabta/calmtide)

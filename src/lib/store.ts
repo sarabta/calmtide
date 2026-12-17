@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { bridge } from './bridge';
+import { setLang, type Lang } from './i18n';
 import { migrate } from './data';
 import { defaultData, type AppData, type SessionRecord } from './types';
 
@@ -39,6 +40,12 @@ export function update(fn: (d: AppData) => AppData): void {
   emit();
   window.clearTimeout(saveTimer);
   saveTimer = window.setTimeout(() => void flush(), 250);
+}
+
+/** Switch the interface language now and remember the choice. */
+export function chooseLang(lang: Lang): void {
+  setLang(lang);
+  update((d) => ({ ...d, settings: { ...d.settings, lang } }));
 }
 
 export function getData(): AppData {

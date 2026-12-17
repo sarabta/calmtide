@@ -2,12 +2,13 @@ import { Icon } from '../components/Icon';
 import { bridge } from '../lib/bridge';
 import { computeStats, toCsv, update, useData } from '../lib/store';
 import type { SessionRecord } from '../lib/types';
+import { dateLocale, t } from '../lib/i18n';
 
 /** Before → after distress for each rated session, oldest on the left. */
 function Chart({ sessions }: { sessions: SessionRecord[] }) {
   const rated = sessions.filter((s) => s.sudBefore !== null && s.sudAfter !== null).slice(-30);
   if (rated.length === 0) {
-    return <p className="hint">Rate your distress before and after a session and the change will show up here.</p>;
+    return <p className="hint">{t('Rate your distress before and after a session and the change will show up here.')}</p>;
   }
   const W = 720;
   const H = 220;
@@ -17,7 +18,7 @@ function Chart({ sessions }: { sessions: SessionRecord[] }) {
 
   return (
     <figure className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Distress before and after each session">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('Distress before and after each session')}>
         {[0, 5, 10].map((v) => (
           <g key={v}>
             <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} className="chart-grid" />
@@ -31,7 +32,7 @@ function Chart({ sessions }: { sessions: SessionRecord[] }) {
           const a = s.sudAfter as number;
           return (
             <g key={s.id}>
-              <title>{`${new Date(s.startedAt).toLocaleDateString()} · ${s.title}: ${b} → ${a}`}</title>
+              <title>{`${new Date(s.startedAt).toLocaleDateString(dateLocale())} · ${s.title}: ${b} → ${a}`}</title>
               <line x1={x(i)} x2={x(i)} y1={y(b)} y2={y(a)} className={a <= b ? 'chart-drop' : 'chart-rise'} />
               <circle cx={x(i)} cy={y(b)} r="5" className="chart-before" />
               <circle cx={x(i)} cy={y(a)} r="5" className={a <= b ? 'chart-after' : 'chart-after rise'} />
@@ -41,12 +42,12 @@ function Chart({ sessions }: { sessions: SessionRecord[] }) {
       </svg>
       <figcaption>
         <span>
-          <i className="key before" /> before
+          <i className="key before" />{' '}{t('before')}
         </span>
         <span>
-          <i className="key after" /> after
+          <i className="key after" />{' '}{t('after')}
         </span>
-        <span>Last {rated.length} rated {rated.length === 1 ? 'session' : 'sessions'}</span>
+        <span>{rated.length === 1 ? t('Last rated session') : t('Last {n} rated sessions', { n: rated.length })}</span>
       </figcaption>
     </figure>
   );
@@ -61,61 +62,61 @@ export function Progress() {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>Progress</h1>
-        <p className="lead">What you have practised, and how you felt before and after.</p>
+        <h1>{t('Progress')}</h1>
+        <p className="lead">{t('What you have practised, and how you felt before and after.')}</p>
       </header>
 
       <section className="grid four stats">
         <div className="stat">
           <strong>{stats.count}</strong>
-          <span>sessions</span>
+          <span>{t('sessions')}</span>
         </div>
         <div className="stat">
           <strong>{stats.minutes}</strong>
-          <span>minutes practised</span>
+          <span>{t('minutes practised')}</span>
         </div>
         <div className="stat">
           <strong>{stats.streak}</strong>
-          <span>day streak</span>
+          <span>{t('day streak')}</span>
         </div>
         <div className="stat">
           <strong>{stats.avgDrop === null ? '–' : stats.avgDrop.toFixed(1)}</strong>
-          <span>points calmer on average ({stats.rated} rated)</span>
+          <span>{t('points calmer on average ({n} rated)', { n: stats.rated })}</span>
         </div>
       </section>
 
       <section className="card">
-        <h3>Distress before and after</h3>
+        <h3>{t('Distress before and after')}</h3>
         <Chart sessions={sessions} />
       </section>
 
       <section className="card">
         <div className="row between">
-          <h3>History</h3>
+          <h3>{t('History')}</h3>
           <div className="row">
             <button
               className="btn small"
               disabled={!sessions.length}
               onClick={() => void bridge.exportFile(`calmtide-sessions-${stamp}.csv`, toCsv(sessions))}
             >
-              Export CSV
+              {t('Export CSV')}
             </button>
             <button className="btn small" onClick={() => void bridge.exportFile(`calmtide-backup-${stamp}.json`, JSON.stringify(data, null, 2))}>
-              Export everything
+              {t('Export everything')}
             </button>
           </div>
         </div>
         {sessions.length === 0 ? (
-          <p className="hint">Nothing here yet. Your first session will appear after you save it.</p>
+          <p className="hint">{t('Nothing here yet. Your first session will appear after you save it.')}</p>
         ) : (
           <table className="history">
             <thead>
               <tr>
-                <th>When</th>
-                <th>Exercise</th>
-                <th>Time</th>
-                <th>Distress</th>
-                <th>Note</th>
+                <th>{t('When')}</th>
+                <th>{t('Exercise')}</th>
+                <th>{t('Time')}</th>
+                <th>{t('Distress')}</th>
+                <th>{t('Note')}</th>
                 <th />
               </tr>
             </thead>
@@ -123,21 +124,21 @@ export function Progress() {
               {[...sessions].reverse().map((s) => (
                 <tr key={s.id}>
                   <td>
-                    {new Date(s.startedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}{' '}
-                    <span className="hint">{new Date(s.startedAt).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</span>
+                    {new Date(s.startedAt).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' })}{' '}
+                    <span className="hint">{new Date(s.startedAt).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' })}</span>
                   </td>
                   <td>
                     {s.title}
-                    {!s.completed && <span className="hint"> · ended early</span>}
+                    {!s.completed && <span className="hint">{' '}{t('· ended early')}</span>}
                   </td>
-                  <td>{Math.max(1, Math.round(s.durationSec / 60))} min</td>
+                  <td>{Math.max(1, Math.round(s.durationSec / 60))}{' '}{t('min')}</td>
                   <td className="mono">{s.sudBefore !== null || s.sudAfter !== null ? `${s.sudBefore ?? '–'} → ${s.sudAfter ?? '–'}` : '–'}</td>
                   <td className="note">{s.note}</td>
                   <td>
                     <button
                       className="btn ghost icon"
-                      aria-label="Delete this session"
-                      title="Delete"
+                      aria-label={t('Delete this session')}
+                      title={t('Delete')}
                       onClick={() => update((d) => ({ ...d, sessions: d.sessions.filter((x) => x.id !== s.id) }))}
                     >
                       <Icon name="trash" size={16} />

@@ -124,6 +124,7 @@ try {
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   const slugs = locs.filter((u) => /calmtide\.org\/[a-z-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
   assert.equal(slugs.length, 9, `expected 9 guides in the sitemap, found ${slugs.length}`);
+  assert.ok(locs.includes('https://calmtide.org/?lang=ar'), 'the Arabic address should be in the sitemap');
   assert.ok(locs.every((u) => u.startsWith('https://calmtide.org/')));
   assert.match(await (await fetch(`${base}robots.txt`)).text(), /Sitemap: https:\/\/calmtide\.org\/sitemap\.xml/);
 
@@ -175,6 +176,93 @@ try {
   await v.getByRole('navigation', { name: 'Main' }).waitFor();
   await visitor.close();
   step('a guide button leads through the safety check into its exercise; unknown links fall back to home');
+
+  /* ================= Arabic ================= */
+  // A browser set to Arabic gets Arabic without asking; the layout runs right to left.
+  const arabic = await browser.newContext({ viewport: { width: 1280, height: 820 }, locale: 'ar', deviceScaleFactor: shots ? 2 : 1 });
+  const a = await arabic.newPage();
+  await a.goto(base);
+  await a.getByRole('heading', { name: 'هدوء للعقل القلِق، بلا اشتراك.' }).waitFor();
+  assert.deepEqual(await a.evaluate(() => [document.documentElement.lang, document.documentElement.dir]), ['ar', 'rtl']);
+  await shot(a, 'web-arabic-front');
+  await a.getByRole('button', { name: 'ابدأ الآن، مجانًا' }).first().click();
+  await a.getByRole('button', { name: 'متابعة' }).click();
+  await a.getByText('أفهم أن هذه أداة للعناية الذاتية').click();
+  await a.getByRole('button', { name: 'ابدأ', exact: true }).click();
+  const arNav = (name) => a.getByRole('navigation').getByRole('button', { name, exact: true });
+  await arNav('الرئيسية').waitFor();
+  await a.getByRole('radio', { name: '5', exact: true }).click();
+  await shot(a, 'web-arabic-home');
+
+  // Every screen, including one full exercise, with no text left in English.
+  const latinLeft = async (where) => {
+    const words = await a.evaluate(() => {
+      const copy = document.body.cloneNode(true);
+      copy.querySelectorAll('[lang="en"], .mono, .kbd, select, input, textarea, noscript, script, style').forEach((el) => el.remove());
+      const allowed = new Set(['Calmtide', 'EMDR', 'SUD', 'VoC', 'CSV', 'GitHub', 'BJPsych', 'Open', 'NICE', 'EMDRIA', 'Europe', 'English', 'calmtide', 'org', 'web']);
+      return [...new Set((copy.innerText.replaceAll('Calmtide', ' ').match(/[A-Za-z]{3,}/g) ?? []).filter((w) => !allowed.has(w)))];
+    });
+    assert.deepEqual(words, [], `English text left on the Arabic ${where} screen`);
+  };
+  await latinLeft('home');
+  for (const [name, where] of [['التمارين', 'exercises'], ['التقدّم', 'progress'], ['المعرفة والسلامة', 'learn'], ['عن Calmtide', 'about'], ['الإعدادات', 'settings'], ['مع معالجي', 'therapist gate'], ['تمرين حر', 'free practice intro']]) {
+    await arNav(name).click();
+    await a.waitForTimeout(120);
+    await latinLeft(where);
+  }
+  await a.getByRole('button', { name: 'تخطَّ وابدأ' }).click();
+  await latinLeft('free practice');
+  await a.getByRole('button', { name: 'ابدأ', exact: true }).click();
+  await a.waitForTimeout(500);
+  await shot(a, 'web-arabic-practice');
+  await a.keyboard.press('Escape');
+  await a.getByRole('heading', { name: 'توقفتَ. قرار صائب.' }).waitFor();
+  await latinLeft('grounding');
+  await a.getByRole('button', { name: 'أشعر بثبات أكثر' }).click();
+
+  await arNav('التمارين').click();
+  await a.locator('.card', { hasText: 'المكان الهادئ' }).click();
+  await latinLeft('exercise intro');
+  await a.getByRole('button', { name: 'تخطَّ وابدأ' }).click();
+  await latinLeft('exercise step');
+  await a.getByRole('button', { name: 'متابعة' }).click();
+  await a.getByPlaceholder('مثلًا: بستان الزيتون عند الغروب').fill('شاطئ البحر');
+  await a.getByRole('button', { name: 'متابعة' }).click();
+  await a.getByRole('heading', { name: 'ادخل إلى شاطئ البحر' }).waitFor();
+  await shot(a, 'web-arabic-exercise');
+  await a.getByRole('button', { name: 'إنهاء مبكر' }).click();
+  await a.getByRole('button', { name: 'حفظ' }).click();
+  await latinLeft('summary');
+  await a.getByRole('button', { name: 'تم', exact: true }).click();
+
+  assert.deepEqual(await a.evaluate(() => [...window.calmtideMissingText]), [], 'strings shown without an Arabic translation');
+  // The choice can be changed, and an explicit ?lang= wins over the browser setting.
+  await arNav('الإعدادات').click();
+  await a.locator('select').nth(1).selectOption('en');
+  await a.getByRole('heading', { name: 'Settings' }).waitFor();
+  assert.equal(await a.evaluate(() => document.documentElement.dir), 'ltr');
+  await a.goto(`${base}?lang=ar`);
+  await arNav('الرئيسية').waitFor();
+  await a.goto(`${base}privacy-ar.html`);
+  await a.getByRole('heading', { name: 'الخصوصية', level: 1 }).waitFor();
+  await arabic.close();
+
+  const arPhone = await browser.newContext({ ...devices['iPhone 13'], locale: 'ar' });
+  const ap = await arPhone.newPage();
+  await ap.goto(base);
+  await ap.getByRole('heading', { name: 'هدوء للعقل القلِق، بلا اشتراك.' }).waitFor();
+  assert.ok((await overflow(ap)) <= 0, 'Arabic front page overflows sideways on a phone');
+  // Nothing may touch or cross the screen edges (in right-to-left, overflow runs off the left side).
+  const edges = await ap.evaluate(() => {
+    const w = window.innerWidth;
+    return [...document.querySelectorAll('.about h1, .about .lead, .about-nav .btn.primary, .about-hero .btn')]
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width > 0 && (r.left < 8 || r.right > w - 8)).length;
+  });
+  assert.equal(edges, 0, 'Arabic front page content touches the screen edge on a phone');
+  await shot(ap, 'web-arabic-phone');
+  await arPhone.close();
+  step('Arabic: chosen automatically, right-to-left, every screen and a full exercise translated, switchable');
 
   /* ================= phone ================= */
   const phone = await browser.newContext({ ...devices['iPhone 13'] });

@@ -25,7 +25,7 @@ const PATHS: Record<string, string> = {
 export function Icon({ name, size = 18 }: { name: keyof typeof PATHS | string; size?: number }) {
   return (
     <svg
-      className="icon"
+      className={name === 'arrow' || name === 'back' ? 'icon flip-rtl' : 'icon'}
       width={size}
       height={size}
       viewBox="0 0 24 24"

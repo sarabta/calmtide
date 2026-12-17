@@ -1,4 +1,6 @@
 import type { BreathPattern } from '../lib/breath';
+import { getLang, t } from '../lib/i18n';
+import { EXERCISES_AR } from './exercises.ar';
 import type { Resources } from '../lib/types';
 
 /**
@@ -493,8 +495,33 @@ export const SENSES: { count: number; sense: string; hint: string }[] = [
   { count: 1, sense: 'thing you can taste', hint: 'Or one slow sip of water.' },
 ];
 
+/** Text of one exercise in another language: same steps in the same order, words only. */
+export interface ExerciseText {
+  title: string;
+  tagline: string;
+  goodFor: string;
+  steps: { title: string; body: string[]; between?: string; placeholder?: string }[];
+}
+
+function localize(ex: Exercise): Exercise {
+  if (getLang() !== 'ar') return ex;
+  const ar = EXERCISES_AR[ex.id];
+  if (!ar) return ex;
+  return {
+    ...ex,
+    title: ar.title,
+    tagline: ar.tagline,
+    goodFor: ar.goodFor,
+    steps: ex.steps.map((step, i) => ({ ...step, ...(ar.steps[i] ?? {}) }) as Step),
+  };
+}
+
+/** Exercises in the current interface language. */
+export const allExercises = (): Exercise[] => EXERCISES.map(localize);
+
 export function exerciseById(id: string): Exercise | undefined {
-  return EXERCISES.find((e) => e.id === id);
+  const found = EXERCISES.find((e) => e.id === id);
+  return found && localize(found);
 }
 
 const FALLBACK: Resources = {
@@ -508,7 +535,7 @@ const FALLBACK: Resources = {
 export function fill(text: string, r: Resources): string {
   return text.replace(/\{(\w+)\}/g, (_m, key: string) => {
     const k = key as keyof Resources;
-    return (r[k] && r[k].trim()) || FALLBACK[k] || '';
+    return (r[k] && r[k].trim()) || (FALLBACK[k] ? t(FALLBACK[k]) : '');
   });
 }
 

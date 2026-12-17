@@ -1,8 +1,10 @@
+import { t } from '../lib/i18n';
+
 /** 0 – 10 distress rating (Subjective Units of Distress). */
 export function Sud({
   value,
   onChange,
-  label = 'How distressed do you feel right now?',
+  label = t('How distressed do you feel right now?'),
 }: {
   value: number | null;
   onChange(v: number): void;
@@ -27,9 +29,9 @@ export function Sud({
         ))}
       </div>
       <div className="sud-ends">
-        <span>0 · calm, at ease</span>
-        <span>5 · uncomfortable</span>
-        <span>10 · the worst it could be</span>
+        <span>{t('0 · calm, at ease')}</span>
+        <span>{t('5 · uncomfortable')}</span>
+        <span>{t('10 · the worst it could be')}</span>
       </div>
     </fieldset>
   );
@@ -39,8 +41,8 @@ export function Sud({
 export function Voc({ value, onChange }: { value: number | null; onChange(v: number): void }) {
   return (
     <fieldset className="sud">
-      <legend>How true does the positive belief feel? (VoC)</legend>
-      <div className="sud-row" role="radiogroup" aria-label="Validity of cognition">
+      <legend>{t('How true does the positive belief feel? (VoC)')}</legend>
+      <div className="sud-row" role="radiogroup" aria-label={t('Validity of cognition')}>
         {Array.from({ length: 7 }, (_, i) => i + 1).map((n) => (
           <button
             key={n}
@@ -56,8 +58,8 @@ export function Voc({ value, onChange }: { value: number | null; onChange(v: num
         ))}
       </div>
       <div className="sud-ends">
-        <span>1 · completely false</span>
-        <span>7 · completely true</span>
+        <span>{t('1 · completely false')}</span>
+        <span>{t('7 · completely true')}</span>
       </div>
     </fieldset>
   );

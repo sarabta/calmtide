@@ -11,6 +11,7 @@ import { Practice } from './views/Practice';
 import { Progress } from './views/Progress';
 import { Runner } from './views/Runner';
 import { Settings } from './views/Settings';
+import { t } from './lib/i18n';
 
 export type View =
   | { name: 'home' }
@@ -86,16 +87,16 @@ export function App() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true" />
-          Calmtide
+          {t('Calmtide')}
         </div>
-        <button className="btn ghost icon" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+        <button className="btn ghost icon" aria-label={t('Menu')} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           <Icon name={menuOpen ? 'x' : 'menu'} size={22} />
         </button>
       </header>
-      <nav className="sidebar" aria-label="Main">
+      <nav className="sidebar" aria-label={t('Main')}>
         <div className="brand">
           <span className="brand-mark" aria-hidden="true" />
-          Calmtide
+          {t('Calmtide')}
         </div>
         {NAV.map((item) => (
           <button
@@ -104,11 +105,11 @@ export function App() {
             aria-current={view.name === item.name ? 'page' : undefined}
             onClick={() => go({ name: item.name } as View)}
           >
-            <Icon name={item.icon} /> {item.label}
+            <Icon name={item.icon} /> {t(item.label)}
           </button>
         ))}
         <p className="sidebar-foot">
-          <Icon name="lock" size={14} /> Free, private and offline
+          <Icon name="lock" size={14} />{' '}{t('Free, private and offline')}
         </p>
       </nav>
       <main className="main">

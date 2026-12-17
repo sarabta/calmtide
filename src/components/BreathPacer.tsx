@@ -3,6 +3,7 @@ import { audio } from '../lib/audio';
 import { BREATH_PATTERNS, breathStateAt, type BreathPattern } from '../lib/breath';
 import { bridge } from '../lib/bridge';
 import { Icon } from './Icon';
+import { t } from '../lib/i18n';
 
 interface Props {
   pattern: BreathPattern['id'];
@@ -83,17 +84,17 @@ export function BreathPacer({ pattern, seconds, sound, volume, compact, onDone }
       <div className="breath-ring">
         <div className="breath-orb" ref={orbRef} />
         <div className="breath-text" aria-live="polite">
-          <strong>{view.label}</strong>
+          <strong>{t(view.label)}</strong>
           {!view.done && <span className="breath-count">{view.count}</span>}
-          <span className="hint">{view.hint}</span>
+          <span className="hint">{t(view.hint)}</span>
         </div>
       </div>
       {!compact && !view.done && (
         <div className="breath-foot">
           <button className="btn ghost" onClick={() => setPaused(!paused)}>
-            <Icon name={paused ? 'play' : 'pause'} /> {paused ? 'Resume' : 'Pause'}
+            <Icon name={paused ? 'play' : 'pause'} /> {paused ? t('Resume') : t('Pause')}
           </button>
-          <span className="hint">{clock(view.left)} left</span>
+          <span className="hint">{t('{time} left', { time: clock(view.left) })}</span>
         </div>
       )}
     </div>

@@ -53,6 +53,13 @@ To publish, upload the **contents** of `dist-web/` to the web root of any static
   caching and security headers. It is a hidden file, so make sure your upload tool includes it.
 - **GitHub Pages, Cloudflare Pages, Netlify:** publish the folder as it is. `_headers` is read by Cloudflare Pages and Netlify.
 
+### Languages
+
+The interface is in English and Arabic (right-to-left). Arabic is chosen automatically for browsers set to Arabic, with
+`?lang=ar` in the address, or under Settings. Components keep their English wording wrapped in `t('...')`; Arabic lives in
+`src/i18n/ar.json`, keyed by the English text, and the exercise scripts are in `src/content/exercises.ar.ts`. Unit tests fail
+if any string lacks a translation, and the web test walks every screen in Arabic looking for leftover English.
+
 ### Search visibility
 
 The web build also writes nine static guide pages (`/butterfly-hug/`, `/bilateral-stimulation/`, `/what-is-emdr/` and so on), each

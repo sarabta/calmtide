@@ -5,6 +5,7 @@ import { bridge } from '../lib/bridge';
 import { pulse } from '../lib/haptics';
 import type { BlsLook, BlsPlan } from '../lib/types';
 import { Icon } from './Icon';
+import { t } from '../lib/i18n';
 
 export interface BlsStageHandle {
   pause(): void;
@@ -151,7 +152,7 @@ export function BlsStage(props: Props) {
 
       ctx.fillStyle = lk.background;
       ctx.fillRect(0, 0, w, h);
-      if (p.butterfly) drawButterfly(ctx, w, h, runner.state === 'running' ? pos.x : 0, lk.color);
+      if (p.butterfly) drawButterfly(ctx, w, h, runner.state === 'running' ? pos.x : 0, lk.color, t('tap left'), t('tap right'));
       else if (lk.visual) drawTarget(ctx, w, h, pos, lk, trail.current, running);
 
       sync();
@@ -210,7 +211,7 @@ export function BlsStage(props: Props) {
 
       {eyesResting && state === 'running' && (
         <div className="stage-note">
-          Eyes resting. {look.audio ? 'Follow the sound from side to side.' : 'Tap your knees slowly, left then right.'}
+          {t('Eyes resting.')}{' '}{look.audio ? t('Follow the sound from side to side.') : t('Tap your knees slowly, left then right.')}
         </div>
       )}
 
@@ -218,64 +219,64 @@ export function BlsStage(props: Props) {
         <div className="stage-overlay">
           {props.idleText && <p>{props.idleText}</p>}
           <button className="btn primary big" onClick={begin} autoFocus>
-            <Icon name="play" /> Start
+            <Icon name="play" />{' '}{t('Start')}
           </button>
-          <span className="hint keys-hint">Space starts and pauses</span>
-          {look.visual && !butterfly && <span className="hint rotate-hint">Turn your phone sideways for a wider sweep.</span>}
+          <span className="hint keys-hint">{t('Space starts and pauses')}</span>
+          {look.visual && !butterfly && <span className="hint rotate-hint">{t('Turn your phone sideways for a wider sweep.')}</span>}
         </div>
       )}
 
       {state === 'resting' && (
         <div className="stage-overlay" role="status">
-          <p>{props.restText ?? 'Take a breath. What do you notice?'}</p>
+          <p>{props.restText ?? t('Take a breath. What do you notice?')}</p>
           <button className="btn primary big" onClick={begin}>
-            {plan.autoContinue ? `Next set in ${restLeft}s · go now` : 'Next set'}
+            {plan.autoContinue ? t('Next set in {n}s · go now', { n: restLeft }) : t('Next set')}
           </button>
         </div>
       )}
 
       {state === 'running' && paused && (
         <div className="stage-overlay">
-          <p>Paused</p>
+          <p>{t('Paused')}</p>
           <button className="btn primary big" onClick={() => setPaused(false)}>
-            <Icon name="play" /> Resume
+            <Icon name="play" />{' '}{t('Resume')}
           </button>
         </div>
       )}
 
       {state === 'done' && (
         <div className="stage-overlay" role="status">
-          <p>Well done. Let your eyes rest.</p>
+          <p>{t('Well done. Let your eyes rest.')}</p>
         </div>
       )}
 
       <div className="stage-bar">
         <div className="stage-bar-group">
           {state === 'running' && (
-            <button className="btn ghost" onClick={() => setPaused(!paused)} aria-label={paused ? 'Resume' : 'Pause'}>
-              <Icon name={paused ? 'play' : 'pause'} /> {paused ? 'Resume' : 'Pause'}
+            <button className="btn ghost" onClick={() => setPaused(!paused)} aria-label={paused ? t('Resume') : t('Pause')}>
+              <Icon name={paused ? 'play' : 'pause'} /> {paused ? t('Resume') : t('Pause')}
             </button>
           )}
           <span className="stage-count" aria-live="polite">
-            {totalSets ? `Set ${Math.min(setsDone + (state === 'running' ? 1 : 0), totalSets)} of ${totalSets}` : `${setsDone} ${setsDone === 1 ? 'set' : 'sets'} done`}
+            {totalSets ? t('Set {n} of {m}', { n: Math.min(setsDone + (state === 'running' ? 1 : 0), totalSets), m: totalSets }) : setsDone === 1 ? t('1 set done') : t('{n} sets done', { n: setsDone })}
           </span>
         </div>
         <div className="stage-bar-group">
           {props.onSpeedChange && (
-            <div className="stepper" role="group" aria-label="Speed">
-              <button className="btn ghost icon" onClick={() => stepHz(-0.05)} disabled={plan.speedHz <= 0.2} aria-label="Slower">
+            <div className="stepper" role="group" aria-label={t('Speed')}>
+              <button className="btn ghost icon" onClick={() => stepHz(-0.05)} disabled={plan.speedHz <= 0.2} aria-label={t('Slower')}>
                 −
               </button>
-              <span>{plan.speedHz.toFixed(2)} Hz</span>
-              <button className="btn ghost icon" onClick={() => stepHz(0.05)} disabled={plan.speedHz >= maxHz} aria-label="Faster">
+              <span>{plan.speedHz.toFixed(2)}{' '}{t('Hz')}</span>
+              <button className="btn ghost icon" onClick={() => stepHz(0.05)} disabled={plan.speedHz >= maxHz} aria-label={t('Faster')}>
                 +
               </button>
             </div>
           )}
           {props.extra}
           {fullscreen && props.onStop && (
-            <button className="btn warn" onClick={props.onStop} aria-label="Stop and ground">
-              <Icon name="anchor" /> Stop
+            <button className="btn warn" onClick={props.onStop} aria-label={t('Stop and ground')}>
+              <Icon name="anchor" />{' '}{t('Stop')}
             </button>
           )}
           <button
@@ -286,8 +287,8 @@ export function BlsStage(props: Props) {
               setFullscreen(!fullscreen);
               void bridge.setFullscreen(!fullscreen);
             }}
-            aria-label={fullscreen ? 'Leave full screen' : 'Full screen'}
-            title={fullscreen ? 'Leave full screen' : 'Full screen'}
+            aria-label={fullscreen ? t('Leave full screen') : t('Full screen')}
+            title={fullscreen ? t('Leave full screen') : t('Full screen')}
           >
             <Icon name={fullscreen ? 'shrink' : 'expand'} />
           </button>
@@ -358,7 +359,7 @@ function drawTarget(
 }
 
 /** Two wings that swell in turn: the cue for alternating self-taps. u in [-1, 1]. */
-function drawButterfly(ctx: CanvasRenderingContext2D, w: number, h: number, u: number, color: string): void {
+function drawButterfly(ctx: CanvasRenderingContext2D, w: number, h: number, u: number, color: string, leftLabel: string, rightLabel: string): void {
   const [cr, cg, cb] = hexToRgb(color);
   const cx = w / 2;
   const cy = h / 2 - 24;
@@ -391,7 +392,7 @@ function drawButterfly(ctx: CanvasRenderingContext2D, w: number, h: number, u: n
   ctx.font = '600 14px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.35 + 0.65 * leftOn})`;
-  ctx.fillText('tap left', cx - s * 1.5, cy + s * 1.25);
+  ctx.fillText(leftLabel, cx - s * 1.5, cy + s * 1.25);
   ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.35 + 0.65 * rightOn})`;
-  ctx.fillText('tap right', cx + s * 1.5, cy + s * 1.25);
+  ctx.fillText(rightLabel, cx + s * 1.5, cy + s * 1.25);
 }

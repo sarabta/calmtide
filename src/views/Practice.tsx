@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Go } from '../App';
 import { BlsStage, type BlsStageHandle } from '../components/BlsStage';
 import { Icon } from '../components/Icon';
+import { Rich } from '../components/Rich';
 import { LookPanel, Range, Toggle } from '../components/LookPanel';
 import { Sud, Voc } from '../components/Sud';
 import { GroundingOverlay, Modal, SupportInfo } from '../components/Support';
@@ -10,6 +11,7 @@ import { audio } from '../lib/audio';
 import { setSeconds } from '../lib/bls';
 import { bridge } from '../lib/bridge';
 import { addSession, newId, update, useData } from '../lib/store';
+import { t } from '../lib/i18n';
 import {
   CALM_PLAN,
   CLINICIAN_MAX_HZ,
@@ -76,7 +78,7 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
     addSession({
       id: newId(),
       kind: clinician ? 'clinician' : 'free',
-      title: clinician ? 'Session with my therapist' : 'Free practice',
+      title: clinician ? t('Session with my therapist') : t('Free practice'),
       startedAt: startedAt.current.toISOString(),
       durationSec: Math.round((Date.now() - startedAt.current.getTime()) / 1000),
       sudBefore: clinician ? firstSud : before,
@@ -94,23 +96,20 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
   if (clinician && !data.clinicianAck) {
     return (
       <div className="page narrow">
-        <h1>With my therapist</h1>
+        <h1>{t('With my therapist')}</h1>
         <p className="lead">
-          This screen offers the faster speeds and longer sets used for memory reprocessing in EMDR therapy, with a log for the ratings
-          your therapist asks for between sets.
+          {t('This screen offers the faster speeds and longer sets used for memory reprocessing in EMDR therapy, with a log for the ratings your therapist asks for between sets.')}
         </p>
         <p className="callout">
-          Reprocessing can bring up strong emotion and unexpected material. It is designed to be done with a trained EMDR clinician who
-          prepares you first, watches how you respond and helps you close the session safely. Please do not use these settings on your
-          own.
+          {t('Reprocessing can bring up strong emotion and unexpected material. It is designed to be done with a trained EMDR clinician who prepares you first, watches how you respond and helps you close the session safely. Please do not use these settings on your own.')}
         </p>
-        <p>Typical use: you share your screen or sit together, and your therapist tells you when to start and stop each set.</p>
+        <p>{t('Typical use: you share your screen or sit together, and your therapist tells you when to start and stop each set.')}</p>
         <div className="row">
           <button className="btn primary" onClick={() => update((d) => ({ ...d, clinicianAck: true }))}>
-            I am using this in a session with a trained EMDR clinician
+            {t('I am using this in a session with a trained EMDR clinician')}
           </button>
           <button className="btn ghost" onClick={() => go({ name: 'free' })}>
-            Take me to free practice instead
+            {t('Take me to free practice instead')}
           </button>
         </div>
       </div>
@@ -120,17 +119,20 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
   if (!started) {
     return (
       <div className="page narrow">
-        <h1>Free practice</h1>
-        <p className="lead">Slow, short sets of left-right stimulation. Pair them with something that feels good.</p>
+        <h1>{t('Free practice')}</h1>
+        <p className="lead">{t('Slow, short sets of left-right stimulation. Pair them with something that feels good.')}</p>
         <ul className="plain">
           <li>
-            <Icon name="check" /> Hold {fill('{calmPlace}', data.resources)}, a good memory, or simply your breath.
+            <Icon name="check" /> {t('Hold {place}, a good memory, or simply your breath.', { place: fill('{calmPlace}', data.resources) })}
           </li>
           <li>
-            <Icon name="check" /> After each set, breathe and notice. Continue only while it stays pleasant or neutral.
+            <Icon name="check" />{' '}{t('After each set, breathe and notice. Continue only while it stays pleasant or neutral.')}
           </li>
           <li>
-            <Icon name="anchor" /> If something upsetting comes up, press <span className="kbd">Esc</span> to stop and ground.
+            <Icon name="anchor" />
+            <span>
+              <Rich text={t('If something upsetting comes up, press `Esc` to stop and ground.')} />
+            </span>
           </li>
         </ul>
         <Sud value={before} onChange={setBefore} />
@@ -142,7 +144,7 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
               setStarted(true);
             }}
           >
-            {before === null ? 'Skip and begin' : 'Begin'} <Icon name="arrow" />
+            {before === null ? t('Skip and begin') : t('Begin')} <Icon name="arrow" />
           </button>
         </div>
       </div>
@@ -158,19 +160,19 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
       <div className="practice-main">
         <header className="practice-top">
           <div>
-            <h1>{clinician ? 'With my therapist' : 'Free practice'}</h1>
+            <h1>{clinician ? t('With my therapist') : t('Free practice')}</h1>
             <span className="hint">
               {plan.passesPerSet > 0
-                ? `${plan.passesPerSet} passes at ${plan.speedHz.toFixed(2)} Hz · about ${Math.round(secs)} s a set`
-                : `Continuous at ${plan.speedHz.toFixed(2)} Hz`}
+                ? t('{n} passes at {hz} Hz · about {s} s a set', { n: plan.passesPerSet, hz: plan.speedHz.toFixed(2), s: Math.round(secs) })
+                : t('Continuous at {hz} Hz', { hz: plan.speedHz.toFixed(2) })}
             </span>
           </div>
           <div className="row">
-            <button className="btn warn" onClick={stopAndGround} title="Esc">
-              <Icon name="anchor" /> Stop &amp; ground
+            <button className="btn warn" onClick={stopAndGround} title={t('Esc')}>
+              <Icon name="anchor" />{' '}{t('Stop & ground')}
             </button>
             <button className="btn" onClick={() => (clinician ? finish() : setEnding(true))}>
-              End &amp; save
+              {t('End & save')}
             </button>
           </div>
         </header>
@@ -179,8 +181,8 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
           plan={plan}
           look={look}
           maxHz={maxHz}
-          idleText={clinician ? 'Start each set when your therapist says so.' : 'Bring something calm to mind, then start.'}
-          restText={clinician ? 'Take a breath. What do you notice now?' : 'Take a breath. Notice what is there. Go on if it feels good.'}
+          idleText={clinician ? t('Start each set when your therapist says so.') : t('Bring something calm to mind, then start.')}
+          restText={clinician ? t('Take a breath. What do you notice now?') : t('Take a breath. Notice what is there. Go on if it feels good.')}
           onSpeedChange={(hz) => setPlan({ ...plan, speedHz: hz })}
           onStop={stopAndGround}
         />
@@ -189,14 +191,14 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
       <aside className="practice-side">
         <div className="tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'timing'} className={tab === 'timing' ? 'on' : ''} onClick={() => setTab('timing')}>
-            Timing
+            {t('Timing')}
           </button>
           <button role="tab" aria-selected={tab === 'look'} className={tab === 'look' ? 'on' : ''} onClick={() => setTab('look')}>
-            Look &amp; sound
+            {t('Look & sound')}
           </button>
           {clinician && (
             <button role="tab" aria-selected={tab === 'log'} className={tab === 'log' ? 'on' : ''} onClick={() => setTab('log')}>
-              Log{readings.length ? ` (${readings.length})` : ''}
+              {t('Log')}{readings.length ? ` (${readings.length})` : ''}
             </button>
           )}
         </div>
@@ -207,32 +209,32 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
               {clinician && (
                 <div className="row wrap">
                   <button className="btn small" onClick={() => setPlan({ ...PROCESSING_PLAN })}>
-                    Reprocessing preset
+                    {t('Reprocessing preset')}
                   </button>
                   <button className="btn small" onClick={() => setPlan({ ...CALM_PLAN, autoContinue: false })}>
-                    Resourcing preset
+                    {t('Resourcing preset')}
                   </button>
                 </div>
               )}
               <Range
-                label="Speed"
+                label={t('Speed')}
                 value={plan.speedHz}
                 min={0.2}
                 max={maxHz}
                 step={0.05}
-                format={(v) => `${v.toFixed(2)} Hz · ${Math.round(v * 60)} passes/min`}
+                format={(v) => t('{hz} Hz · {n} passes/min', { hz: v.toFixed(2), n: Math.round(v * 60) })}
                 onChange={(v) => setPlan({ ...plan, speedHz: v })}
               />
               {clinician && (
                 <Toggle
-                  label="Continuous (no sets)"
+                  label={t('Continuous (no sets)')}
                   checked={plan.passesPerSet === 0}
                   onChange={(v) => setPlan({ ...plan, passesPerSet: v ? 0 : 24 })}
                 />
               )}
               {plan.passesPerSet > 0 && (
                 <Range
-                  label="Passes per set"
+                  label={t('Passes per set')}
                   value={plan.passesPerSet}
                   min={4}
                   max={clinician ? 60 : 16}
@@ -242,26 +244,25 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
                 />
               )}
               <Toggle
-                label="Start the next set automatically"
+                label={t('Start the next set automatically')}
                 checked={plan.autoContinue}
                 onChange={(v) => setPlan({ ...plan, autoContinue: v })}
               />
               {plan.autoContinue && (
                 <Range
-                  label="Rest between sets"
+                  label={t('Rest between sets')}
                   value={plan.restSec}
                   min={5}
                   max={45}
                   step={1}
-                  format={(v) => `${v} s`}
+                  format={(v) => t('{n} s', { n: v })}
                   onChange={(v) => setPlan({ ...plan, restSec: v })}
                 />
               )}
             </section>
             {!clinician && (
               <p className="hint">
-                Slow and short is deliberate. Calming and resource work uses gentle sets of roughly 4 to 12 passes; the fast, long sets
-                used for reprocessing memories belong in therapy.
+                {t('Slow and short is deliberate. Calming and resource work uses gentle sets of roughly 4 to 12 passes; the fast, long sets used for reprocessing memories belong in therapy.')}
               </p>
             )}
           </div>
@@ -272,10 +273,10 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
         {tab === 'log' && clinician && (
           <div className="panel-sections">
             <section>
-              <Sud value={sud} onChange={setSud} label="Distress now (SUD)" />
+              <Sud value={sud} onChange={setSud} label={t('Distress now (SUD)')} />
               <Voc value={voc} onChange={setVoc} />
               <label className="field">
-                <span className="field-label">What came up (optional)</span>
+                <span className="field-label">{t('What came up (optional)')}</span>
                 <input className="text-input" value={readingNote} maxLength={200} onChange={(e) => setReadingNote(e.target.value)} />
               </label>
               <button
@@ -297,16 +298,16 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
                   setReadingNote('');
                 }}
               >
-                Add reading
+                {t('Add reading')}
               </button>
             </section>
             <section>
-              <h4>This session</h4>
-              {readings.length === 0 && <p className="hint">No readings yet.</p>}
+              <h4>{t('This session')}</h4>
+              {readings.length === 0 && <p className="hint">{t('No readings yet.')}</p>}
               <ul className="readings">
                 {readings.map((r, i) => (
                   <li key={i}>
-                    <span className="mono">after set {r.set}</span>
+                    <span className="mono">{t('after set')}{' '}{r.set}</span>
                     <span>
                       {r.sud !== null && `SUD ${r.sud}`} {r.voc !== null && `· VoC ${r.voc}`}
                     </span>
@@ -320,25 +321,25 @@ export function Practice({ mode, go }: { mode: Mode; go: Go }) {
       </aside>
 
       {ending && (
-        <Modal title="How are you now?" onClose={() => setEnding(false)}>
-          <Sud value={after} onChange={setAfter} label="How distressed do you feel now?" />
+        <Modal title={t('How are you now?')} onClose={() => setEnding(false)}>
+          <Sud value={after} onChange={setAfter} label={t('How distressed do you feel now?')} />
           <label className="field">
-            <span className="field-label">Note (optional)</span>
+            <span className="field-label">{t('Note (optional)')}</span>
             <textarea value={note} rows={3} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
           </label>
           {after !== null && (after >= 7 || (before !== null && after > before)) && (
-            <p className="callout">You are feeling worse than when you began. Ground yourself now, and see Learn &amp; safety for support.</p>
+            <p className="callout">{t('You are feeling worse than when you began. Ground yourself now, and see Learn & safety for support.')}</p>
           )}
           <div className="row end">
             <button className="btn primary" onClick={finish}>
-              Save <Icon name="check" />
+              {t('Save')}{' '}<Icon name="check" />
             </button>
           </div>
         </Modal>
       )}
       {grounding && <GroundingOverlay onClose={() => setGrounding(false)} onSupport={() => setSupport(true)} />}
       {support && (
-        <Modal title="Support" onClose={() => setSupport(false)}>
+        <Modal title={t('Support')} onClose={() => setSupport(false)}>
           <SupportInfo />
         </Modal>
       )}

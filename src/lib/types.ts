@@ -46,6 +46,8 @@ export interface BlsPlan {
 }
 
 export interface Settings {
+  /** interface language; null = follow the browser */
+  lang: 'en' | 'ar' | null;
   theme: ThemeKind;
   look: BlsLook;
   /** free-practice timing the person last used */
@@ -128,6 +130,7 @@ export function defaultData(): AppData {
     clinicianAck: false,
     safety: { photosensitive: false, needsSupport: false },
     settings: {
+      lang: null,
       theme: 'dark',
       look: { ...DEFAULT_LOOK },
       freePlan: { ...CALM_PLAN },
