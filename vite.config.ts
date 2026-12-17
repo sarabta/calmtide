@@ -25,6 +25,7 @@ const csp = (web: boolean) =>
 const WEB_HEAD = `
     <meta name="description" content="${DESCRIPTION}" />
     <meta name="theme-color" content="#10151c" />
+    <meta name="google-site-verification" content="nCBBCfghVBdG5kJRMVULTROADCyPU4QKl9HbpnEJO28" />
     <link rel="canonical" href="${SITE}" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
