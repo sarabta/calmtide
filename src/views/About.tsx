@@ -1,4 +1,4 @@
-import { GUIDES, GUIDES_AR } from '../../web/guide-list';
+import { GUIDES } from '../../web/guide-list';
 import { Icon } from '../components/Icon';
 import { LangSwitch } from '../components/LangSwitch';
 import { ShareButton } from '../components/ShareButton';
@@ -6,7 +6,7 @@ import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Rich } from '../components/Rich';
 import { bridge } from '../lib/bridge';
-import { getLang, t } from '../lib/i18n';
+import { getLang, guideNames, t } from '../lib/i18n';
 
 const SOURCE = 'https://github.com/sarabta/calmtide';
 /** Set to true once the first desktop release has been published on GitHub, so the buttons have files to point at. */
@@ -194,7 +194,7 @@ export function About({ onStart }: { onStart?: () => void }) {
                 {t('source on GitHub')}
               </a>
               {' · '}
-              <a className="link" href={getLang() === 'ar' ? './privacy-ar.html' : './privacy.html'}>
+              <a className="link" href={getLang() === 'en' ? './privacy.html' : `./privacy-${getLang()}.html`}>
                 {t('Privacy details')}
               </a>
             </p>
@@ -226,9 +226,9 @@ export function About({ onStart }: { onStart?: () => void }) {
           <h2>{t('Guides')}</h2>
           <div>
             <ul className="about-guides">
-              {(getLang() === 'ar' ? GUIDES_AR : GUIDES).map((g) => (
+              {(guideNames() ?? GUIDES).map((g) => (
                 <li key={g.slug}>
-                  <a className="link" href={getLang() === 'ar' ? `./ar/${g.slug}/` : `./${g.slug}/`}>
+                  <a className="link" href={getLang() === 'en' ? `./${g.slug}/` : `./${getLang()}/${g.slug}/`}>
                     {g.title}
                   </a>
                   <span>{g.blurb}</span>

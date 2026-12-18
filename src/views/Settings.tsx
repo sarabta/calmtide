@@ -121,7 +121,7 @@ export function Settings() {
                 {!bridge.isDesktop && (
                   <>
                     {' · '}
-                    <a className="link" href={getLang() === 'ar' ? './privacy-ar.html' : './privacy.html'}>
+                    <a className="link" href={getLang() === 'en' ? './privacy.html' : `./privacy-${getLang()}.html`}>
                       {t('Privacy')}
                     </a>
                   </>

@@ -5,6 +5,7 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { buildGuides } from './web/build-guides';
+import { LANGS } from './src/lib/i18n';
 
 /**
  * Two builds from one codebase:
@@ -27,8 +28,7 @@ const WEB_HEAD = `
     <meta name="theme-color" content="#10151c" />
     <meta name="google-site-verification" content="nCBBCfghVBdG5kJRMVULTROADCyPU4QKl9HbpnEJO28" />
     <link rel="canonical" href="${SITE}" />
-    <link rel="alternate" hreflang="en" href="${SITE}" />
-    <link rel="alternate" hreflang="ar" href="${SITE}?lang=ar" />
+${LANGS.map((l) => `    <link rel="alternate" hreflang="${l.code}" href="${SITE}${l.code === 'en' ? '' : `?lang=${l.code}`}" />`).join('\n')}
     <link rel="alternate" hreflang="x-default" href="${SITE}" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />

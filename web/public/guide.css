@@ -65,8 +65,15 @@ footer { max-width: 760px; margin: 0 auto; padding: 24px 22px 48px; border-top: 
 .theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .theme .moon, [data-theme='light'] .theme .sun { display: none; }
 [data-theme='light'] .theme .moon { display: block; }
-.lang { font-weight: 600; text-decoration: none; }
-.lang:hover { text-decoration: underline; }
+/* Language menu: opens on click, no script needed. */
+.langs { position: relative; font-weight: 600; }
+.langs summary { list-style: none; cursor: pointer; padding: 7px 8px; border-radius: 9px; color: var(--accent); white-space: nowrap; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-start: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+.langs summary:hover { background: var(--surface); }
+.langs div { position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% + 6px); min-width: 150px; padding: 6px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28); }
+.langs a { padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; }
+.langs a:hover { background: var(--bg); color: var(--accent); }
 /* Arabic */
 html[lang='ar'] body { font-family: 'Segoe UI Variable Text', 'Segoe UI', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, system-ui, sans-serif; line-height: 1.85; }
 html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] .eyebrow { letter-spacing: 0; }

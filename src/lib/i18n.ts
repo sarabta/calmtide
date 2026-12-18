@@ -16,6 +16,8 @@ export interface ExerciseText {
 export interface Pack {
   ui: Record<string, string>;
   exercises: Record<string, ExerciseText>;
+  /** names of the guide pages, for the list on the front page */
+  guides: { slug: string; title: string; blurb: string }[];
 }
 
 /** Every language the interface can be shown in, each named in its own language. */
@@ -80,6 +82,9 @@ export function t(text: string, vars?: Record<string, string | number>): string 
 
 /** The current language's words for one exercise, if it is not English. */
 export const exerciseText = (id: string): ExerciseText | undefined => pack?.exercises[id];
+
+/** The current language's guide names, or null for English. */
+export const guideNames = (): Pack['guides'] | null => pack?.guides ?? null;
 
 /** Locale for dates: month names in the interface language, but always Western digits. */
 export const dateLocale = (): string | undefined => (current === 'en' ? undefined : `${current}-u-nu-latn`);
