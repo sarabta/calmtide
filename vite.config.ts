@@ -94,7 +94,7 @@ function offlineWorker(outDir: string): Plugin {
       buildTv(outDir);
       // Stored up front for offline use: the app itself and what the plain pages share. Guide pages are kept
       // as they are visited (see sw.template.js); handouts and videos are fetched only when asked for.
-      const all = walk(outDir).filter((f) => !skip.has(f) && !f.startsWith('flyer/') && !f.startsWith('video/') && !f.startsWith('clips/')).sort();
+      const all = walk(outDir).filter((f) => !skip.has(f) && !f.startsWith('flyer/') && !f.startsWith('video/') && !f.startsWith('clips/') && !f.endsWith('.wgt')).sort();
       const files = all.filter((f) => !f.endsWith('/index.html'));
       const hash = createHash('sha256');
       // Every page counts toward the version, so a change to any guide is still a new release.

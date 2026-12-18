@@ -17,7 +17,8 @@ own instructions at developer.samsung.com/smarttv.
 
 - A computer (Windows, Mac or Linux) on the **same Wi-Fi or network** as the TV.
 - A free Samsung account.
-- The file `CalmtideTV.wgt`.
+- The file `CalmtideTV.wgt`: download it from https://calmtide.org/tv/CalmtideTV.wgt (all four languages) or
+  https://calmtide.org/tv/CalmtideTV-en.wgt (English only).
 
 ### 1. On the computer: install Samsung's tools (once)
 
