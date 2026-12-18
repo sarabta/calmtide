@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { detectLang, missing, setLang } from './lib/i18n';
-import { chooseLang, flush, getData, loadStore, update } from './lib/store';
+import { detectLang, getLang, missing, setLang } from './lib/i18n';
+import { flush, getData, loadStore, update } from './lib/store';
 import { themeChosenElsewhere } from './lib/theme';
 import { startOfflineSupport } from './lib/update';
 import './styles.css';
@@ -10,14 +10,16 @@ import './styles.css';
 // Lets tests confirm that nothing on screen fell back to English while Arabic is selected.
 (window as unknown as { calmtideMissingText: Set<string> }).calmtideMissingText = missing;
 
-void loadStore().then(() => {
+void loadStore().then(async () => {
   // Day or night view switched on a guide page carries over into the app.
   const theme = themeChosenElsewhere();
   if (theme && theme !== getData().settings.theme) update((d) => ({ ...d, settings: { ...d.settings, theme } }));
   const lang = detectLang(getData().settings.lang);
-  setLang(lang);
-  // A language asked for in the address (for example from an Arabic guide page) is remembered.
-  if (new URLSearchParams(window.location.search).has('lang') && getData().settings.lang !== lang) chooseLang(lang);
+  await setLang(lang);
+  // A language asked for in the address (for example from a guide page in that language) is remembered.
+  if (new URLSearchParams(window.location.search).has('lang') && getData().settings.lang !== getLang()) {
+    update((d) => ({ ...d, settings: { ...d.settings, lang: getLang() } }));
+  }
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />

@@ -44,8 +44,8 @@ export function update(fn: (d: AppData) => AppData): void {
 
 /** Switch the interface language now and remember the choice. */
 export function chooseLang(lang: Lang): void {
-  setLang(lang);
-  update((d) => ({ ...d, settings: { ...d.settings, lang } }));
+  // The words arrive first, then the saved choice changes, which redraws the screen in the new language.
+  void setLang(lang).then(() => update((d) => ({ ...d, settings: { ...d.settings, lang } })));
 }
 
 export function getData(): AppData {

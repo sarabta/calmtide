@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Go } from '../App';
 import { BlsStage, type BlsStageHandle } from '../components/BlsStage';
 import { BreathPacer } from '../components/BreathPacer';
+import { ShareButton } from '../components/ShareButton';
 import { Icon } from '../components/Icon';
 import { Sud } from '../components/Sud';
 import { GroundingOverlay, Modal, SupportInfo } from '../components/Support';
@@ -179,6 +180,11 @@ export function Runner({ id, go }: { id: string; go: Go }) {
               </p>
               <SupportInfo />
             </>
+          )}
+          {!worse && (
+            <p className="share-note">
+              {t('If this helped, someone you know might need it too.')} <ShareButton className="link" label={t('Share Calmtide')} />
+            </p>
           )}
           <div className="row end">
             {worse && id !== 'grounding' && (

@@ -1975,3 +1975,38 @@ a.btn.primary {
     margin-top: 6px;
   }
 }
+
+/* ---------- share ---------- */
+.share-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.share-note .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- language list ---------- */
+select.lang-select {
+  width: auto;
+  max-width: 9.5em;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+select.lang-select:hover {
+  background: var(--surface-2);
+}
+select.lang-select option {
+  background: var(--surface);
+  color: var(--text);
+}

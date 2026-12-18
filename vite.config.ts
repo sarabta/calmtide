@@ -90,7 +90,8 @@ function offlineWorker(outDir: string): Plugin {
     apply: 'build',
     closeBundle() {
       buildGuides(outDir, SITE);
-      const files = walk(outDir).filter((f) => !skip.has(f)).sort();
+      // Printable handouts and videos are fetched when asked for, not stored for offline use.
+      const files = walk(outDir).filter((f) => !skip.has(f) && !f.startsWith('flyer/') && !f.startsWith('video/')).sort();
       const hash = createHash('sha256');
       for (const f of files) hash.update(f).update(readFileSync(path.join(outDir, f)));
       const version = hash.digest('hex').slice(0, 12);

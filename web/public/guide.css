@@ -106,3 +106,6 @@ html[lang='ar'] h1 { line-height: 1.4; }
   .tool-track { gap: 24px; }
   .tool-pad { width: 84px; height: 84px; }
 }
+.share { padding: 9px 16px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.share[hidden] { display: none; }
+.share:hover { border-color: var(--accent); color: var(--accent); }

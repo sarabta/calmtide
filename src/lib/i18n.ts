@@ -1,36 +1,76 @@
-import { AR } from '../i18n/ar';
-
 /**
  * Translation by source text: components keep their English wording, wrapped in t('...'),
- * and Arabic is looked up in one dictionary (src/i18n/ar.ts). Anything missing falls back
- * to English, and is recorded so tests can catch it.
+ * and each other language has one dictionary keyed by that English text (src/i18n/<code>.json)
+ * plus the words of the exercises (src/content/exercises.<code>.ts). A language is loaded only
+ * when it is chosen. Anything missing falls back to English, and is recorded so tests can catch it.
  */
-export type Lang = 'en' | 'ar';
+
+/** Words of one exercise in another language: same steps in the same order, words only. */
+export interface ExerciseText {
+  title: string;
+  tagline: string;
+  goodFor: string;
+  steps: { title: string; body: string[]; between?: string; placeholder?: string }[];
+}
+
+export interface Pack {
+  ui: Record<string, string>;
+  exercises: Record<string, ExerciseText>;
+}
+
+/** Every language the interface can be shown in, each named in its own language. */
+export const LANGS = [
+  { code: 'en', name: 'English', rtl: false },
+  { code: 'ar', name: 'العربية', rtl: true },
+] as const;
+
+export type Lang = (typeof LANGS)[number]['code'];
+
+const PACKS: Record<Exclude<Lang, 'en'>, () => Promise<{ default: Pack }>> = {
+  ar: () => import('../i18n/pack.ar'),
+};
+
+export const isLang = (value: unknown): value is Lang => LANGS.some((l) => l.code === value);
 
 let current: Lang = 'en';
+let pack: Pack | null = null;
 export const missing = new Set<string>();
 
 export const getLang = (): Lang => current;
-export const isRtl = (): boolean => current === 'ar';
+export const isRtl = (): boolean => LANGS.find((l) => l.code === current)?.rtl ?? false;
 
-export function setLang(lang: Lang): void {
+/** Fetch a language's words if needed, then switch the interface to it. */
+export async function setLang(lang: Lang): Promise<void> {
+  let next: Pack | null = null;
+  if (lang !== 'en') {
+    try {
+      next = (await PACKS[lang]()).default;
+    } catch {
+      return; // could not be loaded (offline before it was ever cached): stay as we are
+    }
+  }
   current = lang;
+  pack = next;
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = isRtl() ? 'rtl' : 'ltr';
 }
 
-/** ?lang=ar in the address wins, then the saved choice, then the browser's language. */
+/** ?lang=xx in the address wins, then the saved choice, then the browser's languages in order. */
 export function detectLang(saved: Lang | null): Lang {
   const param = new URLSearchParams(window.location.search).get('lang');
-  if (param === 'ar' || param === 'en') return param;
+  if (isLang(param)) return param;
   if (saved) return saved;
-  return (navigator.language ?? '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+  for (const wanted of navigator.languages ?? [navigator.language ?? '']) {
+    const code = wanted.toLowerCase().split('-')[0];
+    if (isLang(code)) return code;
+  }
+  return 'en';
 }
 
 export function t(text: string, vars?: Record<string, string | number>): string {
   let out = text;
-  if (current === 'ar') {
-    const hit = AR[text];
+  if (pack) {
+    const hit = pack.ui[text];
     if (hit === undefined) missing.add(text);
     else out = hit;
   }
@@ -38,5 +78,8 @@ export function t(text: string, vars?: Record<string, string | number>): string 
   return out;
 }
 
-/** Locale for dates: Arabic month names, but Western digits to match the rest of the interface. */
-export const dateLocale = (): string | undefined => (current === 'ar' ? 'ar-u-nu-latn' : undefined);
+/** The current language's words for one exercise, if it is not English. */
+export const exerciseText = (id: string): ExerciseText | undefined => pack?.exercises[id];
+
+/** Locale for dates: month names in the interface language, but always Western digits. */
+export const dateLocale = (): string | undefined => (current === 'en' ? undefined : `${current}-u-nu-latn`);

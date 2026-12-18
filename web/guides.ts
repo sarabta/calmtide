@@ -36,6 +36,17 @@ export const SOURCES = {
   fincham:
     'Fincham G. et al. (2023). Effect of breathwork on stress and mental health: a meta-analysis of randomised-controlled trials. Scientific Reports, 13.',
   balban: 'Balban M. et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1).',
+  nice: "National Institute for Health and Care Excellence (2018). Post-traumatic stress disorder. NICE guideline NG116.",
+  zaccaro: "Zaccaro A. et al. (2018). How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing. Frontiers in Human Neuroscience, 12.",
+  laborde: "Laborde S. et al. (2022). Effects of voluntary slow breathing on heart rate and heart rate variability: a systematic review and a meta-analysis. Neuroscience & Biobehavioral Reviews, 138.",
+  najavits: "Najavits L. (2002). Seeking Safety: a treatment manual for PTSD and substance abuse. Guilford Press.",
+  vonderembse: "von der Embse N. et al. (2018). Test anxiety effects, predictors, and correlates: a 30-year meta-analytic review. Journal of Affective Disorders, 227.",
+  jacobson: "Jacobson E. (1938). Progressive relaxation (2nd ed.). University of Chicago Press.",
+  toussaint: "Toussaint L. et al. (2021). Effectiveness of progressive muscle relaxation, deep breathing, and guided imagery in promoting psychological and physiological states of relaxation. Evidence-Based Complementary and Alternative Medicine, 2021.",
+  borkovec: "Borkovec T. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3).",
+  jamieson: "Jamieson J. et al. (2010). Turning the knot in your stomach into bows: reappraising arousal improves performance on the GRE. Journal of Experimental Social Psychology, 46(1).",
+  bootzin: "Bootzin R. (1972). Stimulus control treatment for insomnia. Proceedings of the American Psychological Association, 7.",
+  harvey: "Harvey A. (2002). A cognitive model of insomnia. Behaviour Research and Therapy, 40(8).",
 } as const;
 
 const STOP_RULE =
@@ -730,7 +741,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   },
 
   'panic-attack-grounding': {
-    metaTitle: 'Panic attack: what to do right now (free grounding guide)',
+    metaTitle: 'How to stop a panic attack: what to do right now',
     description:
       'In a panic attack, slow your out-breath and bring your attention back to the room. Simple steps that help, when to get medical help, and a free guided exercise.',
     h1: 'Panic attack: what to do right now',
@@ -872,7 +883,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   },
 
   'calming-exercises-for-anxiety': {
-    metaTitle: 'Calming exercises for anxiety: 8 you can do now, free',
+    metaTitle: 'How to calm anxiety: 8 calming exercises to do now',
     description:
       'Eight calming exercises for anxiety and stress, from slow breathing to grounding and the butterfly hug, with what each is best for. All free and guided.',
     h1: 'Calming exercises for anxiety',
@@ -919,5 +930,328 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       { q: 'Are these exercises free?', a: 'Yes. Calmtide is free for everyone, with no account, subscription or adverts.' },
     ],
     sources: ['fincham', 'balban', 'shapiro'],
+  },
+  "find-emdr-therapist": {
+    metaTitle: "How to find an EMDR therapist near you (and what to check)",
+    description: "Where to look for a qualified EMDR therapist, what the training levels mean, questions to ask, what it may cost, and what to do while you wait.",
+    h1: "How to find an EMDR therapist",
+    lead: "EMDR is done with a trained therapist. Here is where to look, how to tell who is properly trained, and what you can do for yourself while you wait for a first session.",
+    start: "calm-place",
+    startLabel: "Try a calming exercise while you wait",
+    sections: [
+      { h: "Where to look", html: `<p>The most reliable lists are kept by the professional EMDR associations. Each one lets you search by town or postcode, and lists only therapists who have completed approved training.</p>
+<ul>
+<li><strong>United States:</strong> the EMDR International Association (EMDRIA) runs a "Find an EMDR Therapist" directory at <a href="https://www.emdria.org/" rel="noopener">emdria.org</a>.</li>
+<li><strong>United Kingdom and Ireland:</strong> the EMDR Association UK has a "Find a therapist" search at <a href="https://emdrassociation.org.uk/" rel="noopener">emdrassociation.org.uk</a>.</li>
+<li><strong>Rest of Europe:</strong> <a href="https://emdr-europe.org/" rel="noopener">EMDR Europe</a> links to the national association in each member country.</li>
+<li><strong>Canada and Australia:</strong> EMDR Canada and the EMDR Association of Australia keep their own directories.</li>
+<li><strong>Elsewhere:</strong> search for the national EMDR association of your country, or ask your doctor for a referral. Many therapists now also work online across a whole country.</li>
+</ul>
+<p>General therapist directories and insurance lists also let you filter by "EMDR", but anyone can tick that box. Check the training yourself, as below.</p>` },
+      { h: "What the training levels mean", html: `<p>EMDR is a specialist method that licensed mental health professionals learn after they qualify. The titles differ by country, but there are usually three levels:</p>
+<ul>
+<li><strong>EMDR trained.</strong> Has completed an approved basic training, which includes supervised practice. This is the minimum to look for.</li>
+<li><strong>Certified or accredited.</strong> Has gone on to treat many clients under consultation with a senior clinician. In the US this is "EMDRIA Certified Therapist"; in Europe "EMDR Europe Accredited Practitioner".</li>
+<li><strong>Consultant.</strong> Supervises and trains other EMDR therapists.</li>
+</ul>
+<p>A weekend course or an online certificate that is not approved by one of these associations is not the same thing. It is fine to ask a therapist where they trained and to look them up.</p>` },
+      { h: "Questions worth asking", html: `<ul>
+<li>Where did you do your EMDR training, and is it approved by the national association?</li>
+<li>How often do you use EMDR, and with problems like mine?</li>
+<li>How will you prepare me before we work on difficult memories?</li>
+<li>What happens if I feel overwhelmed during or between sessions?</li>
+<li>How many sessions do people with my kind of difficulty usually need?</li>
+</ul>
+<p>A good EMDR therapist spends the first sessions on history and preparation, teaches you ways to steady yourself, and does not rush into the hardest memory.</p>` },
+      { h: "Cost, insurance and waiting", html: `<p>Prices vary widely by country and by therapist, so ask before you book. Some things that can lower the cost: public health services (for example the NHS in the UK offers EMDR for post-traumatic stress, usually after a wait), health insurance that covers psychotherapy, clinics with sliding-scale fees, and university or training clinics where supervised trainees see clients for less.</p>
+<p>Waiting lists are common. If you are in crisis, do not wait for an EMDR appointment: contact your doctor, a crisis line, or your local emergency number.</p>` },
+      { h: "While you wait", html: `<p>The first phase of EMDR is preparation: learning to calm your body and mind. Those skills are safe to practise on your own, and arriving with them already learned can make therapy go more smoothly.</p>
+<p>Calmtide teaches them free: the <a href="../calm-place-exercise/">calm place exercise</a>, the <a href="../butterfly-hug/">butterfly hug</a>, the <a href="../container-exercise/">container exercise</a> and slow <a href="../breathing-exercises-for-anxiety/">breathing</a>. It never asks you to bring up a distressing memory; that part belongs with your therapist.</p>` },
+    ],
+    faq: [
+      { q: "Is online EMDR as good as in person?", a: "Studies so far suggest EMDR delivered by video can work, though the research is smaller than for in-person therapy. Many accredited therapists now offer it. Ask how they adapt the left-right stimulation for a screen." },
+      { q: "Do I need a diagnosis or referral?", a: "It depends on the country and on who is paying. Private therapists usually accept people directly. Public services and insurers often ask for a referral from a doctor." },
+      { q: "Can Calmtide replace an EMDR therapist?", a: "No. Calmtide offers the calming and preparation exercises only. Working through distressing memories should be done with a trained therapist." },
+    ],
+    sources: ["shapiro", "who", "nice"],
+  },
+  "breathing-exercises-for-anxiety": {
+    metaTitle: "Breathing exercises for anxiety: 5 to try, with a free timer",
+    description: "Five slow breathing exercises for anxiety and stress, how to do each one, which to choose, and a free on-page timer that paces your breath.",
+    h1: "Breathing exercises for anxiety",
+    lead: "Slow breathing is one of the few calming methods you can use anywhere, in a minute, without anyone noticing. Here are five exercises, how to do each, and how to choose between them.",
+    start: "breath-coherent",
+    startLabel: "Start a five-minute breathing session",
+    sections: [
+      { h: "Why slow breathing helps", html: `<p>When you are anxious, breathing becomes fast and shallow, and that in turn keeps the body on alert. Slowing the breath, and especially lengthening the out-breath, does the opposite: heart rate eases and the body shifts toward rest.</p>
+<p>A 2023 analysis of randomised trials found that breathing practices reduced stress, with smaller benefits for anxiety and low mood. It is a useful tool, not a cure.</p>` },
+      { h: "Five exercises", html: `<ol>
+<li><strong>Longer exhale.</strong> Breathe in through your nose for a count of four, out for six. The simplest place to start. The timer above uses this pattern.</li>
+<li><strong>Coherent breathing.</strong> In for about five and a half seconds, out for the same, around five or six breaths a minute. Steady and easy to keep up for ten minutes.</li>
+<li><strong><a href="../box-breathing/">Box breathing</a>.</strong> In four, hold four, out four, hold four. The counting gives a busy mind something to do.</li>
+<li><strong><a href="../cyclic-sighing/">Cyclic sighing</a>.</strong> Two inhales through the nose, then one long exhale through the mouth. In one trial, five minutes a day improved mood more than mindfulness meditation did.</li>
+<li><strong><a href="../4-7-8-breathing/">4-7-8 breathing</a>.</strong> In four, hold seven, out eight. Slow and sleepy, good at bedtime; skip it if holding your breath feels uncomfortable.</li>
+</ol>` },
+      { h: "Which one to choose", html: `<ul>
+<li><strong>Anxious right now:</strong> longer exhale or cyclic sighing. No breath-holding, quick to learn.</li>
+<li><strong>Before something stressful:</strong> box breathing, for the steadying effect of counting.</li>
+<li><strong>A daily habit:</strong> coherent breathing for five to ten minutes.</li>
+<li><strong>Cannot sleep:</strong> 4-7-8 or longer exhale.</li>
+</ul>
+<p>The best one is the one you will actually do. Try each for two minutes and keep the one that feels easiest.</p>` },
+      { h: "How to do it well", html: `<ul>
+<li>Breathe gently, not deeply. Big forced breaths can make you light-headed and more anxious.</li>
+<li>Let your belly move, and keep your shoulders down.</li>
+<li>Breathe in through your nose when you can.</li>
+<li>If you feel dizzy or tingly, stop and breathe normally for a minute.</li>
+<li>Give it at least two minutes; the first few breaths rarely feel different.</li>
+</ul>` },
+    ],
+    faq: [
+      { q: "How long should I do a breathing exercise?", a: "Two minutes is enough to notice a change. Five minutes a day is the amount used in several studies." },
+      { q: "Why do I feel dizzy when I do breathing exercises?", a: "Usually from breathing too deeply or too fast, which lowers carbon dioxide in the blood. Breathe more gently and more slowly, or stop and breathe normally." },
+      { q: "Can breathing exercises stop a panic attack?", a: "They can help it pass more easily, especially a slow out-breath. During strong panic, grounding with your senses is often easier to do first." },
+    ],
+    sources: ["fincham", "balban", "zaccaro"],
+  },
+  "grounding-techniques": {
+    metaTitle: "Grounding techniques for anxiety: 10 ways to come back",
+    description: "Ten grounding techniques for anxiety, panic and overwhelm, using your senses, your body and your attention. How each works and when to use it.",
+    h1: "Grounding techniques for anxiety",
+    lead: "Grounding means pulling your attention out of anxious thoughts and back to what is around you right now. These ten techniques take a minute or two, and most can be done without anyone noticing.",
+    start: "grounding",
+    startLabel: "Start a guided grounding exercise",
+    sections: [
+      { h: "Using your senses", html: `<ol>
+<li><strong><a href="../5-4-3-2-1-grounding/">5-4-3-2-1</a>.</strong> Name five things you can see, four you can touch, three you can hear, two you can smell and one you can taste.</li>
+<li><strong>Cold water.</strong> Hold your hands under cold water, or hold something cold, and notice the feeling.</li>
+<li><strong>One object.</strong> Pick up something near you and describe it in detail: weight, texture, temperature, colour.</li>
+<li><strong>Colours.</strong> Find five things of one colour in the room, then five of another.</li>
+</ol>` },
+      { h: "Using your body", html: `<ol start="5">
+<li><strong>Feet on the floor.</strong> Press both feet down and notice the ground holding you. Push your back into the chair.</li>
+<li><strong>Slow out-breath.</strong> Breathe in for four and out for six, a few times.</li>
+<li><strong><a href="../butterfly-hug/">Butterfly hug</a>.</strong> Cross your arms over your chest and tap slowly, left then right.</li>
+<li><strong>Stretch or walk.</strong> Stand up, stretch your arms, or walk a few steps while noticing each foot land.</li>
+</ol>` },
+      { h: "Using your attention", html: `<ol start="9">
+<li><strong>Where and when.</strong> Say to yourself: my name, today's date, where I am, and that I am safe in this moment.</li>
+<li><strong>Categories.</strong> Name as many animals, cities or foods as you can, or count backwards from 100 in sevens.</li>
+</ol>` },
+      { h: "When to use grounding", html: `<p>Grounding is for moments when anxiety, panic or a memory takes over and you feel far away, unreal or flooded. It does not solve the problem that set it off. It gets you back to steady, so you can decide what to do next.</p>
+<p>Different techniques suit different people. Try a few when you are calm, pick two that work for you, and practise them, so they are ready when you need them.</p>` },
+      { h: "If it is not working", html: `<p>Keep your eyes open and stay with one technique for at least a minute before switching. Say the words out loud if you can. If the distress stays very strong, contact someone you trust or a crisis line; if you are in danger, call your local emergency number.</p>` },
+    ],
+    faq: [
+      { q: "What is the fastest grounding technique?", a: "Pressing your feet into the floor and naming five things you can see takes about twenty seconds and needs nothing." },
+      { q: "Is grounding the same as mindfulness?", a: "They overlap. Grounding is a short, practical way to steady yourself in a hard moment. Mindfulness is a wider practice of paying attention, usually done regularly." },
+      { q: "Does grounding help with flashbacks and dissociation?", a: "It is widely taught for both, as a way to reconnect with the present. If these happen to you often, a trauma-trained therapist can help with the cause." },
+    ],
+    sources: ["najavits", "shapiro"],
+  },
+  "how-to-stop-overthinking": {
+    metaTitle: "How to stop overthinking: 6 things that help",
+    description: "Six practical ways to stop overthinking and worry loops: worry time, writing it down, the container exercise, and what to do when it happens at night.",
+    h1: "How to stop overthinking",
+    lead: "Overthinking feels like problem-solving, but it goes round the same track without arriving anywhere. You cannot order a thought to stop. You can give your mind something better to do.",
+    start: "container",
+    startLabel: "Start the guided container exercise",
+    sections: [
+      { h: "Worry or problem-solving?", html: `<p>Ask one question: <strong>is there something I can do about this in the next day or two?</strong> If yes, decide the next small step and when you will do it. That is problem-solving, and it ends.</p>
+<p>If the answer is no, because it is about the past, about what someone else thinks, or about something that may never happen, more thinking will not help. The six methods below are for that kind.</p>` },
+      { h: "Six things that help", html: `<ol>
+<li><strong>Set a worry time.</strong> Choose fifteen minutes a day, at the same time and place, not near bedtime. When a worry shows up outside it, note it and tell yourself you will think about it then. In the original study of this method, people who did it for four weeks spent less of their day worrying.</li>
+<li><strong>Write it down.</strong> Putting the thought on paper gets it out of the loop. One line is enough.</li>
+<li><strong>Put it in a container.</strong> Imagine a strong box, place the worry inside, and close it until a better time. The <a href="../container-exercise/">container exercise</a> walks you through it.</li>
+<li><strong>Move your attention to your senses.</strong> A minute of <a href="../grounding-techniques/">grounding</a> breaks the loop because you cannot describe the room and rehearse a worry at the same moment.</li>
+<li><strong>Slow your breath.</strong> A few long out-breaths lower the body's alarm that feeds the thoughts.</li>
+<li><strong>Do something absorbing.</strong> A walk, a task with your hands, a conversation. Not to avoid the problem, but to let the loop cool.</li>
+</ol>` },
+      { h: "When it happens at night", html: `<p>Thoughts feel bigger in the dark, and there is nothing else for the mind to do. Keep paper by the bed and write the thought down. If you are still awake after about twenty minutes, get up, sit somewhere dim, and return to bed when sleepy. More in <a href="../anxiety-at-night/">anxiety at night</a>.</p>` },
+      { h: "When to get help", html: `<p>If worry takes up much of most days, is hard to control, and comes with tension, poor sleep or trouble concentrating for months, that pattern has a name, generalised anxiety, and it is treatable. A doctor or therapist can help.</p>` },
+    ],
+    faq: [
+      { q: "Why do I overthink everything?", a: "Often because worrying feels like preparing for danger, so the mind keeps returning to it. Stress, tiredness and uncertainty make it stronger." },
+      { q: "Can I just tell myself to stop thinking about it?", a: "Trying to push a thought away tends to bring it back. It works better to postpone it to a set time, or to move your attention to something else." },
+      { q: "Is overthinking a mental illness?", a: "No, everyone does it sometimes. When it is constant and hard to control it can be part of anxiety or depression, which a professional can assess." },
+    ],
+    sources: ["borkovec", "shapiro"],
+  },
+  "anxiety-at-night": {
+    metaTitle: "Anxiety at night: how to calm racing thoughts and sleep",
+    description: "Why anxiety gets worse at night, what to do in bed when your thoughts race, and evening habits that make the next night easier. With a free breathing timer.",
+    h1: "Anxiety at night: how to calm racing thoughts",
+    lead: "Night is when anxiety is loudest: the day is over, the room is quiet, and nothing is left to distract you. Here is what to do right now, and what to change in the evening.",
+    start: "breath-478",
+    startLabel: "Start the 4-7-8 pacer",
+    sections: [
+      { h: "If you are awake right now", html: `<ol>
+<li><strong>Slow your breathing.</strong> Use the timer above, or breathe in for four and out for six. Keep it gentle.</li>
+<li><strong>Write the thought down.</strong> One line on paper by the bed. It will still be there in the morning, so your mind can let go of holding it.</li>
+<li><strong>Stop watching the clock.</strong> Turn it away. Counting the hours left adds a second worry on top of the first.</li>
+<li><strong>If twenty minutes pass, get up.</strong> Sit somewhere dim and do something quiet until you feel sleepy, then go back. This keeps your bed linked with sleep, not with struggling.</li>
+<li><strong>Do not try to force sleep.</strong> Aim to rest comfortably. Sleep comes more easily when you stop chasing it.</li>
+</ol>` },
+      { h: "Why it is worse at night", html: `<p>During the day your attention is taken up. In bed there is nothing to compete with worries, so they fill the space. Tiredness also makes problems look larger and harder to solve than they will in the morning.</p>
+<p>Then a loop starts: worrying keeps you alert, being alert keeps you awake, and being awake becomes one more thing to worry about. The steps above are aimed at breaking that loop.</p>` },
+      { h: "Earlier in the evening", html: `<ul>
+<li><strong>Give worries a slot before night.</strong> Fifteen minutes in the early evening to write down what is on your mind and the next step for each. See <a href="../how-to-stop-overthinking/">how to stop overthinking</a>.</li>
+<li><strong>Wind down for the last half hour.</strong> Dim lights, no work, no news.</li>
+<li><strong>Watch caffeine.</strong> It can still be active many hours later; try none after midday.</li>
+<li><strong>Keep the same getting-up time,</strong> even after a bad night.</li>
+<li><strong>Relax the body.</strong> <a href="../progressive-muscle-relaxation/">Progressive muscle relaxation</a> or the <a href="../light-stream-exercise/">light stream</a> in bed.</li>
+</ul>` },
+      { h: "When to see a doctor", html: `<p>See a doctor if poor sleep lasts more than a few weeks and affects your days, if you wake in panic often, or if low mood comes with it. Insomnia and anxiety both respond well to treatment.</p>` },
+    ],
+    faq: [
+      { q: "Why do I get anxiety when I try to sleep?", a: "With nothing else to attend to, the mind turns to unfinished worries, and tiredness makes them feel bigger. Worrying about not sleeping then adds to it." },
+      { q: "Is it better to stay in bed or get up?", a: "If you have been awake for about twenty minutes and feel tense, getting up for a short while usually helps more than lying there trying." },
+      { q: "Does 4-7-8 breathing help you sleep?", a: "Many people find it relaxing, and slow breathing in general lowers arousal. The 4-7-8 pattern itself has not been tested much in sleep studies." },
+    ],
+    sources: ["harvey", "bootzin", "borkovec", "fincham"],
+  },
+  "test-anxiety": {
+    metaTitle: "Test anxiety: how to calm exam nerves before and during",
+    description: "What test anxiety is, how to calm it the night before, in the minutes before the exam, and when your mind goes blank. With a free breathing timer.",
+    h1: "Test anxiety: how to calm exam nerves",
+    lead: "Some nerves before an exam are normal and even useful. Test anxiety is when the worry gets strong enough to block what you know. These steps cover the night before, the minutes before, and the exam itself.",
+    start: "breath-box",
+    startLabel: "Start the box breathing pacer",
+    sections: [
+      { h: "What test anxiety is", html: `<p>Test anxiety has two parts: the body's alarm (racing heart, tight stomach, shaky hands) and the worry ("I am going to fail"). The worry is the part that does most of the harm, because it uses up the working memory you need for the questions.</p>
+<p>It is common, and a large review of thirty years of studies found it is linked with lower exam results. That link is the reason it is worth learning to manage, not a prediction about you.</p>` },
+      { h: "The night before", html: `<ul>
+<li>Stop studying at a set time and pack what you need.</li>
+<li>Sleep matters more than one more hour of revision.</li>
+<li>If your mind races in bed, write the worries down and use slow breathing. See <a href="../anxiety-at-night/">anxiety at night</a>.</li>
+</ul>` },
+      { h: "In the minutes before", html: `<ul>
+<li><strong>Box breathing</strong> for two minutes: in four, hold four, out four, hold four. The timer above paces it.</li>
+<li><strong>Stay away from panicked conversations</strong> outside the exam room.</li>
+<li><strong>Read the nerves differently.</strong> A fast heart before a test is your body getting ready. In one study, students who were told that this arousal helps performance scored higher than those who were not.</li>
+<li><strong>Press your feet into the floor</strong> and look around the room once you sit down.</li>
+</ul>` },
+      { h: "When your mind goes blank", html: `<ol>
+<li>Put the pen down and look away from the paper.</li>
+<li>Take three slow breaths with a long out-breath.</li>
+<li>Move to a question you can answer. Getting started brings other memories back.</li>
+<li>Return to the hard question later; it often looks different.</li>
+</ol>
+<p>A blank is the alarm system, not a sign that the knowledge is gone.</p>` },
+      { h: "Over the longer term", html: `<p>Practise under test conditions: timed, no notes, at a desk. The more familiar the situation, the less alarm it sets off. Practising a breathing exercise on ordinary days makes it work better on the day.</p>
+<p>If anxiety keeps wrecking exams you have prepared for, tell a teacher, tutor or student counsellor. Many schools and universities offer support and adjustments.</p>` },
+    ],
+    faq: [
+      { q: "Is test anxiety real?", a: "Yes. It is well studied, common in school and university students, and linked with lower results even in people who know the material." },
+      { q: "How can I calm down quickly during an exam?", a: "Look away from the paper, breathe out slowly three times, press your feet into the floor, then start with a question you can answer." },
+      { q: "Does breathing really help with exams?", a: "Slow breathing lowers the physical alarm, which frees attention for the questions. It works best if you have practised it beforehand." },
+    ],
+    sources: ["vonderembse", "jamieson", "balban"],
+  },
+  "progressive-muscle-relaxation": {
+    metaTitle: "Progressive muscle relaxation: a step-by-step script",
+    description: "How to do progressive muscle relaxation: a full script from hands to feet, a five-minute short version, and tips for using it for anxiety and sleep.",
+    h1: "Progressive muscle relaxation: step by step",
+    lead: "Progressive muscle relaxation is simple: tense one group of muscles, let go, notice the difference, and move on to the next. It was developed by the physician Edmund Jacobson, and it teaches your body what relaxed feels like.",
+    start: "light-stream",
+    startLabel: "Try a guided body relaxation",
+    sections: [
+      { h: "Before you start", html: `<p>Sit or lie somewhere comfortable. Loosen anything tight. Tense each muscle group firmly but not painfully for about five seconds, then release all at once and rest for about fifteen seconds, noticing the difference. Breathe normally throughout.</p>
+<p>Skip any area that is injured or painful, and do not strain.</p>` },
+      { h: "The full script", html: `<ol>
+<li><strong>Hands.</strong> Make two fists. Hold. Let go.</li>
+<li><strong>Arms.</strong> Bend your elbows and tighten your upper arms. Hold. Let go.</li>
+<li><strong>Shoulders.</strong> Lift them toward your ears. Hold. Drop them.</li>
+<li><strong>Forehead.</strong> Raise your eyebrows high. Hold. Smooth it out.</li>
+<li><strong>Eyes and cheeks.</strong> Squeeze your eyes shut. Hold. Soften.</li>
+<li><strong>Jaw.</strong> Press your teeth together gently. Hold. Let the jaw hang loose.</li>
+<li><strong>Neck.</strong> Press your head gently back into the chair or pillow. Hold. Release.</li>
+<li><strong>Chest and back.</strong> Take a breath in and pull your shoulder blades together. Hold. Breathe out and let go.</li>
+<li><strong>Stomach.</strong> Tighten it as if bracing. Hold. Let it go soft.</li>
+<li><strong>Thighs.</strong> Press your knees together or tighten the muscles. Hold. Release.</li>
+<li><strong>Calves.</strong> Point your toes toward your face. Hold. Release.</li>
+<li><strong>Feet.</strong> Curl your toes down. Hold. Let go.</li>
+</ol>
+<p>Finish by scanning from head to feet. Where tension is left, breathe out and let that place soften. The whole sequence takes ten to fifteen minutes.</p>` },
+      { h: "A five-minute version", html: `<p>Work in four blocks: both arms and hands together; face and neck; chest, shoulders and stomach; both legs and feet. Tense each block for five seconds and release for fifteen. Once you know the feeling, you can skip the tensing and simply release each area in turn.</p>` },
+      { h: "What it is good for", html: `<p>Studies find that progressive muscle relaxation increases relaxation and reduces stress, and it is a standard part of treatment for anxiety and for trouble sleeping. It suits people who carry anxiety in the body: tight shoulders, clenched jaw, restless legs.</p>
+<p>It works better with practice. Once a day for a week or two is a fair trial. In bed it pairs well with a slow <a href="../breathing-exercises-for-anxiety/">breathing exercise</a> or the <a href="../light-stream-exercise/">light stream</a>.</p>` },
+    ],
+    faq: [
+      { q: "How long does progressive muscle relaxation take?", a: "The full version takes ten to fifteen minutes. The short four-block version takes about five." },
+      { q: "Should I tense as hard as I can?", a: "No. Firm enough to feel the muscle clearly, never to the point of pain or cramp. The release matters more than the tension." },
+      { q: "Can I do it in bed to fall asleep?", a: "Yes. Many people use it for that. If you fall asleep before finishing, it has done its job." },
+    ],
+    sources: ["jacobson", "toussaint"],
+  },
+  "vagus-nerve-exercises": {
+    metaTitle: "Vagus nerve exercises: what works and what is hype",
+    description: "What the vagus nerve does, which calming exercises have research behind them, which are mostly hype, and a free timer for the one with the best evidence.",
+    h1: "Vagus nerve exercises: what works",
+    lead: "The vagus nerve is the main line of the body's \"rest and digest\" system, and many exercises claim to stimulate it. One has good evidence: slow breathing. Several others are harmless but oversold.",
+    start: "breath-coherent",
+    startLabel: "Start a slow breathing session",
+    sections: [
+      { h: "What the vagus nerve does", html: `<p>The vagus nerve runs from the brainstem to the heart, lungs and gut. When it is more active, heart rate slows and the body shifts toward rest. You cannot switch it on directly, but breathing is one input you control that affects it.</p>
+<p>Researchers usually measure its activity through heart rate variability: the small, healthy changes in the time between heartbeats.</p>` },
+      { h: "What has evidence: slow breathing", html: `<p>Breathing at about six breaths a minute, with the out-breath as long as or longer than the in-breath, raises heart rate variability while you do it. A 2022 analysis of more than two hundred studies found this effect during practice, right after it, and after weeks of regular sessions.</p>
+<p>How to do it: breathe in gently through your nose for four or five seconds, and out for six. Keep the breaths soft, not big. Five minutes is a good session. The timer above paces it for you.</p>` },
+      { h: "Plausible, with less evidence", html: `<ul>
+<li><strong>Cold water on the face.</strong> Triggers the diving reflex, which briefly slows the heart. Real but short-lived; avoid it if you have a heart condition.</li>
+<li><strong>Humming, singing, gargling.</strong> These lengthen the out-breath and involve muscles the vagus nerve supplies. Pleasant, and probably helpful mostly because they slow your breathing.</li>
+<li><strong>Gentle exercise, good sleep, time with people you trust.</strong> All are linked with a calmer nervous system over time.</li>
+</ul>` },
+      { h: "Mostly hype", html: `<p>Ear massage, eye-movement tricks, special neck stretches and "reset in thirty seconds" routines are widely shared, with little or no research showing they act on the vagus nerve. Most are harmless. If one relaxes you, that is fine; it is just not doing what the label says.</p>
+<p>Devices that stimulate the vagus nerve electrically are a separate, medical matter for a doctor.</p>` },
+      { h: "The honest summary", html: `<p>You do not need to think about a nerve to calm down. Slow, gentle breathing with a long out-breath is the best-supported method, it is free, and it works within minutes. See more <a href="../breathing-exercises-for-anxiety/">breathing exercises</a>.</p>` },
+    ],
+    faq: [
+      { q: "What is the quickest way to calm the vagus nerve?", a: "A few minutes of slow breathing with a long out-breath has the best evidence. Cold water on the face has a brief effect." },
+      { q: "Do vagus nerve exercises cure anxiety?", a: "No. They can lower arousal in the moment and, with practice, may help you feel steadier. Ongoing anxiety is best assessed by a professional." },
+      { q: "How often should I practise?", a: "Five minutes once or twice a day is the kind of amount used in studies. Regular short sessions seem to matter more than long ones." },
+    ],
+    sources: ["laborde", "zaccaro", "fincham"],
+  },
+  "for-therapists": {
+    metaTitle: "For therapists: a free EMDR preparation tool for your clients",
+    description: "Calmtide is a free, private tool therapists can give clients for stabilisation between sessions: calm place, butterfly hug, breathing and grounding.",
+    h1: "For therapists and counsellors",
+    lead: "Calmtide is a free tool you can hand to clients for the preparation and stabilisation side of the work: resourcing, self-soothing, paced breathing and grounding. There is no account and no cost, and nothing a client enters leaves their device.",
+    start: "clinician",
+    startLabel: "Open the in-session screen",
+    sections: [
+      { h: "What it is, and what it is not", html: `<p>Calmtide offers eleven guided exercises: calm place, butterfly hug, container, light stream, inner strength, the four elements, 5-4-3-2-1 grounding, and four paced-breathing patterns. Each one asks for a distress rating before and after, so clients can see what helps them.</p>
+<p>It is deliberately limited for self-use. It never asks a client to bring up a distressing memory. Left-right stimulation is slow and comes in short sets with rests, a "Stop and ground" button is always on screen, and if a rating goes up the client is pointed to grounding and to support. It is a self-care tool, not therapy and not a medical device, and it has not itself been tested in a clinical trial.</p>` },
+      { h: "Ways to use it with clients", html: `<ul>
+<li><strong>In the preparation phase.</strong> Build a calm place or a container together in session, then ask the client to practise at home with the same exercise.</li>
+<li><strong>Between sessions.</strong> A container exercise to close down after a hard session, grounding for difficult moments, slow breathing as a daily habit.</li>
+<li><strong>On a waiting list.</strong> People waiting for a first appointment can start learning to steady themselves.</li>
+<li><strong>In remote work.</strong> The client opens it in their own browser, on a phone or a computer. Nothing needs installing.</li>
+<li><strong>In groups and teaching.</strong> For showing what bilateral stimulation and paced breathing look like.</li>
+</ul>` },
+      { h: "Links you can send", html: `<p>Each link opens one exercise directly, after a short safety check the first time.</p>
+<ul>
+<li><a href="../?start=calm-place">Calm place</a></li>
+<li><a href="../?start=butterfly-hug">Butterfly hug</a></li>
+<li><a href="../?start=container">Container</a></li>
+<li><a href="../?start=light-stream">Light stream</a></li>
+<li><a href="../?start=inner-strength">Inner strength</a></li>
+<li><a href="../?start=grounding">5-4-3-2-1 grounding</a></li>
+<li><a href="../?start=breath-coherent">Slow breathing</a></li>
+</ul>
+<p>A printable one-page handout with a QR code is available in <a href="../flyer/calmtide-flyer-en.pdf">English</a> and <a href="../flyer/calmtide-flyer-ar.pdf">Arabic</a>, for a waiting room or to give at the end of a session.</p>` },
+      { h: "The in-session screen", html: `<p>Under "With my therapist" there is a second stimulation screen meant for use with you present, in the room or on a call. After a confirmation it allows faster speeds and longer sets than the self-guided screens, with visual, audio and tapping cues and your choice of path, colour and tone.</p>
+<p>It provides the stimulation only. The protocol, the judgement and the relationship are yours.</p>` },
+      { h: "Privacy", html: `<p>There are no accounts, no adverts and no analytics. Ratings and notes are stored only in the client's own browser or, in the desktop app, in an encrypted file on their computer. You cannot see a client's data, and neither can anyone else. Clients can show you their Progress screen, export their history as a file, or erase everything.</p>
+<p>The code is open: anyone can read exactly what it does on <a href="https://github.com/sarabta/calmtide" rel="noopener">GitHub</a>.</p>` },
+      { h: "Evidence and limits", html: `<p>The exercises are standard stabilisation and resourcing techniques from EMDR preparation and from trauma-informed practice. The evidence behind them varies. Slow breathing has several randomised trials. The butterfly hug and calm place are widely used in the field, with less controlled research. Laboratory work suggests fast eye movements can make positive images less vivid, which is one reason Calmtide keeps resourcing sets slow and short.</p>
+<p>If you find a mistake, or something that should be safer, please open an issue on GitHub.</p>` },
+    ],
+    faq: [
+      { q: "Is it free for clinics and services?", a: "Yes. It is free for everyone, with no licence, sign-up or limit on use. You can link to it, print the handout and use it in sessions." },
+      { q: "Can I see my clients’ ratings?", a: "No. Nothing leaves their device. They can show you the Progress screen or export a file if they choose to." },
+      { q: "Does it work for remote sessions?", a: "Yes. The client opens it in their own browser. Left-right audio needs headphones." },
+    ],
+    sources: ["shapiro", "jarero", "hornsveld", "fincham"],
   },
 };

@@ -174,7 +174,7 @@ try {
   const maxSelf = await page.locator('.practice-side input[type=range]').first().getAttribute('max');
   assert.equal(maxSelf, '0.8');
   await page.getByRole('tab', { name: 'Look & sound' }).click();
-  await page.getByRole('combobox').first().selectOption('infinity');
+  await page.locator('main').getByRole('combobox').first().selectOption('infinity');
   await page.getByRole('button', { name: 'Start' }).click();
   await page.waitForTimeout(900);
   await shot(page, '10-free-practice');
@@ -204,10 +204,10 @@ try {
   await page.getByRole('heading', { name: 'How strong is the evidence?' }).waitFor();
   await shot(page, '14-learn');
   await nav(page, 'Settings').click();
-  await page.getByRole('combobox').first().selectOption('light');
+  await page.locator('main').getByRole('combobox').first().selectOption('light');
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
   await shot(page, '15-settings-light');
-  await page.getByRole('combobox').first().selectOption('dark');
+  await page.locator('main').getByRole('combobox').first().selectOption('dark');
   step('progress lists 3 sessions with a chart; learn and settings render; theme switches');
 
   /* ---- persistence across a restart ---- */

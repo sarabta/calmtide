@@ -4,7 +4,7 @@ import { Modal } from '../components/Support';
 import { bridge } from '../lib/bridge';
 import { chooseLang, eraseEverything, update, useData } from '../lib/store';
 import { DEFAULT_LOOK, type ThemeKind } from '../lib/types';
-import { getLang, t, type Lang } from '../lib/i18n';
+import { getLang, LANGS, t, type Lang } from '../lib/i18n';
 
 export function Settings() {
   const data = useData();
@@ -43,8 +43,11 @@ export function Settings() {
             <label className="select">
               <span className="field-label">{t('Language')}</span>
               <select value={getLang()} onChange={(e) => chooseLang(e.target.value as Lang)}>
-                <option value="en">English</option>
-                <option value="ar">العربية</option>
+                {LANGS.map((l) => (
+                  <option key={l.code} value={l.code} lang={l.code}>
+                    {l.name}
+                  </option>
+                ))}
               </select>
             </label>
             <Toggle

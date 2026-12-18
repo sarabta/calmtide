@@ -1,12 +1,15 @@
-import { getLang } from '../lib/i18n';
+import { getLang, LANGS, t, type Lang } from '../lib/i18n';
 import { chooseLang } from '../lib/store';
 
-/** One button that switches to the other language, labelled in that language. */
-export function LangSwitch({ className = 'btn ghost small' }: { className?: string }) {
-  const next = getLang() === 'ar' ? 'en' : 'ar';
+/** Chooses the interface language. Each language is listed under its own name. */
+export function LangSwitch() {
   return (
-    <button className={className} lang={next} onClick={() => chooseLang(next)}>
-      {next === 'ar' ? 'العربية' : 'English'}
-    </button>
+    <select className="lang-select" aria-label={t('Language')} value={getLang()} onChange={(e) => chooseLang(e.target.value as Lang)}>
+      {LANGS.map((l) => (
+        <option key={l.code} value={l.code} lang={l.code}>
+          {l.name}
+        </option>
+      ))}
+    </select>
   );
 }

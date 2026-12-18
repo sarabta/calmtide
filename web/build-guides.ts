@@ -22,6 +22,8 @@ const TEXT = {
   en: {
     open: 'Open the free tool',
     openShort: 'Open',
+    share: 'Share this guide',
+    copied: 'Link copied',
     eyebrow: 'Free for everyone',
     note: 'No sign-up, no subscription, no adverts. Works on phone and computer.',
     faq: 'Common questions',
@@ -41,6 +43,8 @@ const TEXT = {
   ar: {
     open: 'افتح الأداة المجانية',
     openShort: 'افتح',
+    share: 'شارك هذا الدليل',
+    copied: 'تم نسخ الرابط',
     eyebrow: 'مجاني للجميع',
     note: 'بلا تسجيل، بلا اشتراك، بلا إعلانات. يعمل على الهاتف والحاسوب.',
     faq: 'أسئلة شائعة',
@@ -65,6 +69,10 @@ const TOOLS: Record<string, ToolSpec> = {
   '4-7-8-breathing': { kind: 'breath', pattern: '478' },
   'cyclic-sighing': { kind: 'breath', pattern: 'sigh' },
   'calming-exercises-for-anxiety': { kind: 'breath', pattern: 'long-exhale' },
+  'breathing-exercises-for-anxiety': { kind: 'breath', pattern: 'long-exhale' },
+  'vagus-nerve-exercises': { kind: 'breath', pattern: 'long-exhale' },
+  'anxiety-at-night': { kind: 'breath', pattern: '478' },
+  'test-anxiety': { kind: 'breath', pattern: 'box' },
   'bilateral-stimulation': { kind: 'bls', mode: 'dot' },
   'emdr-light-bar': { kind: 'bls', mode: 'dot' },
   'free-online-emdr-tool': { kind: 'bls', mode: 'dot' },
@@ -245,6 +253,7 @@ ${g.faq.map((f) => `            <div><dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd></d
           <h2>${t.tryNow}</h2>
           <p>${t.tryText}</p>
           <p><a class="btn big" href="${startHref}">${esc(g.startLabel)} ${t.arrow}</a></p>
+          <p><button class="share" type="button" data-share data-copied="${t.copied}" hidden>${t.share}</button></p>
         </section>
         <section>
           <h2>${t.more}</h2>

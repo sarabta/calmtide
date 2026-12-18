@@ -1,14 +1,13 @@
-import { useState } from 'react';
 import { GUIDES, GUIDES_AR } from '../../web/guide-list';
 import { Icon } from '../components/Icon';
 import { LangSwitch } from '../components/LangSwitch';
+import { ShareButton } from '../components/ShareButton';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Rich } from '../components/Rich';
 import { bridge } from '../lib/bridge';
 import { getLang, t } from '../lib/i18n';
 
-const SITE = 'https://calmtide.org';
 const SOURCE = 'https://github.com/sarabta/calmtide';
 /** Set to true once the first desktop release has been published on GitHub, so the buttons have files to point at. */
 const DESKTOP_RELEASED = false;
@@ -49,23 +48,7 @@ const WHO = [
  * Shown to first-time visitors of the website (with a Start button), and as the About page inside the app.
  */
 export function About({ onStart }: { onStart?: () => void }) {
-  const [copied, setCopied] = useState(false);
   const landing = !!onStart;
-
-  const share = async () => {
-    const data = { title: 'Calmtide', text: t('A free tool to ease anxiety: slow left-right exercises, breathing and grounding.'), url: SITE };
-    try {
-      if (navigator.share) {
-        await navigator.share(data);
-        return;
-      }
-      await navigator.clipboard.writeText(SITE);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      /* cancelled, or not allowed here: the address is printed on the page anyway */
-    }
-  };
 
   return (
     <div className={`about ${landing ? 'is-landing' : ''}`}>
@@ -96,15 +79,14 @@ export function About({ onStart }: { onStart?: () => void }) {
           </p>
           <div className="row wrap">
             {landing ? (
-              <button className="btn primary big" onClick={onStart} autoFocus>
-                {t('Start now, it is free')} <Icon name="arrow" />
-              </button>
-            ) : (
-              !bridge.isDesktop && (
-                <button className="btn primary big" onClick={() => void share()}>
-                  {copied ? t('Link copied') : t('Share Calmtide')} <Icon name={copied ? 'check' : 'arrow'} />
+              <>
+                <button className="btn primary big" onClick={onStart} autoFocus>
+                  {t('Start now, it is free')} <Icon name="arrow" />
                 </button>
-              )
+                <ShareButton className="btn ghost big" label={t('Share')} />
+              </>
+            ) : (
+              <ShareButton className="btn primary big" />
             )}
           </div>
           <ul className="about-facts">

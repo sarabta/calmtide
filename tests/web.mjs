@@ -131,7 +131,7 @@ try {
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
   const arSlugs = locs.filter((u) => /calmtide\.org\/ar\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
-  assert.equal(slugs.length, 19, `expected 19 English guides in the sitemap, found ${slugs.length}`);
+  assert.equal(slugs.length, 28, `expected 28 English guides in the sitemap, found ${slugs.length}`);
   assert.deepEqual(arSlugs, slugs, 'every guide should have an Arabic version');
   assert.ok(locs.includes('https://calmtide.org/?lang=ar'), 'the Arabic address should be in the sitemap');
   assert.ok(locs.every((u) => u.startsWith('https://calmtide.org/')));
@@ -212,6 +212,8 @@ try {
   await av.getByRole('button', { name: 'ابدأ', exact: true }).click();
   await av.getByRole('heading', { name: 'التنفّس المربّع', level: 1 }).waitFor();
   await av.goto(base);
+  // The words of a language are fetched before the first screen is drawn, so wait for the screen.
+  await av.getByRole('navigation').waitFor();
   assert.equal(await av.evaluate(() => document.documentElement.lang), 'ar', 'language from the guide link should be remembered');
   await arVisitor.close();
   step('a guide button leads through the safety check into its exercise; unknown links fall back to home');
@@ -277,7 +279,7 @@ try {
   assert.deepEqual(await a.evaluate(() => [...window.calmtideMissingText]), [], 'strings shown without an Arabic translation');
   // The choice can be changed, and an explicit ?lang= wins over the browser setting.
   await arNav('الإعدادات').click();
-  await a.locator('select').nth(1).selectOption('en');
+  await a.locator('main select').nth(1).selectOption('en');
   await a.getByRole('heading', { name: 'Settings' }).waitFor();
   assert.equal(await a.evaluate(() => document.documentElement.dir), 'ltr');
   await a.goto(`${base}?lang=ar`);
@@ -320,11 +322,13 @@ try {
   // Language and day/night sit in the top bar, without opening the menu.
   const bar = m.locator('.topbar');
   assert.equal(await bar.getByRole('button', { name: 'Switch to day view' }).isVisible(), true);
-  await bar.getByRole('button', { name: 'العربية' }).click();
+  await bar.getByRole('combobox', { name: 'Language' }).selectOption('ar');
+  await m.locator('html[dir=rtl]').waitFor();
   assert.equal(await m.evaluate(() => document.documentElement.dir), 'rtl');
   assert.ok((await overflow(m)) <= 0, 'top bar overflows sideways in Arabic');
   await shot(m, 'web-phone-topbar-arabic');
-  await bar.getByRole('button', { name: 'English' }).click();
+  await bar.locator('select.lang-select').selectOption('en');
+  await m.locator('html[dir=ltr]').waitFor();
   assert.equal(await m.evaluate(() => document.documentElement.dir), 'ltr');
   await shot(m, 'web-phone-topbar');
   assert.equal(await nav(m, 'Progress').isVisible(), false);
@@ -423,6 +427,21 @@ try {
   await w.waitForTimeout(400);
   assert.match(await tool.locator('.tool-ring-text strong').innerText(), /[\u0600-\u06FF]/);
   assert.deepEqual(toolProblems, []);
+  // Sharing a guide: no share sheet in this browser, so the link is copied and the button says so.
+  await w.goto(`${base}grounding-techniques/`);
+  await w.getByRole('button', { name: 'Share this guide' }).click();
+  await w.getByRole('button', { name: 'Link copied' }).waitFor();
+  // The page for therapists: its exercise links and handouts exist, and its button opens the in-session gate.
+  await w.goto(`${base}for-therapists/`);
+  const handouts = await w.locator('a[href*="flyer/"]').evaluateAll((links) => links.map((l) => l.href));
+  assert.equal(handouts.length, 2);
+  for (const url of handouts) assert.equal((await fetch(url)).status, 200, url);
+  assert.equal(await w.locator('article a[href*="?start="]').count() >= 8, true);
+  await w.locator('a.btn.big').first().click();
+  await w.getByRole('button', { name: 'Continue' }).click();
+  await w.getByText('I understand this is a self-care tool').click();
+  await w.getByRole('button', { name: 'Begin' }).click();
+  await w.getByRole('heading', { name: 'With my therapist' }).first().waitFor();
   step('guide pages carry a working tool: breathing timer, moving dot, tones and tapping, in both languages');
   await tools.close();
 
@@ -457,12 +476,14 @@ try {
   await onboard(d);
   await d.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Switch to day view' }).click();
   await nav(d, 'Settings').click();
-  assert.equal(await d.locator('select').first().inputValue(), 'light');
+  assert.equal(await d.getByLabel('Theme').inputValue(), 'light');
   // The language button sits beside it, so neither needs a trip to Settings.
-  await d.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'العربية' }).click();
+  await d.getByRole('navigation', { name: 'Main' }).getByRole('combobox', { name: 'Language' }).selectOption('ar');
+  await d.locator('html[dir=rtl]').waitFor();
   assert.equal(await d.evaluate(() => document.documentElement.dir), 'rtl');
   await shot(d, 'web-desktop-settings-day-arabic');
-  await d.getByRole('navigation').getByRole('button', { name: 'English' }).click();
+  await d.getByRole('navigation').locator('select.lang-select').selectOption('en');
+  await d.locator('html[dir=ltr]').waitFor();
   assert.equal(await d.evaluate(() => document.documentElement.dir), 'ltr');
   await shot(d, 'web-desktop-settings-day');
   assert.deepEqual(themeProblems, []);

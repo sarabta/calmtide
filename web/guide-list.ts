@@ -26,6 +26,15 @@ export const GUIDES: GuideMeta[] = [
   { slug: '4-7-8-breathing', title: '4-7-8 breathing', blurb: 'A slow pattern for winding down, with a pacer.' },
   { slug: 'light-stream-exercise', title: 'Light stream exercise', blurb: 'A soothing image for tension in the body.' },
   { slug: 'emdr-resourcing', title: 'EMDR resourcing', blurb: 'Strengthen calm, courage and other inner resources.' },
+  { slug: "find-emdr-therapist", title: "How to find an EMDR therapist", blurb: "Where to look, what training to check, and what to do while you wait." },
+  { slug: "breathing-exercises-for-anxiety", title: "Breathing exercises for anxiety", blurb: "Five slow breathing exercises, with a free timer." },
+  { slug: "grounding-techniques", title: "Grounding techniques", blurb: "Ten ways to come back to the present when anxiety takes over." },
+  { slug: "how-to-stop-overthinking", title: "How to stop overthinking", blurb: "Six things that help when your mind will not let go." },
+  { slug: "anxiety-at-night", title: "Anxiety at night", blurb: "How to calm racing thoughts and get back to sleep." },
+  { slug: "test-anxiety", title: "Test anxiety", blurb: "Calm exam nerves before the test and during it." },
+  { slug: "progressive-muscle-relaxation", title: "Progressive muscle relaxation", blurb: "A step-by-step script for releasing tension." },
+  { slug: "vagus-nerve-exercises", title: "Vagus nerve exercises", blurb: "What the research supports, and what is hype." },
+  { slug: "for-therapists", title: "For therapists", blurb: "A free tool to give clients for preparation and stabilisation." },
 ];
 
 /** Arabic names for the same guides, in the same order. Their pages live under /ar/. */
@@ -49,4 +58,13 @@ export const GUIDES_AR: GuideMeta[] = [
   { slug: '4-7-8-breathing', title: 'تمرين التنفّس ⁦4-7-8⁩', blurb: 'نمط بطيء للاسترخاء، مع مؤشّر إيقاع.' },
   { slug: 'light-stream-exercise', title: 'تمرين تيار الضوء', blurb: 'صورة مهدّئة للتوتر في الجسد.' },
   { slug: 'emdr-resourcing', title: 'بناء الموارد في EMDR', blurb: 'قوِّ الهدوء والشجاعة وموارد داخلية أخرى.' },
+  { slug: 'find-emdr-therapist', title: 'كيف تجد معالج EMDR', blurb: 'أين تبحث، وأي تدريب تتحقق منه، وماذا تفعل ريثما تنتظر.' },
+  { slug: 'breathing-exercises-for-anxiety', title: 'تمارين التنفس للقلق', blurb: 'خمسة تمارين تنفّس بطيء، مع مؤقّت مجاني.' },
+  { slug: 'grounding-techniques', title: 'تقنيات التأريض', blurb: 'عشر طرق تعيدك إلى الحاضر حين يستولي عليك القلق.' },
+  { slug: 'how-to-stop-overthinking', title: 'كيف تتوقف عن كثرة التفكير', blurb: 'ستة أشياء تساعد حين لا يكفّ ذهنك عن الدوران.' },
+  { slug: 'anxiety-at-night', title: 'القلق في الليل', blurb: 'كيف تهدّئ الأفكار المتسارعة وتعود إلى النوم.' },
+  { slug: 'test-anxiety', title: 'قلق الامتحانات', blurb: 'هدّئ توتر الامتحان قبله وأثناءه.' },
+  { slug: 'progressive-muscle-relaxation', title: 'الاسترخاء العضلي التدريجي', blurb: 'خطوات مفصّلة لإرخاء توتر الجسد.' },
+  { slug: 'vagus-nerve-exercises', title: 'تمارين العصب الحائر', blurb: 'ما تدعمه الأبحاث، وما هو مبالغة.' },
+  { slug: "for-therapists", title: "للمعالجين", blurb: "أداة مجانية تعطيها لمراجعيك للتحضير والتثبيت." },
 ];

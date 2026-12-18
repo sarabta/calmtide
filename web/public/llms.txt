@@ -34,6 +34,17 @@ Calmtide is a self-care tool. It is not EMDR therapy, not a medical device, and 
 - [4-7-8 breathing: how to do it](https://calmtide.org/4-7-8-breathing/)
 - [The light stream exercise](https://calmtide.org/light-stream-exercise/)
 - [EMDR resourcing](https://calmtide.org/emdr-resourcing/)
+- [How to find an EMDR therapist](https://calmtide.org/find-emdr-therapist/)
+- [Breathing exercises for anxiety](https://calmtide.org/breathing-exercises-for-anxiety/)
+- [Grounding techniques for anxiety](https://calmtide.org/grounding-techniques/)
+- [How to stop overthinking](https://calmtide.org/how-to-stop-overthinking/)
+- [Anxiety at night: calming racing thoughts](https://calmtide.org/anxiety-at-night/)
+- [Test anxiety: calming exam nerves](https://calmtide.org/test-anxiety/)
+- [Progressive muscle relaxation: a step-by-step script](https://calmtide.org/progressive-muscle-relaxation/)
+- [Vagus nerve exercises: what works and what is hype](https://calmtide.org/vagus-nerve-exercises/)
+- [For therapists and counsellors](https://calmtide.org/for-therapists/)
+
+Several guides carry a working tool at the top of the page (a breathing timer, a left-right moving dot, alternating tones, or a tapping pacer), so a reader can use it without opening the app.
 
 Every guide is also available in Arabic under https://calmtide.org/ar/ (for example https://calmtide.org/ar/butterfly-hug/).
 

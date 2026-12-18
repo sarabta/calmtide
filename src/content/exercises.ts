@@ -1,6 +1,5 @@
 import type { BreathPattern } from '../lib/breath';
-import { getLang, t } from '../lib/i18n';
-import { EXERCISES_AR } from './exercises.ar';
+import { exerciseText, t, type ExerciseText } from '../lib/i18n';
 import type { Resources } from '../lib/types';
 
 /**
@@ -520,24 +519,17 @@ export const SENSES: { count: number; sense: string; hint: string }[] = [
   { count: 1, sense: 'thing you can taste', hint: 'Or one slow sip of water.' },
 ];
 
-/** Text of one exercise in another language: same steps in the same order, words only. */
-export interface ExerciseText {
-  title: string;
-  tagline: string;
-  goodFor: string;
-  steps: { title: string; body: string[]; between?: string; placeholder?: string }[];
-}
+export type { ExerciseText };
 
 function localize(ex: Exercise): Exercise {
-  if (getLang() !== 'ar') return ex;
-  const ar = EXERCISES_AR[ex.id];
-  if (!ar) return ex;
+  const words = exerciseText(ex.id);
+  if (!words) return ex;
   return {
     ...ex,
-    title: ar.title,
-    tagline: ar.tagline,
-    goodFor: ar.goodFor,
-    steps: ex.steps.map((step, i) => ({ ...step, ...(ar.steps[i] ?? {}) }) as Step),
+    title: words.title,
+    tagline: words.tagline,
+    goodFor: words.goodFor,
+    steps: ex.steps.map((step, i) => ({ ...step, ...(words.steps[i] ?? {}) }) as Step),
   };
 }
 

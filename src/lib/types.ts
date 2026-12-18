@@ -1,3 +1,5 @@
+import type { Lang } from './i18n';
+
 export type PathKind = 'horizontal' | 'diagonal-up' | 'diagonal-down' | 'vertical' | 'arc' | 'infinity';
 export type Easing = 'smooth' | 'linear';
 export type ShapeKind = 'orb' | 'ring' | 'dot';
@@ -47,7 +49,7 @@ export interface BlsPlan {
 
 export interface Settings {
   /** interface language; null = follow the browser */
-  lang: 'en' | 'ar' | null;
+  lang: Lang | null;
   theme: ThemeKind;
   look: BlsLook;
   /** free-practice timing the person last used */

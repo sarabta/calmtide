@@ -41,6 +41,8 @@ function readStart(): View | null {
   const rest = params.toString();
   window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''));
   if (start === 'free') return { name: 'free' };
+  // The page for therapists links to the in-session screen, which still asks for its own confirmation.
+  if (start === 'clinician') return { name: 'clinician' };
   return exerciseById(start) ? { name: 'run', id: start } : null;
 }
 const START = readStart();
