@@ -33,7 +33,9 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 const step = (msg) => console.log(`  ✓ ${msg}`);
 const shot = async (page, name) => shots && page.screenshot({ path: path.join(shots, `${name}.png`) });
 const nav = (page, name) => page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name, exact: true });
-const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+// Measured against the size the browser was given: on a phone, a page that is too wide makes the browser
+// zoom out and report a wider window, which would hide the very problem this looks for.
+const overflow = async (page) => (await page.evaluate(() => document.documentElement.scrollWidth)) - page.viewportSize().width;
 const onboard = async (page) => {
   // First-time visitors land on the public front page, then go through the safety check.
   await page.getByRole('button', { name: /Start now/ }).first().click();
@@ -156,9 +158,10 @@ try {
       arabic: /[\u0600-\u06FF]/.test(document.querySelector('h1').textContent),
       data: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).map((d) => d['@type']),
       start: document.querySelector('a.btn.big')?.getAttribute('href') ?? '',
-      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      width: document.documentElement.scrollWidth,
       toggleShown: document.querySelector('[data-theme-toggle]').offsetParent !== null,
-      edge: [...document.querySelectorAll('h1, .lead, .top .btn, article li')].map((el) => el.getBoundingClientRect()).filter((r) => r.left < 6 || r.right > window.innerWidth - 6).length,
+      toolShown: [...document.querySelectorAll('.tool')].some((n) => n.offsetParent !== null),
+      edge: [...document.querySelectorAll('h1, .lead, .top .btn, article li')].map((el) => el.getBoundingClientRect()).filter((r) => r.left < 6 || r.right > document.documentElement.clientWidth - 6).length,
     }));
     assert.equal(info.h1, 1, `${id}: exactly one h1`);
     assert.deepEqual([info.lang, info.dir, info.arabic], ar ? ['ar', 'rtl', true] : ['en', 'ltr', false], `${id}: language`);
@@ -168,9 +171,10 @@ try {
     assert.ok(info.words >= 350, `${id}: only ${info.words} words`);
     assert.deepEqual(info.data, ['Article', 'FAQPage', 'BreadcrumbList']);
     assert.match(info.start, ar ? /^\.\.\/\.\.\/\?start=[a-z0-9-]+&lang=ar$/ : /^\.\.\/\?start=[a-z0-9-]+$/, `${id}: start link`);
-    assert.ok(info.overflow <= 0, `${id} overflows sideways on a phone`);
+    assert.ok(info.width <= g.viewportSize().width, `${id} overflows sideways on a phone`);
     assert.equal(info.edge, 0, `${id}: text touches the screen edge on a phone`);
     assert.equal(info.toggleShown, false, `${id}: the day/night button needs JavaScript, so it must stay hidden without it`);
+    assert.equal(info.toolShown, false, `${id}: the on-page tool needs JavaScript, so it must stay hidden without it`);
     titles.add(info.title);
   }
   assert.equal(titles.size, pages.length, 'every guide needs its own title');
@@ -377,6 +381,50 @@ try {
   assert.equal(await l.getByRole('button', { name: 'Stop and ground' }).isVisible(), true);
   step('sideways phone: the dot has the whole screen to travel');
   await wide.close();
+
+  /* ================= working tools on the guide pages ================= */
+  const tools = await browser.newContext({ ...devices['iPhone 13'] });
+  const w = await tools.newPage();
+  const toolProblems = [];
+  w.on('console', (m) => (m.type() === 'error' || /Content Security Policy/i.test(m.text())) && toolProblems.push(m.text()));
+  w.on('pageerror', (e) => toolProblems.push(String(e)));
+  await w.goto(`${base}box-breathing/`);
+  const tool = w.locator('.tool');
+  await tool.getByRole('button', { name: 'Start', exact: true }).click();
+  await w.waitForTimeout(1300);
+  assert.match(await tool.locator('.tool-count').innerText(), /^[1-4]$/);
+  assert.notEqual(await tool.locator('.tool-orb').evaluate((n) => n.style.transform), 'scale(0.5)');
+  await shot(w, 'web-tool-breathing');
+  await tool.getByRole('button', { name: 'Pause' }).click();
+  await tool.getByRole('button', { name: 'Resume' }).waitFor();
+  assert.ok((await overflow(w)) <= 0, 'breathing tool overflows sideways on a phone');
+
+  await w.goto(`${base}bilateral-stimulation/`);
+  await tool.getByRole('button', { name: 'Start', exact: true }).click();
+  await w.waitForTimeout(700);
+  assert.equal(await tool.locator('.tool-msg').innerText(), 'Set 1 of 3');
+  assert.notEqual(await tool.locator('.tool-dot').evaluate((n) => n.style.transform), 'translateX(0px)');
+  await shot(w, 'web-tool-dot');
+  await tool.getByRole('button', { name: 'Stop' }).click();
+  await tool.getByRole('button', { name: 'Start', exact: true }).waitFor();
+  assert.equal(Number(await tool.locator('input[type=range]').getAttribute('max')), 0.8, 'the page tool must keep to the slow self-guided limit');
+  assert.ok((await overflow(w)) <= 0, 'left-right tool overflows sideways on a phone');
+
+  await w.goto(`${base}bilateral-stimulation-music/`);
+  assert.equal(await tool.locator('.tool-dot').isVisible(), false);
+
+  await w.goto(`${base}ar/butterfly-hug/`);
+  await tool.getByRole('button', { name: 'ابدأ', exact: true }).click();
+  await tool.locator('.tool-pad.on').waitFor({ timeout: 3000 });
+  await shot(w, 'web-tool-tap-arabic');
+  assert.ok((await overflow(w)) <= 0, 'tapping tool overflows sideways on a phone');
+  await w.goto(`${base}ar/4-7-8-breathing/`);
+  await tool.getByRole('button', { name: 'ابدأ', exact: true }).click();
+  await w.waitForTimeout(400);
+  assert.match(await tool.locator('.tool-ring-text strong').innerText(), /[\u0600-\u06FF]/);
+  assert.deepEqual(toolProblems, []);
+  step('guide pages carry a working tool: breathing timer, moving dot, tones and tapping, in both languages');
+  await tools.close();
 
   /* ================= day view and night view ================= */
   const themed = await browser.newContext({ viewport: { width: 1280, height: 820 }, deviceScaleFactor: shots ? 2 : 1 });

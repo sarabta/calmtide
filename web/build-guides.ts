@@ -1,9 +1,14 @@
+import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { buildSync } from 'esbuild';
 import path from 'node:path';
 import { GUIDES, GUIDES_AR, type GuideMeta } from './guide-list';
 import { GUIDE_PAGES, SOURCES, type GuidePage } from './guides';
 import { GUIDE_PAGES_AR } from './guides.ar';
 import logo from '../src/lib/logo.json';
+import AR from '../src/i18n/ar.json';
+import { BREATH_PATTERNS } from '../src/lib/breath';
+import type { ToolSpec } from './tool';
 
 /**
  * Turns the guide content into static pages plus sitemap.xml. They read fully without JavaScript;
@@ -16,6 +21,7 @@ type Lang = 'en' | 'ar';
 const TEXT = {
   en: {
     open: 'Open the free tool',
+    openShort: 'Open',
     eyebrow: 'Free for everyone',
     note: 'No sign-up, no subscription, no adverts. Works on phone and computer.',
     faq: 'Common questions',
@@ -34,6 +40,7 @@ const TEXT = {
   },
   ar: {
     open: 'افتح الأداة المجانية',
+    openShort: 'افتح',
     eyebrow: 'مجاني للجميع',
     note: 'بلا تسجيل، بلا اشتراك، بلا إعلانات. يعمل على الهاتف والحاسوب.',
     faq: 'أسئلة شائعة',
@@ -52,13 +59,94 @@ const TEXT = {
   },
 } as const;
 
+/** Guides that carry a working tool at the top of the page, so a visitor can use it without leaving. */
+const TOOLS: Record<string, ToolSpec> = {
+  'box-breathing': { kind: 'breath', pattern: 'box' },
+  '4-7-8-breathing': { kind: 'breath', pattern: '478' },
+  'cyclic-sighing': { kind: 'breath', pattern: 'sigh' },
+  'calming-exercises-for-anxiety': { kind: 'breath', pattern: 'long-exhale' },
+  'bilateral-stimulation': { kind: 'bls', mode: 'dot' },
+  'emdr-light-bar': { kind: 'bls', mode: 'dot' },
+  'free-online-emdr-tool': { kind: 'bls', mode: 'dot' },
+  'bilateral-stimulation-music': { kind: 'bls', mode: 'sound' },
+  'butterfly-hug': { kind: 'bls', mode: 'tap' },
+  'emdr-tapping': { kind: 'bls', mode: 'tap' },
+};
+
+const TOOL_TEXT = {
+  en: {
+    start: 'Start',
+    stop: 'Stop',
+    pause: 'Pause',
+    resume: 'Resume',
+    again: 'Start again',
+    sound: 'Soft sound cue',
+    length: 'How long',
+    minutes: '{n} min',
+    normal: 'Breathe normally',
+    notice: 'Notice how you feel',
+    speed: 'Speed',
+    tones: 'Left-right tones (headphones)',
+    dot: 'Moving dot',
+    left: 'Left',
+    right: 'Right',
+    set: 'Set {n} of {total}',
+    rest: 'Rest. Next set in {n}',
+    done: 'Done. Take a slow breath and notice how you feel.',
+    dotHow: 'Keep your head still and follow the dot with your eyes.',
+    soundHow: 'Put headphones on and let the tone move from side to side.',
+    tapHow: 'Tap the side that lights up: left hand, right hand, slowly.',
+    safe: 'Three short, slow sets with a rest between them. If you have epilepsy or are sensitive to moving light, switch the dot off and use the tones. Stop if you feel worse.',
+  },
+  ar: {
+    start: 'ابدأ',
+    stop: 'إيقاف',
+    pause: 'إيقاف مؤقت',
+    resume: 'متابعة',
+    again: 'ابدأ من جديد',
+    sound: 'إشارة صوتية هادئة',
+    length: 'المدة',
+    minutes: '{n} د',
+    normal: 'تنفّس بشكل طبيعي',
+    notice: 'لاحظ كيف تشعر',
+    speed: 'السرعة',
+    tones: 'نغمات يمين-يسار (بسماعات)',
+    dot: 'النقطة المتحركة',
+    left: 'يسار',
+    right: 'يمين',
+    set: 'المجموعة {n} من {total}',
+    rest: 'استرح. المجموعة التالية بعد {n}',
+    done: 'انتهى. خذ نفسًا بطيئًا ولاحظ كيف تشعر.',
+    dotHow: 'أبقِ رأسك ثابتًا وتابع النقطة بعينيك.',
+    soundHow: 'ضع السماعات ودع النغمة تنتقل من جانب إلى آخر.',
+    tapHow: 'اربت على الجانب الذي يضيء: اليد اليسرى ثم اليمنى، ببطء.',
+    safe: 'ثلاث مجموعات قصيرة وبطيئة بينها استراحة. إذا كنت مصابًا بالصرع أو تتحسس من الضوء المتحرك فأوقف النقطة واستخدم النغمات. توقّف إذا شعرت بأنك أسوأ.',
+  },
+} as const;
+
+/** The wording a page's tool needs, in the page's language. Breathing phases reuse the app's own translations. */
+function toolText(lang: Lang, spec: ToolSpec): Record<string, string> {
+  const text: Record<string, string> = { ...TOOL_TEXT[lang] };
+  if (spec.kind === 'breath' && lang === 'ar') {
+    const ar = AR as Record<string, string>;
+    for (const phase of BREATH_PATTERNS[spec.pattern].phases) {
+      for (const key of [phase.label, phase.hint]) {
+        if (!ar[key]) throw new Error(`No Arabic for breathing text "${key}"`);
+        text[key] = ar[key];
+      }
+    }
+  }
+  return text;
+}
+
 const MARK = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="moon" d="${logo.moon}" /><g class="waves"><path d="${logo.wave}" /><path class="far" d="${logo.wave2}" /></g></svg>`;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: GuideMeta[]): string {
+function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: GuideMeta[], toolScript: string): string {
   const t = TEXT[lang];
+  const tool = TOOLS[meta.slug];
   const ar = lang === 'ar';
   const root = ar ? '../../' : '../';
   const enUrl = `${site}${meta.slug}/`;
@@ -110,7 +198,7 @@ function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: Gui
     <link rel="icon" href="${root}icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="${root}icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="${root}guide.css" />
-    <script src="${root}theme.js"></script>
+    <script src="${root}theme.js"></script>${tool ? `\n    <script src="${root}${toolScript}" defer></script>` : ''}
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${esc(g.metaTitle)}" />
@@ -129,7 +217,7 @@ function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: Gui
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
         </button>
         <a class="lang" href="${otherHref}" lang="${ar ? 'en' : 'ar'}" hreflang="${ar ? 'en' : 'ar'}">${t.other}</a>
-        <a class="btn" href="${startHref}">${t.open}</a>
+        <a class="btn" href="${startHref}"><span class="wide">${t.open}</span><span class="narrow">${t.openShort}</span></a>
       </span>
     </header>
     <main>
@@ -138,7 +226,13 @@ function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: Gui
         <p class="eyebrow">${t.eyebrow}</p>
         <h1>${esc(g.h1)}</h1>
         <p class="lead">${esc(g.lead)}</p>
-        <p><a class="btn big" href="${startHref}">${esc(g.startLabel)} ${t.arrow}</a></p>
+${
+  tool
+    ? `        <div class="tool" data-tool='${JSON.stringify(tool)}' hidden></div>
+        <script type="application/json" id="tool-text">${JSON.stringify(toolText(lang, tool)).replace(/</g, '\\u003c')}</script>
+`
+    : ''
+}        <p><a class="btn big" href="${startHref}">${esc(g.startLabel)} ${t.arrow}</a></p>
         <p class="note">${t.note}</p>
 ${g.sections.map((s) => `        <section>\n          <h2>${esc(s.h)}</h2>\n          ${s.html}\n        </section>`).join('\n')}
         <section>
@@ -176,6 +270,11 @@ ${g.sources.map((k) => `            <li>${esc(SOURCES[k])}</li>`).join('\n')}
 }
 
 export function buildGuides(outDir: string, site: string): void {
+  // The tools script, named after its contents so a new version is never served from an old cache.
+  const built = buildSync({ entryPoints: ['web/tool.ts'], bundle: true, minify: true, format: 'iife', target: 'es2020', write: false });
+  const code = built.outputFiles[0]!.text;
+  const toolScript = `tool-${createHash('sha256').update(code).digest('hex').slice(0, 10)}.js`;
+  writeFileSync(path.join(outDir, toolScript), code);
   const today = new Date().toISOString().slice(0, 10);
   const urls = [site, `${site}?lang=ar`];
   const sets: [Lang, GuideMeta[], Record<string, GuidePage>, string][] = [
@@ -195,7 +294,7 @@ export function buildGuides(outDir: string, site: string): void {
       if (g.start !== GUIDE_PAGES[meta.slug]?.start) throw new Error(`Guide "${id}" opens a different exercise from its English version`);
       const dir = path.join(outDir, prefix, meta.slug);
       mkdirSync(dir, { recursive: true });
-      writeFileSync(path.join(dir, 'index.html'), page(site, lang, meta, g, list));
+      writeFileSync(path.join(dir, 'index.html'), page(site, lang, meta, g, list, toolScript));
       urls.push(`${site}${prefix}${meta.slug}/`);
     }
   }
