@@ -49,6 +49,8 @@ const WHO = [
  */
 export function About({ onStart }: { onStart?: () => void }) {
   const landing = !!onStart;
+  // The recorded tour exists in these languages; anyone else gets the English one.
+  const tour = (['en', 'ar', 'es', 'fr'] as string[]).includes(getLang()) ? getLang() : 'en';
 
   return (
     <div className={`about ${landing ? 'is-landing' : ''}`}>
@@ -107,6 +109,16 @@ export function About({ onStart }: { onStart?: () => void }) {
           <span>{t('slow · left · right')}</span>
         </div>
       </section>
+
+      {!bridge.isDesktop && (
+        <section className="about-split">
+          <h2>{t('See it in one minute')}</h2>
+          <div>
+            <video className="about-video" controls playsInline preload="none" poster={`./video/poster-${tour}.jpg`} src={`./video/calmtide-demo-${tour}.mp4`} />
+            <p>{t('A short tour of the exercises. The video is silent, with captions.')}</p>
+          </div>
+        </section>
+      )}
 
       <section className="about-split">
         <h2>{t('Why it is free')}</h2>

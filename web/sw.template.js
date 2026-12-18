@@ -1,6 +1,7 @@
 /* Calmtide offline worker. Generated at build time: do not edit dist-web/sw.js by hand.
  *
- * Every file of the site is cached on first visit, so later visits work with no connection.
+ * The app is cached on first visit, so later visits work with no connection; guide pages are
+ * cached as they are opened.
  * Pages are fetched fresh whenever there is a connection, so a new release shows up on the next
  * load; the cached copy is used only when offline or when the network is too slow to answer.
  */
@@ -33,8 +34,13 @@ async function freshPage(request, cache) {
   const timer = setTimeout(() => controller.abort(), PAGE_TIMEOUT_MS);
   try {
     const response = await fetch(request, { cache: 'no-cache', signal: controller.signal });
+    if (response.ok) {
+      // Keep a copy, so a guide someone has opened can be read again with no connection.
+      void cache.put(request, response.clone()).catch(() => undefined);
+      return response;
+    }
     // A redirect (for example an address typed without its last slash) is handed back for the browser to follow.
-    if (response.ok || response.type === 'opaqueredirect') return response;
+    if (response.type === 'opaqueredirect') return response;
     throw new Error(`status ${response.status}`);
   } catch {
     return (await cache.match(request, { ignoreSearch: true })) || (await cache.match('./index.html')) || Response.error();

@@ -883,11 +883,11 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   },
 
   'calming-exercises-for-anxiety': {
-    metaTitle: 'How to calm anxiety: 8 calming exercises to do now',
+    metaTitle: 'How to calm anxiety: 9 calming exercises to do now',
     description:
-      'Eight calming exercises for anxiety and stress, from slow breathing to grounding and the butterfly hug, with what each is best for. All free and guided.',
+      'Nine calming exercises for anxiety and stress, from slow breathing to grounding and the butterfly hug, with what each is best for. All free and guided.',
     h1: 'Calming exercises for anxiety',
-    lead: 'When anxiety or stress builds, a few minutes of the right exercise can bring it down. Here are eight, with what each is best for. All of them are free and guided in Calmtide.',
+    lead: 'When anxiety or stress builds, a few minutes of the right exercise can bring it down. Here are nine, with what each is best for. All of them are free and guided in Calmtide.',
     start: 'breath-sigh',
     startLabel: 'Start with five minutes of slow breathing',
     sections: [
@@ -1253,5 +1253,34 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       { q: "Does it work for remote sessions?", a: "Yes. The client opens it in their own browser. Left-right audio needs headphones." },
     ],
     sources: ["shapiro", "jarero", "hornsveld", "fincham"],
+  },
+  "how-it-works": {
+    metaTitle: "How Calmtide works: a one-minute video tour",
+    description: "Watch a one-minute tour of Calmtide, the free tool for easing anxiety: the safety check, the butterfly hug, the moving dot and breathing guides.",
+    h1: "How Calmtide works",
+    lead: "A one-minute tour: what you see when you open Calmtide, what the exercises look like, and where your information stays. The video is silent, with captions.",
+    start: "calm-place",
+    startLabel: "Start with the calm place exercise",
+    sections: [
+      { h: "What the video shows", html: `<ol>
+<li><strong>A short safety check.</strong> The first time, Calmtide explains what it is and is not, and asks you to confirm you understand.</li>
+<li><strong>A check-in.</strong> You rate how distressed you feel from 0 to 10, and it suggests where to start.</li>
+<li><strong>The butterfly hug.</strong> Wings on the screen set a slow rhythm, and you tap along on your own shoulders.</li>
+<li><strong>The moving dot.</strong> You follow a dot slowly from side to side, in short sets with a rest between them.</li>
+<li><strong>Stop and ground.</strong> One button, always on screen, stops everything and walks you through coming back to the room.</li>
+<li><strong>A breathing guide.</strong> A circle grows and shrinks to pace your breath, with a soft sound if you want to close your eyes.</li>
+<li><strong>Your progress.</strong> A private record of what you practised and how you felt before and after.</li>
+</ol>` },
+      { h: "What you need", html: `<p>A phone, tablet or computer with a web browser. There is nothing to install and no account to create. Headphones are needed only for the left-right sounds. After the first visit it also works with no internet connection.</p>
+<p>Everything you enter stays on your own device. Calmtide has no adverts and does not track you.</p>` },
+      { h: "What it is, and what it is not", html: `<p>Calmtide is a self-care tool: calming exercises taken from the preparation stage of EMDR therapy, plus paced breathing and grounding. It is free for everyone.</p>
+<p>It is not therapy, and it never asks you to bring up a distressing memory. Working through painful memories should be done with a trained therapist. If you are in danger or thinking about ending your life, call your local emergency number now.</p>` },
+    ],
+    faq: [
+      { q: "Does the video have sound?", a: "No. It is silent and captioned, so you can watch it anywhere." },
+      { q: "How long does an exercise take?", a: "Between two and ten minutes. You can stop at any moment." },
+      { q: "Do I have to sign up or pay?", a: "No. There is no account, no subscription and no advertising." },
+    ],
+    sources: ["shapiro", "fincham"],
   },
 };

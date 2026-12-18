@@ -21,7 +21,7 @@ export const GUIDES: GuideMeta[] = [
   { slug: '5-4-3-2-1-grounding', title: '5-4-3-2-1 grounding', blurb: 'Use your five senses to come back to the present.' },
   { slug: 'calm-place-exercise', title: 'Calm place exercise', blurb: 'Build a mental place you can return to.' },
   { slug: 'container-exercise', title: 'Container exercise', blurb: 'Set worries aside until a better time.' },
-  { slug: 'calming-exercises-for-anxiety', title: 'Calming exercises for anxiety', blurb: 'Eight exercises, and what each is best for.' },
+  { slug: 'calming-exercises-for-anxiety', title: 'Calming exercises for anxiety', blurb: 'Nine exercises, and what each is best for.' },
   { slug: 'panic-attack-grounding', title: 'Panic attack: what to do now', blurb: 'Steps that help in the moment, and when to get help.' },
   { slug: '4-7-8-breathing', title: '4-7-8 breathing', blurb: 'A slow pattern for winding down, with a pacer.' },
   { slug: 'light-stream-exercise', title: 'Light stream exercise', blurb: 'A soothing image for tension in the body.' },
@@ -35,6 +35,7 @@ export const GUIDES: GuideMeta[] = [
   { slug: "progressive-muscle-relaxation", title: "Progressive muscle relaxation", blurb: "A step-by-step script for releasing tension." },
   { slug: "vagus-nerve-exercises", title: "Vagus nerve exercises", blurb: "What the research supports, and what is hype." },
   { slug: "for-therapists", title: "For therapists", blurb: "A free tool to give clients for preparation and stabilisation." },
+  { slug: "how-it-works", title: "How Calmtide works", blurb: "A one-minute video tour of the tool." },
 ];
 
 /** Arabic names for the same guides, in the same order. Their pages live under /ar/. */
@@ -53,7 +54,7 @@ export const GUIDES_AR: GuideMeta[] = [
   { slug: '5-4-3-2-1-grounding', title: 'تمرين التأريض ⁦5-4-3-2-1⁩', blurb: 'استخدم حواسك الخمس لتعود إلى الحاضر.' },
   { slug: 'calm-place-exercise', title: 'تمرين المكان الهادئ', blurb: 'ابنِ مكانًا في ذهنك تعود إليه.' },
   { slug: 'container-exercise', title: 'تمرين الحاوية', blurb: 'ضع الهموم جانبًا إلى وقت أنسب.' },
-  { slug: 'calming-exercises-for-anxiety', title: 'تمارين الاسترخاء وتخفيف القلق', blurb: 'ثمانية تمارين، ومتى يناسبك كل منها.' },
+  { slug: 'calming-exercises-for-anxiety', title: 'تمارين الاسترخاء وتخفيف القلق', blurb: 'تسعة تمارين، ومتى يناسبك كل منها.' },
   { slug: 'panic-attack-grounding', title: 'نوبة الهلع: ماذا تفعل الآن', blurb: 'خطوات تساعد في اللحظة، ومتى تطلب المساعدة.' },
   { slug: '4-7-8-breathing', title: 'تمرين التنفّس ⁦4-7-8⁩', blurb: 'نمط بطيء للاسترخاء، مع مؤشّر إيقاع.' },
   { slug: 'light-stream-exercise', title: 'تمرين تيار الضوء', blurb: 'صورة مهدّئة للتوتر في الجسد.' },
@@ -67,4 +68,5 @@ export const GUIDES_AR: GuideMeta[] = [
   { slug: 'progressive-muscle-relaxation', title: 'الاسترخاء العضلي التدريجي', blurb: 'خطوات مفصّلة لإرخاء توتر الجسد.' },
   { slug: 'vagus-nerve-exercises', title: 'تمارين العصب الحائر', blurb: 'ما تدعمه الأبحاث، وما هو مبالغة.' },
   { slug: "for-therapists", title: "للمعالجين", blurb: "أداة مجانية تعطيها لمراجعيك للتحضير والتثبيت." },
+  { slug: "how-it-works", title: "كيف يعمل Calmtide", blurb: "جولة بالفيديو في دقيقة واحدة." },
 ];

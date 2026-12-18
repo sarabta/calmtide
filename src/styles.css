@@ -2010,3 +2010,14 @@ select.lang-select option {
   background: var(--surface);
   color: var(--text);
 }
+
+/* ---------- the one-minute tour on the front page ---------- */
+.about-video {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #0b1016;
+}

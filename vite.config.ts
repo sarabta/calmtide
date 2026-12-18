@@ -90,14 +90,15 @@ function offlineWorker(outDir: string): Plugin {
     apply: 'build',
     closeBundle() {
       buildGuides(outDir, SITE);
-      // Printable handouts and videos are fetched when asked for, not stored for offline use.
-      const files = walk(outDir).filter((f) => !skip.has(f) && !f.startsWith('flyer/') && !f.startsWith('video/')).sort();
+      // Stored up front for offline use: the app itself and what the plain pages share. Guide pages are kept
+      // as they are visited (see sw.template.js); handouts and videos are fetched only when asked for.
+      const all = walk(outDir).filter((f) => !skip.has(f) && !f.startsWith('flyer/') && !f.startsWith('video/')).sort();
+      const files = all.filter((f) => !f.endsWith('/index.html'));
       const hash = createHash('sha256');
-      for (const f of files) hash.update(f).update(readFileSync(path.join(outDir, f)));
+      // Every page counts toward the version, so a change to any guide is still a new release.
+      for (const f of all) hash.update(f).update(readFileSync(path.join(outDir, f)));
       const version = hash.digest('hex').slice(0, 12);
-      // Folder pages are requested as "/name/", so cache that address as well as the file behind it.
-      const folders = files.filter((f) => f.endsWith('/index.html')).map((f) => `./${f.slice(0, -'index.html'.length)}`);
-      const assets = ['./', ...folders, ...files.map((f) => `./${f}`)];
+      const assets = ['./', ...files.map((f) => `./${f}`)];
       const template = readFileSync('web/sw.template.js', 'utf8');
       writeFileSync(
         path.join(outDir, 'sw.js'),

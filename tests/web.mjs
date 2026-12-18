@@ -108,6 +108,10 @@ try {
   assert.equal(await page.locator('.history tbody tr').count(), 1);
   step('stimulation runs and the session is saved to browser storage');
 
+  // A guide that has been opened once is kept for offline reading.
+  await page.goto(`${base}butterfly-hug/`);
+  await page.goto(base);
+  await nav(page, 'Home').waitFor();
   // With the network gone, a reload still gives the full app and the saved data.
   await page.waitForTimeout(400);
   await desktop.setOffline(true);
@@ -119,7 +123,7 @@ try {
   await page.goto(`${base}butterfly-hug/`);
   await page.getByRole('heading', { name: 'The butterfly hug: how to do it' }).waitFor();
   await desktop.setOffline(false);
-  step('works with no connection after the first visit, including the privacy page');
+  step('works with no connection after the first visit, including the privacy page and a guide already opened');
 
   assert.deepEqual(external, [], 'the site must not contact any other host');
   assert.deepEqual(blocked, [], 'nothing the app does should trip its own content policy');
@@ -130,9 +134,15 @@ try {
   const sitemap = await (await fetch(`${base}sitemap.xml`)).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
-  const arSlugs = locs.filter((u) => /calmtide\.org\/ar\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
-  assert.equal(slugs.length, 28, `expected 28 English guides in the sitemap, found ${slugs.length}`);
-  assert.deepEqual(arSlugs, slugs, 'every guide should have an Arabic version');
+  assert.equal(slugs.length, 29, `expected 29 English guides in the sitemap, found ${slugs.length}`);
+  const OTHER = ['ar', 'es', 'fr'];
+  for (const code of OTHER) {
+    const theirs = locs.filter((u) => new RegExp(`calmtide\\.org/${code}/[a-z0-9-]+/$`).test(u)).map((u) => u.split('/').at(-2));
+    assert.deepEqual(theirs, slugs, `every guide should exist in "${code}"`);
+    assert.ok(locs.includes(`https://calmtide.org/?lang=${code}`), `the "${code}" front page should be in the sitemap`);
+    assert.equal((await fetch(`${base}privacy-${code}.html`)).status, 200, `privacy page in "${code}"`);
+  }
+  assert.equal((sitemap.match(/<video:video>/g) ?? []).length, 4, 'the tour page should be marked as a video in every language');
   assert.ok(locs.includes('https://calmtide.org/?lang=ar'), 'the Arabic address should be in the sitemap');
   assert.ok(locs.every((u) => u.startsWith('https://calmtide.org/')));
   assert.match(await (await fetch(`${base}robots.txt`)).text(), /Sitemap: https:\/\/calmtide\.org\/sitemap\.xml/);
@@ -142,8 +152,10 @@ try {
   const guideProblems = [];
   g.on('response', (r) => r.status() >= 400 && guideProblems.push(`${r.status()} ${r.url()}`));
   const titles = new Set();
-  const pages = [...slugs.map((slug) => ({ slug, prefix: '', ar: false })), ...slugs.map((slug) => ({ slug, prefix: 'ar/', ar: true }))];
-  for (const { slug, prefix, ar } of pages) {
+  const pages = ['en', ...OTHER].flatMap((code) => slugs.map((slug) => ({ slug, code, prefix: code === 'en' ? '' : `${code}/` })));
+  const englishH1 = {};
+  for (const { slug, prefix, code } of pages) {
+    const ar = code === 'ar';
     const id = `${prefix}${slug}`;
     await g.goto(`${base}${id}/`);
     const info = await g.evaluate(() => ({
@@ -156,6 +168,7 @@ try {
       description: document.querySelector('meta[name=description]')?.content ?? '',
       words: document.querySelector('article').innerText.split(/\s+/).length,
       arabic: /[\u0600-\u06FF]/.test(document.querySelector('h1').textContent),
+      h1Text: document.querySelector('h1').textContent,
       data: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).map((d) => d['@type']),
       start: document.querySelector('a.btn.big')?.getAttribute('href') ?? '',
       width: document.documentElement.scrollWidth,
@@ -164,13 +177,15 @@ try {
       edge: [...document.querySelectorAll('h1, .lead, .top .btn, article li')].map((el) => el.getBoundingClientRect()).filter((r) => r.left < 6 || r.right > document.documentElement.clientWidth - 6).length,
     }));
     assert.equal(info.h1, 1, `${id}: exactly one h1`);
-    assert.deepEqual([info.lang, info.dir, info.arabic], ar ? ['ar', 'rtl', true] : ['en', 'ltr', false], `${id}: language`);
+    assert.deepEqual([info.lang, info.dir, info.arabic], [code, ar ? 'rtl' : 'ltr', ar], `${id}: language`);
+    if (code === 'en') englishH1[slug] = info.h1Text;
+    else assert.notEqual(info.h1Text, englishH1[slug], `${id}: heading is still in English`);
     assert.equal(info.canonical, `https://calmtide.org/${id}/`);
-    assert.deepEqual(info.alternates, ['ar', 'en', 'x-default'], `${id}: language alternates`);
+    assert.deepEqual(info.alternates, ['ar', 'en', 'es', 'fr', 'x-default'], `${id}: language alternates`);
     assert.ok(info.description.length >= 110 && info.description.length <= 165, `${id}: description length ${info.description.length}`);
     assert.ok(info.words >= 350, `${id}: only ${info.words} words`);
-    assert.deepEqual(info.data, ['Article', 'FAQPage', 'BreadcrumbList']);
-    assert.match(info.start, ar ? /^\.\.\/\.\.\/\?start=[a-z0-9-]+&lang=ar$/ : /^\.\.\/\?start=[a-z0-9-]+$/, `${id}: start link`);
+    assert.deepEqual(info.data, ['Article', 'FAQPage', 'BreadcrumbList', ...(slug === 'how-it-works' ? ['VideoObject'] : [])]);
+    assert.match(info.start, code === 'en' ? /^\.\.\/\?start=[a-z0-9-]+$/ : new RegExp(`^\\.\\./\\.\\./\\?start=[a-z0-9-]+&lang=${code}$`), `${id}: start link`);
     assert.ok(info.width <= g.viewportSize().width, `${id} overflows sideways on a phone`);
     assert.equal(info.edge, 0, `${id}: text touches the screen edge on a phone`);
     assert.equal(info.toggleShown, false, `${id}: the day/night button needs JavaScript, so it must stay hidden without it`);
@@ -184,7 +199,7 @@ try {
   await g.goto(`${base}butterfly-hug/`);
   await shot(g, 'web-guide-phone');
   await reader.close();
-  step(`${pages.length} guide pages (${slugs.length} English, ${slugs.length} Arabic): readable without JavaScript, unique titles, structured data, in the sitemap`);
+  step(`${pages.length} guide pages (${slugs.length} each in English, Arabic, Spanish and French): readable without JavaScript, unique titles, structured data, in the sitemap`);
 
   // A guide's button drops a new visitor into the matching exercise, via the safety check.
   const visitor = await browser.newContext({ viewport: { width: 1280, height: 820 } });
@@ -385,6 +400,43 @@ try {
   assert.equal(await l.getByRole('button', { name: 'Stop and ground' }).isVisible(), true);
   step('sideways phone: the dot has the whole screen to travel');
   await wide.close();
+
+  /* ================= Spanish and French ================= */
+  for (const code of ['es', 'fr']) {
+    const ui = JSON.parse(readFileSync(`src/i18n/${code}.json`, 'utf8'));
+    const agree = ui[Object.keys(ui).find((k) => k.startsWith('I understand this is a self-care tool'))];
+    const other = await browser.newContext({ viewport: { width: 1280, height: 820 }, locale: code });
+    const o = await other.newPage();
+    // The browser's own language is enough: no address marker needed.
+    await o.goto(base);
+    await o.locator(`html[lang=${code}]`).waitFor();
+    assert.match(await o.locator('video.about-video').getAttribute('src'), new RegExp(`calmtide-demo-${code}\\.mp4$`));
+    assert.equal((await fetch(`${base}video/calmtide-demo-${code}.mp4`)).status, 200);
+    await o.getByRole('button', { name: ui['Start now, it is free'] }).first().click();
+    await o.getByRole('button', { name: ui['Continue'], exact: true }).click();
+    await o.getByText(agree).click();
+    await o.getByRole('button', { name: ui['Begin'], exact: true }).click();
+    const item = (name) => o.getByRole('navigation').getByRole('button', { name: ui[name], exact: true });
+    for (const name of ['Exercises', 'Free practice', 'Progress', 'With my therapist', 'Learn & safety', 'About', 'Settings', 'Home']) {
+      await item(name).click();
+      await o.waitForTimeout(120);
+      assert.ok((await overflow(o)) <= 0, `${code}: ${name} overflows sideways`);
+    }
+    // One full exercise screen, so the exercise wording is loaded and shown too.
+    await item('Exercises').click();
+    await o.locator('.card').first().click();
+    await o.waitForTimeout(300);
+    assert.deepEqual(await o.evaluate(() => [...window.calmtideMissingText]), [], `${code}: text left in English`);
+    // The guides of this language are linked from the app, and carry their own language menu.
+    await o.goto(`${base}${code}/box-breathing/`);
+    assert.equal(await o.evaluate(() => document.documentElement.lang), code);
+    assert.equal(await o.locator('.langs a').count(), 3);
+    await o.locator('.tool .btn').click();
+    await o.waitForTimeout(500);
+    assert.equal(await o.locator('.tool-ring-text strong').innerText(), ui['Breathe in']);
+    await other.close();
+  }
+  step('Spanish and French: chosen from the browser language, every screen translated, own video and guides');
 
   /* ================= working tools on the guide pages ================= */
   const tools = await browser.newContext({ ...devices['iPhone 13'] });

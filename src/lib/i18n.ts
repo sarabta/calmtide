@@ -24,12 +24,16 @@ export interface Pack {
 export const LANGS = [
   { code: 'en', name: 'English', rtl: false },
   { code: 'ar', name: 'العربية', rtl: true },
+  { code: 'es', name: 'Español', rtl: false },
+  { code: 'fr', name: 'Français', rtl: false },
 ] as const;
 
 export type Lang = (typeof LANGS)[number]['code'];
 
 const PACKS: Record<Exclude<Lang, 'en'>, () => Promise<{ default: Pack }>> = {
   ar: () => import('../i18n/pack.ar'),
+  es: () => import('../i18n/pack.es'),
+  fr: () => import('../i18n/pack.fr'),
 };
 
 export const isLang = (value: unknown): value is Lang => LANGS.some((l) => l.code === value);
