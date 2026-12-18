@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { buildSync } from 'esbuild';
 import path from 'node:path';
 import type { GuideMeta } from './guide-list';
@@ -48,6 +48,13 @@ function toolText(L: SiteLang, spec: ToolSpec): Record<string, string> {
   return text;
 }
 
+/** The guide that carries the recorded tour, and where a recording in the page's own language is looked for. */
+const VIDEO_SLUG = 'how-it-works';
+const VIDEO_SECONDS = 55;
+const VIDEO_DATE = '2026-12-18';
+/** The tour in this language if one was recorded, otherwise the English one (it is silent, with captions). */
+const videoLang = (code: string): string => (existsSync(`web/public/video/calmtide-demo-${code}.mp4`) ? code : 'en');
+
 const MARK = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="moon" d="${logo.moon}" /><g class="waves"><path d="${logo.wave}" /><path class="far" d="${logo.wave2}" /></g></svg>`;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -63,6 +70,7 @@ function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScri
   const startHref = `${root}?start=${encodeURIComponent(g.start)}${en ? '' : `&amp;lang=${lang}`}`;
   const home = en ? root : `${root}?lang=${lang}`;
   const others = L.guides.filter((x) => x.slug !== meta.slug);
+  const video = meta.slug === VIDEO_SLUG ? videoLang(lang) : null;
   const alternates = [...SITE_LANGS.map((o) => [o.code, `${site}${o.prefix}${meta.slug}/`]), ['x-default', `${site}${meta.slug}/`]]
     .map(([code, href]) => `    <link rel="alternate" hreflang="${code}" href="${href}" />`)
     .join('\n');
@@ -95,12 +103,25 @@ function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScri
       ],
     },
   ];
+  if (video) {
+    ld.push({
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: g.h1,
+      description: g.description,
+      thumbnailUrl: `${site}video/poster-${video}.jpg`,
+      contentUrl: `${site}video/calmtide-demo-${video}.mp4`,
+      uploadDate: VIDEO_DATE,
+      duration: `PT${VIDEO_SECONDS}S`,
+      inLanguage: video,
+    } as never);
+  }
   return `<!doctype html>
 <html lang="${lang}" dir="${L.rtl ? 'rtl' : 'ltr'}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
     <title>${esc(g.metaTitle)} · Calmtide</title>
     <meta name="description" content="${esc(g.description)}" />
     <link rel="canonical" href="${url}" />
@@ -142,6 +163,11 @@ ${
   tool
     ? `        <div class="tool" data-tool='${JSON.stringify(tool)}' hidden></div>
         <script type="application/json" id="tool-text">${JSON.stringify(toolText(L, tool)).replace(/</g, '\\u003c')}</script>
+`
+    : ''
+}${
+  video
+    ? `        <video class="demo" controls playsinline preload="none" poster="${root}video/poster-${video}.jpg" src="${root}video/calmtide-demo-${video}.mp4"></video>
 `
     : ''
 }        <p><a class="btn big" href="${startHref}">${esc(g.startLabel)} ${t.arrow}</a></p>
@@ -190,6 +216,7 @@ export function buildGuides(outDir: string, site: string): void {
   writeFileSync(path.join(outDir, toolScript), code);
   const today = new Date().toISOString().slice(0, 10);
   const urls = [site, ...SITE_LANGS.slice(1).map((L) => `${site}?lang=${L.code}`)];
+  const videos = new Map<string, string>();
   const english = SITE_LANGS[0]!;
   for (const L of SITE_LANGS) {
     if (L.guides.map((g) => g.slug).join() !== english.guides.map((g) => g.slug).join()) throw new Error(`The ${L.name} guide list differs from the English one`);
@@ -207,13 +234,21 @@ export function buildGuides(outDir: string, site: string): void {
       mkdirSync(dir, { recursive: true });
       writeFileSync(path.join(dir, 'index.html'), page(site, L, meta, g, toolScript));
       urls.push(`${site}${L.prefix}${meta.slug}/`);
+      if (meta.slug === VIDEO_SLUG) {
+        const v = videoLang(L.code);
+        const x = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        videos.set(
+          `${site}${L.prefix}${meta.slug}/`,
+          `<video:video><video:thumbnail_loc>${site}video/poster-${v}.jpg</video:thumbnail_loc><video:title>${x(g.h1)}</video:title><video:description>${x(g.description)}</video:description><video:content_loc>${site}video/calmtide-demo-${v}.mp4</video:content_loc><video:duration>${VIDEO_SECONDS}</video:duration></video:video>`,
+        );
+      }
     }
   }
   urls.push(...SITE_LANGS.map((L) => `${site}${L.privacy}`));
   writeFileSync(
     path.join(outDir, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-      .map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod></url>`)
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls
+      .map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod>${videos.get(u) ?? ''}</url>`)
       .join('\n')}\n</urlset>\n`,
   );
 }

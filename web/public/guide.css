@@ -116,3 +116,4 @@ html[lang='ar'] h1 { line-height: 1.4; }
 .share { padding: 9px 16px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
 .share[hidden] { display: none; }
 .share:hover { border-color: var(--accent); color: var(--accent); }
+.demo { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 22px; border-radius: 14px; border: 1px solid var(--line); background: #0b1016; }
