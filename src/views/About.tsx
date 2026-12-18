@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { GUIDES, GUIDES_AR } from '../../web/guide-list';
 import { Icon } from '../components/Icon';
 import { LangSwitch } from '../components/LangSwitch';
+import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Rich } from '../components/Rich';
 import { bridge } from '../lib/bridge';
@@ -71,7 +72,7 @@ export function About({ onStart }: { onStart?: () => void }) {
       {landing && (
         <header className="about-nav">
           <div className="brand">
-            <span className="brand-mark" aria-hidden="true" />
+            <Logo size={30} />
             Calmtide
           </div>
           <div className="row">

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './components/Icon';
 import { LangSwitch } from './components/LangSwitch';
+import { Logo } from './components/Logo';
 import { Onboarding } from './components/Onboarding';
 import { ThemeToggle } from './components/ThemeToggle';
 import { exerciseById } from './content/exercises';
@@ -97,7 +98,7 @@ export function App() {
     <div className={`shell ${menuOpen ? 'menu-open' : ''}`}>
       <header className="topbar">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true" />
+          <Logo />
           {t('Calmtide')}
         </div>
         <div className="row tight">
@@ -110,7 +111,7 @@ export function App() {
       </header>
       <nav className="sidebar" aria-label={t('Main')}>
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true" />
+          <Logo />
           {t('Calmtide')}
         </div>
         {NAV.map((item) => (

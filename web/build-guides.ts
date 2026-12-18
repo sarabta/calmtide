@@ -3,9 +3,11 @@ import path from 'node:path';
 import { GUIDES, GUIDES_AR, type GuideMeta } from './guide-list';
 import { GUIDE_PAGES, SOURCES, type GuidePage } from './guides';
 import { GUIDE_PAGES_AR } from './guides.ar';
+import logo from '../src/lib/logo.json';
 
 /**
- * Turns the guide content into static pages plus sitemap.xml. No JavaScript on these pages.
+ * Turns the guide content into static pages plus sitemap.xml. They read fully without JavaScript;
+ * the only script is the small day/night switch.
  * English guides live at /<slug>/, Arabic ones at /ar/<slug>/, each pointing to the other.
  */
 
@@ -49,6 +51,8 @@ const TEXT = {
     arrow: '&larr;',
   },
 } as const;
+
+const MARK = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="moon" d="${logo.moon}" /><g class="waves"><path d="${logo.wave}" /><path class="far" d="${logo.wave2}" /></g></svg>`;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -118,7 +122,7 @@ function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: Gui
   </head>
   <body>
     <header class="top">
-      <a class="brand" href="${home}"><span class="mark" aria-hidden="true"></span>Calmtide</a>
+      <a class="brand" href="${home}">${MARK}Calmtide</a>
       <span class="top-actions">
         <button class="theme" type="button" data-theme-toggle hidden data-day="${t.day}" data-night="${t.night}">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
