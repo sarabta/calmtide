@@ -1955,6 +1955,22 @@ a.btn.primary {
 .theme-toggle:hover {
   color: var(--text);
 }
-.brand .theme-toggle {
-  margin-inline-start: auto;
+/* Language and day/night: at the foot of the side menu on a computer, in the top bar on a phone. */
+.sidebar-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 2px;
+}
+.sidebar-tools + .sidebar-foot {
+  margin-top: 0;
+}
+@media (max-width: 860px) {
+  .sidebar-tools {
+    display: none;
+  }
+  .sidebar-tools + .sidebar-foot {
+    margin-top: 6px;
+  }
 }

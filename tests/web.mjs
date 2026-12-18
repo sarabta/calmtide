@@ -313,6 +313,16 @@ try {
   await shot(m, 'web-phone-front');
   await onboard(m);
   await m.getByRole('button', { name: 'Menu' }).waitFor();
+  // Language and day/night sit in the top bar, without opening the menu.
+  const bar = m.locator('.topbar');
+  assert.equal(await bar.getByRole('button', { name: 'Switch to day view' }).isVisible(), true);
+  await bar.getByRole('button', { name: 'العربية' }).click();
+  assert.equal(await m.evaluate(() => document.documentElement.dir), 'rtl');
+  assert.ok((await overflow(m)) <= 0, 'top bar overflows sideways in Arabic');
+  await shot(m, 'web-phone-topbar-arabic');
+  await bar.getByRole('button', { name: 'English' }).click();
+  assert.equal(await m.evaluate(() => document.documentElement.dir), 'ltr');
+  await shot(m, 'web-phone-topbar');
   assert.equal(await nav(m, 'Progress').isVisible(), false);
 
   for (const name of ['Home', 'Exercises', 'Progress', 'Learn & safety', 'About', 'Settings']) {
@@ -400,6 +410,12 @@ try {
   await d.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Switch to day view' }).click();
   await nav(d, 'Settings').click();
   assert.equal(await d.locator('select').first().inputValue(), 'light');
+  // The language button sits beside it, so neither needs a trip to Settings.
+  await d.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'العربية' }).click();
+  assert.equal(await d.evaluate(() => document.documentElement.dir), 'rtl');
+  await shot(d, 'web-desktop-settings-day-arabic');
+  await d.getByRole('navigation').getByRole('button', { name: 'English' }).click();
+  assert.equal(await d.evaluate(() => document.documentElement.dir), 'ltr');
   await shot(d, 'web-desktop-settings-day');
   assert.deepEqual(themeProblems, []);
   step('day and night view: one button on the front page, in the app and on the guides, sharing one choice');

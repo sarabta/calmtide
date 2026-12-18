@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './components/Icon';
+import { LangSwitch } from './components/LangSwitch';
 import { Onboarding } from './components/Onboarding';
 import { ThemeToggle } from './components/ThemeToggle';
 import { exerciseById } from './content/exercises';
@@ -100,6 +101,7 @@ export function App() {
           {t('Calmtide')}
         </div>
         <div className="row tight">
+          <LangSwitch />
           <ThemeToggle />
           <button className="btn ghost icon" aria-label={t('Menu')} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             <Icon name={menuOpen ? 'x' : 'menu'} size={22} />
@@ -110,7 +112,6 @@ export function App() {
         <div className="brand">
           <span className="brand-mark" aria-hidden="true" />
           {t('Calmtide')}
-          <ThemeToggle />
         </div>
         {NAV.map((item) => (
           <button
@@ -122,6 +123,10 @@ export function App() {
             <Icon name={item.icon} /> {t(item.label)}
           </button>
         ))}
+        <div className="sidebar-tools">
+          <LangSwitch />
+          <ThemeToggle />
+        </div>
         <p className="sidebar-foot">
           <Icon name="lock" size={14} />{' '}{t('Free, private and offline')}
         </p>
