@@ -2,7 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { detectLang, missing, setLang } from './lib/i18n';
-import { chooseLang, flush, getData, loadStore } from './lib/store';
+import { chooseLang, flush, getData, loadStore, update } from './lib/store';
+import { themeChosenElsewhere } from './lib/theme';
 import { startOfflineSupport } from './lib/update';
 import './styles.css';
 
@@ -10,6 +11,9 @@ import './styles.css';
 (window as unknown as { calmtideMissingText: Set<string> }).calmtideMissingText = missing;
 
 void loadStore().then(() => {
+  // Day or night view switched on a guide page carries over into the app.
+  const theme = themeChosenElsewhere();
+  if (theme && theme !== getData().settings.theme) update((d) => ({ ...d, settings: { ...d.settings, theme } }));
   const lang = detectLang(getData().settings.lang);
   setLang(lang);
   // A language asked for in the address (for example from an Arabic guide page) is remembered.

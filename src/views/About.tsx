@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { GUIDES, GUIDES_AR } from '../../web/guide-list';
 import { Icon } from '../components/Icon';
 import { LangSwitch } from '../components/LangSwitch';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { Rich } from '../components/Rich';
 import { bridge } from '../lib/bridge';
 import { getLang, t } from '../lib/i18n';
@@ -74,6 +75,7 @@ export function About({ onStart }: { onStart?: () => void }) {
             Calmtide
           </div>
           <div className="row">
+            <ThemeToggle />
             <LangSwitch />
             <button className="btn primary" onClick={onStart}>
               {t('Start now')}

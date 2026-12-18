@@ -157,6 +157,7 @@ try {
       data: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).map((d) => d['@type']),
       start: document.querySelector('a.btn.big')?.getAttribute('href') ?? '',
       overflow: document.documentElement.scrollWidth - window.innerWidth,
+      toggleShown: document.querySelector('[data-theme-toggle]').offsetParent !== null,
       edge: [...document.querySelectorAll('h1, .lead, .top .btn, article li')].map((el) => el.getBoundingClientRect()).filter((r) => r.left < 6 || r.right > window.innerWidth - 6).length,
     }));
     assert.equal(info.h1, 1, `${id}: exactly one h1`);
@@ -169,6 +170,7 @@ try {
     assert.match(info.start, ar ? /^\.\.\/\.\.\/\?start=[a-z0-9-]+&lang=ar$/ : /^\.\.\/\?start=[a-z0-9-]+$/, `${id}: start link`);
     assert.ok(info.overflow <= 0, `${id} overflows sideways on a phone`);
     assert.equal(info.edge, 0, `${id}: text touches the screen edge on a phone`);
+    assert.equal(info.toggleShown, false, `${id}: the day/night button needs JavaScript, so it must stay hidden without it`);
     titles.add(info.title);
   }
   assert.equal(titles.size, pages.length, 'every guide needs its own title');
@@ -365,6 +367,43 @@ try {
   assert.equal(await l.getByRole('button', { name: 'Stop and ground' }).isVisible(), true);
   step('sideways phone: the dot has the whole screen to travel');
   await wide.close();
+
+  /* ================= day view and night view ================= */
+  const themed = await browser.newContext({ viewport: { width: 1280, height: 820 }, deviceScaleFactor: shots ? 2 : 1 });
+  const d = await themed.newPage();
+  const themeProblems = [];
+  d.on('console', (m) => /Content Security Policy/i.test(m.text()) && themeProblems.push(m.text()));
+  const theme = () => d.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]);
+  await d.goto(base);
+  assert.deepEqual(await theme(), ['dark', 'rgb(16, 21, 28)']);
+  await d.getByRole('button', { name: 'Switch to day view' }).click();
+  assert.deepEqual(await theme(), ['light', 'rgb(244, 241, 234)']);
+  await shot(d, 'web-desktop-front-day');
+  await d.reload();
+  await d.getByRole('button', { name: 'Switch to night view' }).waitFor();
+  assert.deepEqual(await theme(), ['light', 'rgb(244, 241, 234)']);
+  // The guide and privacy pages follow the same choice, and can change it.
+  await d.goto(`${base}privacy.html`);
+  assert.deepEqual(await theme(), ['light', 'rgb(244, 241, 234)']);
+  await d.goto(`${base}butterfly-hug/`);
+  assert.deepEqual(await theme(), ['light', 'rgb(244, 241, 234)']);
+  await shot(d, 'web-guide-day');
+  await d.getByRole('button', { name: 'Switch to night view' }).click();
+  assert.deepEqual(await theme(), ['dark', 'rgb(16, 21, 28)']);
+  await d.goto(`${base}ar/butterfly-hug/`);
+  await d.getByRole('button', { name: 'التبديل إلى الوضع النهاري' }).waitFor();
+  await d.goto(base);
+  await d.getByRole('button', { name: 'Switch to day view' }).waitFor();
+  assert.deepEqual(await theme(), ['dark', 'rgb(16, 21, 28)']);
+  // Inside the app the button is in the side menu, and Settings shows the same choice.
+  await onboard(d);
+  await d.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Switch to day view' }).click();
+  await nav(d, 'Settings').click();
+  assert.equal(await d.locator('select').first().inputValue(), 'light');
+  await shot(d, 'web-desktop-settings-day');
+  assert.deepEqual(themeProblems, []);
+  step('day and night view: one button on the front page, in the app and on the guides, sharing one choice');
+  await themed.close();
 
   /* ================= a new release reaches a browser that already has the site ================= */
   const returning = await browser.newContext({ viewport: { width: 1280, height: 820 } });

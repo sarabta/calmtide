@@ -1,5 +1,6 @@
-/* Styles for the static guide pages. Matches the app's dark theme; no scripts, no external files. */
-:root { color-scheme: dark; --bg: #10151c; --surface: #171e27; --line: #2a3542; --text: #e6ecf2; --muted: #a3b0be; --accent: #7fd1c7; --ink: #08201d; }
+/* Styles for the static guide pages. Night view by default, like the app; theme.js switches to day view when chosen. */
+:root { color-scheme: dark; --bg: #10151c; --surface: #171e27; --line: #2a3542; --text: #e6ecf2; --body: #c9d2dc; --muted: #a3b0be; --accent: #7fd1c7; --ink: #08201d; }
+:root[data-theme='light'] { color-scheme: light; --bg: #f4f1ea; --surface: #ffffff; --line: #dcd6c9; --text: #1d2730; --body: #37434f; --muted: #5e6b78; --accent: #1f7f76; --ink: #ffffff; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', 'Noto Sans', sans-serif; -webkit-font-smoothing: antialiased; }
@@ -21,7 +22,7 @@ h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; letter-spacing: -0.01
 .note { font-size: 14.5px; color: var(--muted); margin-top: -4px; }
 section { margin-top: 44px; padding-top: 30px; border-top: 1px solid var(--line); }
 p { margin: 0 0 14px; }
-article p, article li, article dd { color: #c9d2dc; }
+article p, article li, article dd { color: var(--body); }
 article strong { color: var(--text); }
 ul, ol { margin: 0 0 14px; padding-inline-start: 24px; }
 li { margin-bottom: 8px; }
@@ -48,6 +49,12 @@ footer { max-width: 760px; margin: 0 auto; padding: 24px 22px 48px; border-top: 
 }
 
 .top-actions { display: flex; align-items: center; gap: 16px; }
+.theme { display: inline-flex; padding: 7px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; }
+.theme[hidden] { display: none; }
+.theme:hover { color: var(--text); background: var(--surface); }
+.theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme .moon, [data-theme='light'] .theme .sun { display: none; }
+[data-theme='light'] .theme .moon { display: block; }
 .lang { font-weight: 600; text-decoration: none; }
 .lang:hover { text-decoration: underline; }
 /* Arabic */

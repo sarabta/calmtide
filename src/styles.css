@@ -1944,3 +1944,17 @@ a.btn {
 a.btn.primary {
   color: var(--accent-ink);
 }
+
+/* ---------- day / night button ---------- */
+.row.tight {
+  gap: 4px;
+}
+.theme-toggle {
+  color: var(--muted);
+}
+.theme-toggle:hover {
+  color: var(--text);
+}
+.brand .theme-toggle {
+  margin-inline-start: auto;
+}

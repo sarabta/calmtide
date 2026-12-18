@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './components/Icon';
 import { Onboarding } from './components/Onboarding';
+import { ThemeToggle } from './components/ThemeToggle';
 import { exerciseById } from './content/exercises';
 import { bridge } from './lib/bridge';
 import { useData } from './lib/store';
+import { applyTheme } from './lib/theme';
 import { setBusy } from './lib/update';
 import { About } from './views/About';
 import { Exercises, Home } from './views/Home';
@@ -70,10 +72,7 @@ export function App() {
   // Theme: explicit choice, or follow the operating system.
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: light)');
-    const apply = () => {
-      const theme = data.settings.theme === 'system' ? (media.matches ? 'light' : 'dark') : data.settings.theme;
-      document.documentElement.dataset.theme = theme;
-    };
+    const apply = () => applyTheme(data.settings.theme);
     apply();
     media.addEventListener('change', apply);
     return () => media.removeEventListener('change', apply);
@@ -100,14 +99,18 @@ export function App() {
           <span className="brand-mark" aria-hidden="true" />
           {t('Calmtide')}
         </div>
-        <button className="btn ghost icon" aria-label={t('Menu')} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-          <Icon name={menuOpen ? 'x' : 'menu'} size={22} />
-        </button>
+        <div className="row tight">
+          <ThemeToggle />
+          <button className="btn ghost icon" aria-label={t('Menu')} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+            <Icon name={menuOpen ? 'x' : 'menu'} size={22} />
+          </button>
+        </div>
       </header>
       <nav className="sidebar" aria-label={t('Main')}>
         <div className="brand">
           <span className="brand-mark" aria-hidden="true" />
           {t('Calmtide')}
+          <ThemeToggle />
         </div>
         {NAV.map((item) => (
           <button

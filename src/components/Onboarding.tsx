@@ -4,6 +4,7 @@ import { t } from '../lib/i18n';
 import { update } from '../lib/store';
 import { Icon } from './Icon';
 import { LangSwitch } from './LangSwitch';
+import { ThemeToggle } from './ThemeToggle';
 import { Rich } from './Rich';
 
 /** First-run: what this is, what it is not, and a short self-check that shapes the defaults. */
@@ -34,7 +35,10 @@ export function Onboarding({ startPage = 0 }: { startPage?: number }) {
               <span key={i} className={i === page ? 'on' : ''} />
             ))}
           </div>
-          <LangSwitch />
+          <div className="row tight">
+            <ThemeToggle />
+            <LangSwitch />
+          </div>
         </div>
 
         {page === 0 && (

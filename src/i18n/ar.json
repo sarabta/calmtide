@@ -415,5 +415,7 @@
   "Mac (Apple chip)": "ماك (معالج Apple)",
   "Mac (Intel)": "ماك (معالج Intel)",
   "Linux": "لينكس",
-  "The downloads are not code-signed, so Windows and macOS show a warning the first time you open them.": "ملفات التنزيل غير موقّعة رقميًا، لذلك يعرض ويندوز وماك تحذيرًا عند فتحها أول مرة."
+  "The downloads are not code-signed, so Windows and macOS show a warning the first time you open them.": "ملفات التنزيل غير موقّعة رقميًا، لذلك يعرض ويندوز وماك تحذيرًا عند فتحها أول مرة.",
+  "Switch to day view": "التبديل إلى الوضع النهاري",
+  "Switch to night view": "التبديل إلى الوضع الليلي"
 }

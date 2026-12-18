@@ -26,6 +26,8 @@ const TEXT = {
     privacy: 'Privacy',
     source: 'Source',
     other: 'العربية',
+    day: 'Switch to day view',
+    night: 'Switch to night view',
     arrow: '&rarr;',
   },
   ar: {
@@ -42,6 +44,8 @@ const TEXT = {
     privacy: 'الخصوصية',
     source: 'المصدر',
     other: 'English',
+    day: 'التبديل إلى الوضع النهاري',
+    night: 'التبديل إلى الوضع الليلي',
     arrow: '&larr;',
   },
 } as const;
@@ -90,7 +94,7 @@ function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: Gui
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
     <title>${esc(g.metaTitle)} · Calmtide</title>
     <meta name="description" content="${esc(g.description)}" />
     <link rel="canonical" href="${url}" />
@@ -102,6 +106,7 @@ function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: Gui
     <link rel="icon" href="${root}icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="${root}icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="${root}guide.css" />
+    <script src="${root}theme.js"></script>
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${esc(g.metaTitle)}" />
@@ -115,6 +120,10 @@ function page(site: string, lang: Lang, meta: GuideMeta, g: GuidePage, list: Gui
     <header class="top">
       <a class="brand" href="${home}"><span class="mark" aria-hidden="true"></span>Calmtide</a>
       <span class="top-actions">
+        <button class="theme" type="button" data-theme-toggle hidden data-day="${t.day}" data-night="${t.night}">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+        </button>
         <a class="lang" href="${otherHref}" lang="${ar ? 'en' : 'ar'}" hreflang="${ar ? 'en' : 'ar'}">${t.other}</a>
         <a class="btn" href="${startHref}">${t.open}</a>
       </span>
