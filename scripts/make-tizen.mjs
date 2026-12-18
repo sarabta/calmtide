@@ -29,7 +29,7 @@ const trimmed = !only.length
       const b = JSON.parse(json);
       b.langs = b.langs.filter((l) => only.includes(l.code));
       if (!b.langs.length) throw new Error(`None of these languages exist: ${only.join(', ')}`);
-      for (const part of ['words', 'senses']) b[part] = Object.fromEntries(Object.entries(b[part]).filter(([code]) => only.includes(code)));
+      for (const part of ['text', 'exercises', 'senses']) b[part] = Object.fromEntries(Object.entries(b[part]).filter(([code]) => only.includes(code)));
       return open + JSON.stringify(b).replace(/</g, '\\u003c') + close;
     });
 writeFileSync(path.join(out, 'index.html'), trimmed);

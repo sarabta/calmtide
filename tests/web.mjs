@@ -501,50 +501,95 @@ try {
   /* ================= Calmtide for TV: everything by remote control ================= */
   const tvSet = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: shots ? 0.5 : 1 });
   const tv = await tvSet.newPage();
+  await tv.clock.install();
   const tvProblems = [];
   tv.on('pageerror', (e) => tvProblems.push(String(e)));
   tv.on('console', (m) => m.type() === 'error' && tvProblems.push(m.text()));
-  const press = async (k, wait = 120) => { await tv.keyboard.press(k); await tv.waitForTimeout(wait); };
+  const press = async (k, wait = 80) => { await tv.keyboard.press(k); await tv.waitForTimeout(wait); };
+  const tvText = (sel) => tv.locator(sel).first().innerText();
   await tv.goto(`${base}tv/`);
   await tv.getByText('Before you start').waitFor();
   await press('Enter');
-  assert.equal(await tv.locator('.card.focus strong').innerText(), 'Slow breathing');
+  assert.equal(await tv.locator('.card').count(), 11, 'every guided exercise is on the TV');
+  assert.equal(await tvText('.card.focus strong'), 'Calm place');
   await shot(tv, 'tv-home');
-  await press('ArrowRight');
-  await press('ArrowDown');
-  assert.equal(await tv.locator('.card.focus strong').innerText(), 'The butterfly hug');
-  await press('ArrowUp');
+  // A guided exercise from start to stimulation: rating, reading, the name of the place, then Stop & ground.
   await press('Enter');
-  await tv.getByRole('heading', { name: 'Box breathing' }).waitFor();
-  await press('Enter', 1300);
-  assert.match(await tv.locator('.count').innerText(), /^[1-4]$/);
-  assert.notEqual(await tv.locator('.orb').evaluate((n) => n.style.transform), 'scale(0.5)');
-  await shot(tv, 'tv-breathing');
+  await press('Digit4');
+  await press('Enter');
+  assert.equal(await tvText('.run-step'), 'Step 1 of 7');
+  await press('Enter');
+  await press('Enter');
+  await tv.keyboard.type('the olive grove');
+  await press('Enter');
+  await press('Enter');
+  assert.equal(await tvText('.stage h1'), 'Step into the olive grove', 'what the person typed is used in the next steps');
+  await press('Enter');
+  await press('Enter');
+  await tv.clock.runFor(1200);
+  assert.equal(await tvText('.msg'), 'Set 1 of 3');
   await press('Escape');
-  assert.equal(await tv.locator('.card.focus strong').innerText(), 'Box breathing', 'Back returns to the card it came from');
-  // The moving dot keeps to three short sets, and Back stops it.
+  await tv.getByRole('heading', { name: 'You stopped. Good call.' }).waitFor();
+  await press('Enter');
+  assert.equal(await tvText('.stage h1'), 'Let it settle in', 'after grounding, the person is back at the same step');
+  await press('Escape');
+  // A high rating before an imagery exercise suggests grounding or breathing first.
+  await press('ArrowRight');
+  await press('Enter');
+  await press('Digit8');
+  await press('Enter');
+  assert.deepEqual(await tv.locator('.choice').allInnerTexts(), ['5-4-3-2-1 grounding', 'Cyclic sighing', 'Continue anyway']);
+  await press('Escape');
+  // The whole grounding exercise, a rating after it, and the session in Progress.
   await press('ArrowDown');
+  await press('ArrowRight');
+  await press('Enter');
+  await press('Digit6');
+  await press('Enter');
+  for (let i = 0; i < 16; i++) await press('Enter', 30);
+  await press('Enter');
+  await tv.clock.runFor(200000);
+  await press('Enter');
+  await press('Digit2');
+  await press('Enter');
+  assert.equal(await tvText('.lead'), 'Your distress went from 6 to 2.');
+  await press('Enter');
+  await press('ArrowDown');
+  await press('ArrowDown');
+  assert.equal(await tvText('.pill.focus'), 'Progress');
+  await press('Enter');
+  assert.match(await tvText('.history-row'), /5-4-3-2-1 grounding[\s\S]*6 → 2/);
+  await press('Escape');
+  // Free practice stays within the slow, self-guided limit; the therapist screen sits behind a confirmation.
+  await press('ArrowLeft');
   await press('ArrowLeft');
   await press('Enter');
-  await press('Enter', 700);
-  assert.equal(await tv.locator('.msg').innerText(), 'Set 1 of 3');
-  assert.notEqual(await tv.locator('.dot').evaluate((n) => n.style.transform), 'translateX(0px)');
+  for (let i = 0; i < 12; i++) await press('ArrowRight', 20);
+  assert.equal(await tvText('.setting .value'), '0.80 Hz');
+  await shot(tv, 'tv-free-practice');
   await press('Escape');
-  // Language is changed from the menu with the remote; Arabic flips the direction of the arrows too.
-  await press('ArrowDown');
+  await press('ArrowRight');
+  await press('Enter');
+  assert.equal(await tvText('.choice.focus'), 'Free practice', 'the safer choice is highlighted first');
+  await press('ArrowLeft');
+  await press('ArrowLeft');
+  await press('Enter');
+  for (let i = 0; i < 25; i++) await press('ArrowRight', 20);
+  assert.equal(await tvText('.setting .value'), '2.00 Hz');
+  // Language is changed from the menu; Arabic flips the direction of the arrows too.
+  await press('Escape');
+  await press('ArrowRight');
+  await press('ArrowRight');
+  await press('ArrowRight');
   await press('Enter');
   assert.equal(await tv.evaluate(() => document.documentElement.dir), 'rtl');
-  await press('ArrowUp');
-  await press('ArrowUp');
-  const first = await tv.locator('.card.focus strong').innerText();
-  await press('ArrowLeft');
-  assert.notEqual(await tv.locator('.card.focus strong').innerText(), first, 'in Arabic the left arrow moves to the next card');
+  assert.match(await tv.locator('.card').first().innerText(), /[\u0600-\u06FF]/, 'the exercises are in Arabic too');
   await shot(tv, 'tv-home-arabic');
   // Written for old television browsers: nothing newer than 2015-era JavaScript in the file itself.
   const tvCode = await (await fetch(`${base}tv/tv.js`)).text();
   assert.equal(/\?\?|\?\.[a-zA-Z_(\[]|\basync\b|\bawait\b/.test(tvCode.replace(/"(?:[^"\\]|\\.)*"/g, '""')), false, 'tv.js uses syntax an old TV browser may not understand');
   assert.deepEqual(tvProblems, []);
-  step('Calmtide for TV: menu, breathing, the moving dot and language, all by arrow keys, OK and Back');
+  step('Calmtide for TV: guided exercises with ratings, Stop & ground, progress, free practice and the therapist screen, by remote');
   await tvSet.close();
 
   /* ================= day view and night view ================= */

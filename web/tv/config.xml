@@ -8,5 +8,6 @@
     <description>Free calming exercises: slow breathing, a moving dot, the butterfly hug and grounding.</description>
     <author href="https://calmtide.org">Calmtide</author>
     <tizen:profile name="tv-samsung"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
     <tizen:setting screen-orientation="landscape" context-menu="enable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
 </widget>
