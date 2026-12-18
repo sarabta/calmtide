@@ -133,7 +133,8 @@ try {
   /* ================= guide pages (what search engines index) ================= */
   const sitemap = await (await fetch(`${base}sitemap.xml`)).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
-  const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u)).map((u) => u.split('/').at(-2));
+  assert.ok(locs.includes('https://calmtide.org/tv/'), 'the TV version should be in the sitemap');
+  const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u) && !u.endsWith('/tv/')).map((u) => u.split('/').at(-2));
   assert.equal(slugs.length, 29, `expected 29 English guides in the sitemap, found ${slugs.length}`);
   const OTHER = ['ar', 'es', 'fr'];
   for (const code of OTHER) {
@@ -496,6 +497,55 @@ try {
   await w.getByRole('heading', { name: 'With my therapist' }).first().waitFor();
   step('guide pages carry a working tool: breathing timer, moving dot, tones and tapping, in both languages');
   await tools.close();
+
+  /* ================= Calmtide for TV: everything by remote control ================= */
+  const tvSet = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: shots ? 0.5 : 1 });
+  const tv = await tvSet.newPage();
+  const tvProblems = [];
+  tv.on('pageerror', (e) => tvProblems.push(String(e)));
+  tv.on('console', (m) => m.type() === 'error' && tvProblems.push(m.text()));
+  const press = async (k, wait = 120) => { await tv.keyboard.press(k); await tv.waitForTimeout(wait); };
+  await tv.goto(`${base}tv/`);
+  await tv.getByText('Before you start').waitFor();
+  await press('Enter');
+  assert.equal(await tv.locator('.card.focus strong').innerText(), 'Slow breathing');
+  await shot(tv, 'tv-home');
+  await press('ArrowRight');
+  await press('ArrowDown');
+  assert.equal(await tv.locator('.card.focus strong').innerText(), 'The butterfly hug');
+  await press('ArrowUp');
+  await press('Enter');
+  await tv.getByRole('heading', { name: 'Box breathing' }).waitFor();
+  await press('Enter', 1300);
+  assert.match(await tv.locator('.count').innerText(), /^[1-4]$/);
+  assert.notEqual(await tv.locator('.orb').evaluate((n) => n.style.transform), 'scale(0.5)');
+  await shot(tv, 'tv-breathing');
+  await press('Escape');
+  assert.equal(await tv.locator('.card.focus strong').innerText(), 'Box breathing', 'Back returns to the card it came from');
+  // The moving dot keeps to three short sets, and Back stops it.
+  await press('ArrowDown');
+  await press('ArrowLeft');
+  await press('Enter');
+  await press('Enter', 700);
+  assert.equal(await tv.locator('.msg').innerText(), 'Set 1 of 3');
+  assert.notEqual(await tv.locator('.dot').evaluate((n) => n.style.transform), 'translateX(0px)');
+  await press('Escape');
+  // Language is changed from the menu with the remote; Arabic flips the direction of the arrows too.
+  await press('ArrowDown');
+  await press('Enter');
+  assert.equal(await tv.evaluate(() => document.documentElement.dir), 'rtl');
+  await press('ArrowUp');
+  await press('ArrowUp');
+  const first = await tv.locator('.card.focus strong').innerText();
+  await press('ArrowLeft');
+  assert.notEqual(await tv.locator('.card.focus strong').innerText(), first, 'in Arabic the left arrow moves to the next card');
+  await shot(tv, 'tv-home-arabic');
+  // Written for old television browsers: nothing newer than 2015-era JavaScript in the file itself.
+  const tvCode = await (await fetch(`${base}tv/tv.js`)).text();
+  assert.equal(/\?\?|\?\.[a-zA-Z_(\[]|\basync\b|\bawait\b/.test(tvCode.replace(/"(?:[^"\\]|\\.)*"/g, '""')), false, 'tv.js uses syntax an old TV browser may not understand');
+  assert.deepEqual(tvProblems, []);
+  step('Calmtide for TV: menu, breathing, the moving dot and language, all by arrow keys, OK and Back');
+  await tvSet.close();
 
   /* ================= day view and night view ================= */
   const themed = await browser.newContext({ viewport: { width: 1280, height: 820 }, deviceScaleFactor: shots ? 2 : 1 });

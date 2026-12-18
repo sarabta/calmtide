@@ -1,0 +1,58 @@
+/* Calmtide for television. Sizes follow the screen width, so it looks the same on any set.
+ * Kept to styling that old television browsers understand (no grid, no gap, no newer units). */
+html { font-size: 1.0417vw; height: 100%; }
+body { margin: 0; height: 100%; overflow: hidden; background: #0b1016; color: #e6ecf2; font-family: 'SamsungOne', 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Noto Sans Arabic', Arial, sans-serif; cursor: default; }
+body { background: radial-gradient(ellipse at 50% 30%, #18222e 0%, #10151c 55%, #0b0f14 100%); }
+#tv { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 5rem; box-sizing: border-box; text-align: center; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; outline: none; }
+h1 { margin: 0 0 1.6rem; font-size: 2.9rem; font-weight: 700; }
+h2 { margin: 0 0 0.6rem; font-size: 2.6rem; font-weight: 700; }
+p { margin: 0; }
+
+.brand { display: flex; align-items: center; justify-content: center; font-size: 2.3rem; font-weight: 700; direction: ltr; }
+.brand svg { width: 3.2rem; height: 3.2rem; margin-right: 0.8rem; }
+.brand .moon { fill: #7fd1c7; }
+.brand .waves { fill: none; stroke: #e6ecf2; stroke-width: 8.5; stroke-linecap: round; }
+.brand .far { opacity: 0.42; }
+.top { margin-bottom: 2.2rem; }
+.tagline { margin-top: 0.5rem; font-size: 1.35rem; color: #7fd1c7; font-weight: 600; letter-spacing: 0.04em; }
+
+.grid { display: flex; flex-wrap: wrap; justify-content: center; width: 78rem; }
+.card { display: flex; flex-direction: column; justify-content: center; width: 24rem; height: 10.5rem; margin: 0.8rem; padding: 0 1.6rem; box-sizing: border-box; border-radius: 1.2rem; background: #171e27; border: 0.2rem solid #2a3542; text-align: center; transition: transform 0.15s, border-color 0.15s, background 0.15s; }
+.card strong { display: block; font-size: 1.85rem; font-weight: 700; line-height: 1.2; }
+.card span { display: block; margin-top: 0.5rem; font-size: 1.3rem; color: #a3b0be; line-height: 1.3; }
+.pills { margin-top: 1.4rem; }
+.pill { margin: 0 0.6rem; padding: 0.8rem 1.8rem; border-radius: 3rem; border: 0.16rem solid #2a3542; background: #171e27; font-size: 1.35rem; font-weight: 600; color: #c4d2dd; transition: transform 0.15s, border-color 0.15s; }
+.focus { border-color: #7fd1c7; background: #1d2c33; transform: scale(1.05); color: #ffffff; box-shadow: 0 0 2.2rem rgba(127, 209, 199, 0.28); }
+.hint { margin-top: 1.8rem; font-size: 1.3rem; color: #7b8998; font-weight: 600; }
+.more { margin-top: 0.7rem; font-size: 1.15rem; color: #66727f; }
+
+.notice { width: 62rem; }
+.notice h1 { margin-top: 2rem; }
+.notice p { font-size: 1.55rem; line-height: 1.55; color: #c4d2dd; margin-bottom: 1.2rem; }
+.choice { margin-top: 1.4rem; padding: 1rem 2.6rem; border-radius: 1rem; border: 0.2rem solid #2a3542; font-size: 1.7rem; font-weight: 700; }
+.choice.focus { background: #7fd1c7; color: #08201d; transform: none; }
+
+.stage { display: flex; flex-direction: column; align-items: center; width: 70rem; }
+.stage.wide { width: 86rem; }
+.ring { position: relative; width: 26rem; height: 26rem; border-radius: 50%; border: 0.12rem solid #2a3542; display: flex; align-items: center; justify-content: center; }
+.orb { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(127, 209, 199, 0.62), rgba(127, 209, 199, 0.2)); transform: scale(0.5); will-change: transform; }
+.ring-text { position: relative; }
+.ring-text strong { display: block; font-size: 2.5rem; font-weight: 700; }
+.count { display: block; min-height: 4.6rem; font-size: 4.2rem; font-weight: 300; line-height: 1.1; direction: ltr; }
+.clock { margin-top: 1.4rem; font-size: 1.6rem; color: #a3b0be; direction: ltr; }
+html[dir='rtl'] .clock { direction: rtl; }
+
+.track { position: relative; width: 100%; height: 16rem; display: flex; align-items: center; justify-content: center; border-radius: 1.4rem; background: #070b10; overflow: hidden; }
+.dot { width: 5.2rem; height: 5.2rem; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #d6f6f1, #7fd1c7 55%, #2f7f77); box-shadow: 0 0 4rem rgba(127, 209, 199, 0.5); will-change: transform; }
+.pad { width: 11rem; height: 11rem; margin: 0 3rem; border-radius: 50%; border: 0.22rem solid #2a3542; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 700; color: #6f7d8c; transition: background 0.18s, color 0.18s, border-color 0.18s; }
+.pad.on { background: #7fd1c7; border-color: #7fd1c7; color: #08201d; box-shadow: 0 0 4rem rgba(127, 209, 199, 0.45); }
+.msg { margin-top: 1.6rem; min-height: 2.4rem; font-size: 1.75rem; font-weight: 600; line-height: 1.4; }
+.safe { margin-top: 1rem; max-width: 62rem; font-size: 1.2rem; line-height: 1.5; color: #7b8998; }
+
+.number { min-height: 10rem; font-size: 9rem; font-weight: 200; line-height: 1.1; color: #7fd1c7; direction: ltr; }
+.steps { margin-top: 1.8rem; direction: ltr; }
+.steps i { display: inline-block; width: 1rem; height: 1rem; margin: 0 0.45rem; border-radius: 50%; background: #2a3542; }
+.steps i.on { background: #7fd1c7; }
+.steps i.done { background: #3f6f6a; }
+html[lang='ar'] body { line-height: 1.5; }

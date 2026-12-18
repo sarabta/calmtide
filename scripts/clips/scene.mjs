@@ -1,6 +1,6 @@
 // Short vertical films (1080x1920) for TikTok, Reels and Shorts: a moonlit sea, with one calming exercise built into it.
 // Every frame is drawn for an exact moment and the music is made for the same timeline, so picture and sound stay in step.
-//   node scene.mjs <clip> <lang> <out.mp4> [--stills]      clip: breath | moon | hug
+//   node scene.mjs <clip> <lang> <out.mp4> [--stills-only]      clip: breath | 478 | moon | hug | ground
 import { spawn, execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -15,16 +15,20 @@ const WORDS = {
     breath: { hook: 'Anxious?\nBreathe with the tide.', sub: 'In for 4 · out for 6', phases: ['Breathe in', 'Breathe out'], end: 'Notice how you feel.' },
     moon: { hook: 'Racing thoughts?\nFollow the moon.', sub: 'Head still. Eyes only.', during: 'Slowly, side to side', note: 'Skip this if moving light bothers you.', end: 'One slow breath out.' },
     hug: { hook: 'The butterfly hug', sub: 'Cross your arms over your chest.', during: 'Tap the side that glows. Slowly.', note: 'Left hand, right hand, like wings.', end: 'Rest your hands.' },
+    478: { hook: 'Can\u2019t switch off?\nTry 4-7-8 breathing.', sub: 'In 4 · hold 7 · out 8', phases: ['Breathe in', 'Hold', 'Breathe out'], note: 'If holding feels uncomfortable, skip it.', end: '' },
+    ground: { hook: 'Overwhelmed?\nCome back to now.', sub: 'The 5-4-3-2-1 technique', senses: ['things you can see', 'things you can touch', 'things you can hear', 'things you can smell', 'thing you can taste'], note: 'Name them, out loud or in your head.', end: '' },
   },
   ar: {
     dir: 'rtl', foot: 'مجاني · بلا تسجيل · بلا إعلانات', tag: 'تمرين للتهدئة، وليس علاجًا.', type: 'اكتبه في متصفّحك', more: 'تمارين تهدئة مجانية أخرى', closing: 'لاحظ كيف تشعر.',
     breath: { hook: 'قلِق؟\nتنفّس مع المدّ.', sub: 'شهيق 4 · زفير 6', phases: ['شهيق', 'زفير'], end: 'لاحظ كيف تشعر.' },
     moon: { hook: 'أفكار متسارعة؟\nتابع القمر.', sub: 'الرأس ثابت. بالعينين فقط.', during: 'ببطء، من جانب إلى جانب', note: 'تخطَّ هذا إن كان الضوء المتحرك يزعجك.', end: 'زفير واحد بطيء.' },
     hug: { hook: 'عناق الفراشة', sub: 'ضع ذراعيك متقاطعتين على صدرك.', during: 'اربت على الجانب المضيء. ببطء.', note: 'اليد اليسرى ثم اليمنى، كالجناحين.', end: 'أرح يديك.' },
+    478: { hook: 'لا تستطيع الاسترخاء؟\nجرّب تنفّس \u20664-7-8\u2069.', sub: 'شهيق 4 · حبس 7 · زفير 8', phases: ['شهيق', 'احبس النفَس', 'زفير'], note: 'إن أزعجك حبس النفَس فتجاوزه.', end: '' },
+    ground: { hook: 'تشعر بالضغط؟\nعُد إلى اللحظة.', sub: 'تمرين \u20665-4-3-2-1\u2069', senses: ['أشياء تراها', 'أشياء تلمسها', 'أشياء تسمعها', 'أشياء تشمّها', 'شيء تتذوقه'], note: 'سمِّها، بصوت مسموع أو في سرّك.', end: '' },
   },
 }[lang];
 const T = { ...WORDS[clip], foot: WORDS.foot, tag: WORDS.tag, type: WORDS.type, more: WORDS.more, closing: WORDS.closing, dir: WORDS.dir };
-const PLAN = { breath: { intro: 3.5, active: 30, calm: 0, outro: 6 }, moon: { intro: 3.5, active: 16, calm: 4, outro: 6 }, hug: { intro: 4, active: 16, calm: 4, outro: 6 } }[clip];
+const PLAN = { 478: { intro: 3.5, active: 38, calm: 0, outro: 6 }, ground: { intro: 3.5, active: 27.5, calm: 0, outro: 6 }, breath: { intro: 3.5, active: 30, calm: 0, outro: 6 }, moon: { intro: 3.5, active: 16, calm: 4, outro: 6 }, hug: { intro: 4, active: 16, calm: 4, outro: 6 } }[clip];
 const total = PLAN.intro + PLAN.active + PLAN.calm + PLAN.outro;
 const ar = lang === 'ar';
 
@@ -42,6 +46,9 @@ canvas{position:absolute;inset:0;width:540px;height:960px}
 .sub{margin-top:${ar ? 6 : 12}px;font-size:19px;color:#c4d2dd;font-weight:600}
 .phase{position:absolute;top:420px;left:0;right:0;text-align:center}
 .phase b{display:block;font-size:${ar ? 34 : 33}px;font-weight:700}
+.phase.big{top:404px;display:flex;flex-direction:column-reverse}
+.phase.big i{font-size:96px;font-weight:200;line-height:1.05}
+.phase.big b{font-size:${ar ? 31 : 29}px}
 .phase i{display:block;font-style:normal;font-size:46px;font-weight:300;line-height:1.15;font-variant-numeric:tabular-nums;direction:ltr}
 .line{position:absolute;top:606px;left:40px;right:40px;text-align:center;font-size:27px;font-weight:700;line-height:1.4;white-space:pre-line}
 .note{position:absolute;top:${ar ? 660 : 652}px;left:44px;right:44px;text-align:center;font-size:16px;color:#b3c2ce;font-weight:500}
@@ -56,7 +63,7 @@ canvas{position:absolute;inset:0;width:540px;height:960px}
 <canvas id="c" width="1080" height="1920"></canvas>
 <div class="brand"><svg viewBox="0 0 100 100"><path d="${logo.moon}" fill="#8fe0d4"/><g fill="none" stroke="#f1f6fa" stroke-width="8.5" stroke-linecap="round"><path d="${logo.wave}"/><path d="${logo.wave2}" opacity=".45"/></g></svg>Calmtide</div>
 <div class="addr" id="addr"><span>calmtide.org</span></div>
-<div class="phase" id="phase"><b id="pl"></b><i id="pc"></i></div>
+<div class="phase${clip === 'ground' ? ' big' : ''}" id="phase"><b id="pl"></b><i id="pc"></i></div>
 <div class="open" id="open"><div class="hook" id="hook"></div><div class="sub" id="sub"></div></div>
 <div class="line" id="line"></div><div class="note" id="note"></div>
 <div class="end" id="end"><div class="big" id="endbig"></div><div class="more" id="more"></div><div class="url">calmtide.org</div><div class="type" id="type"></div><div class="foot" id="foot"></div></div>
@@ -106,7 +113,8 @@ function scene(t, s) {
     ctx.beginPath(); ctx.arc(st.x, st.y, st.s, 0, TAU); ctx.fill();
   }
   // moon, or the butterfly in its place
-  const mx = W / 2 + s.moonX * 178, my = CLIP === 'breath' ? 300 : 330, R = (CLIP === 'breath' ? 50 : 44) * (1 + 0.07 * s.glow);
+  const tidal = CLIP === 'breath' || CLIP === '478';
+  const mx = W / 2 + s.moonX * 178, my = tidal ? 300 : CLIP === 'ground' ? 286 : 330, R = (tidal ? 50 : 44) * (1 + 0.07 * s.glow);
   if (CLIP === 'hug') {
     ctx.save(); ctx.globalAlpha = s.figure;
     wing(-1, s.left, s.left); wing(1, s.right, s.right);
@@ -171,6 +179,23 @@ window.render = (t) => {
       const fill = inhale ? ease(into / 4) : 1 - ease((into - 4) / 6);
       s.level = fill; s.glow = fill; label = T.phases[inhale ? 0 : 1]; count = String(inhale ? 4 - Math.floor(into) : 6 - Math.floor(into - 4));
     }
+  } else if (CLIP === '478') {
+    if (active) {
+      const into = u % 19;                      // in for four, hold for seven, out for eight
+      const phase = into < 4 ? 0 : into < 11 ? 1 : 2;
+      const fill = phase === 0 ? ease(into / 4) : phase === 1 ? 1 : 1 - ease((into - 11) / 8);
+      s.level = fill; s.glow = fill; label = T.phases[phase];
+      count = String(phase === 0 ? 4 - Math.floor(into) : phase === 1 ? 7 - Math.floor(into - 4) : 8 - Math.floor(into - 11));
+      note = T.note;
+    }
+  } else if (CLIP === 'ground') {
+    s.glow = 0.45 + 0.25 * Math.sin(t * 0.5);
+    if (active) {
+      const k = Math.min(4, Math.floor(u / 5.5)), within = u - k * 5.5;
+      label = T.senses[k]; count = String(5 - k); note = T.note;
+      $('phase').style.transform = 'translateY(' + (10 * (1 - ease(within / 0.7))).toFixed(2) + 'px)';
+      s.step = ease(within / 0.7) * (1 - ease((within - 4.9) / 0.6));
+    }
   } else if (CLIP === 'moon') {
     s.moonX = active ? Math.sin(TAU * 0.5 * u) : 0; s.glow = 0.4 + 0.3 * Math.sin(t * 0.5);
     line = active ? T.during : t >= a1 ? T.end : ''; note = active ? T.note : '';
@@ -185,7 +210,7 @@ window.render = (t) => {
   scene(t, s);
   fade($('open'), opening * live); fade($('hook'), ease(t / 1.0)); fade($('sub'), ease((t - 0.6) / 1.0));
   fade($('addr'), ease(t / 1.0) * live); fade($('tag'), ease(t / 1.2));
-  $('pl').textContent = label; $('pc').textContent = count; fade($('phase'), (1 - opening) * live);
+  $('pl').textContent = label; $('pc').textContent = count; fade($('phase'), (1 - opening) * live * (s.step === undefined ? 1 : s.step));
   $('line').textContent = line; fade($('line'), (1 - opening) * live); $('note').textContent = note; fade($('note'), (1 - opening) * live);
   fade($('end'), endIn);
 };

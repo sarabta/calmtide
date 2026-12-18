@@ -5,6 +5,7 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { buildGuides } from './web/build-guides';
+import { buildTv } from './web/build-tv';
 import { LANGS } from './src/lib/i18n';
 
 /**
@@ -90,6 +91,7 @@ function offlineWorker(outDir: string): Plugin {
     apply: 'build',
     closeBundle() {
       buildGuides(outDir, SITE);
+      buildTv(outDir);
       // Stored up front for offline use: the app itself and what the plain pages share. Guide pages are kept
       // as they are visited (see sw.template.js); handouts and videos are fetched only when asked for.
       const all = walk(outDir).filter((f) => !skip.has(f) && !f.startsWith('flyer/') && !f.startsWith('video/') && !f.startsWith('clips/')).sort();

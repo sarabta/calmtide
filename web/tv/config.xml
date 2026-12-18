@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://calmtide.org/tv" version="__VERSION__" viewmodes="maximized">
+    <tizen:application id="CalmtideTV.Calmtide" package="CalmtideTV" required_version="2.3"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <icon src="icon.png"/>
+    <name>Calmtide</name>
+    <description>Free calming exercises: slow breathing, a moving dot, the butterfly hug and grounding.</description>
+    <author href="https://calmtide.org">Calmtide</author>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:setting screen-orientation="landscape" context-menu="enable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>

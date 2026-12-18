@@ -263,6 +263,11 @@ export function About({ onStart }: { onStart?: () => void }) {
 
       <footer className="about-foot">
         <span>{t('Calmtide · free for everyone · calmtide.org')}</span>
+        {!bridge.isDesktop && (
+          <a className="link" href="./tv/">
+            {t('Calmtide for TV')}
+          </a>
+        )}
         <span>{t('Not a medical device. Does not diagnose, treat or cure any condition.')}</span>
       </footer>
     </div>

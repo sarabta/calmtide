@@ -8,7 +8,7 @@ clip, intro, active, total, out = sys.argv[1], float(sys.argv[2]), float(sys.arg
 SR = 44100
 n = int(total * SR)
 t = np.arange(n) / SR
-rng = np.random.default_rng({'breath': 11, 'moon': 23, 'hug': 37}[clip])
+rng = np.random.default_rng({'breath': 11, 'moon': 23, 'hug': 37, '478': 53, 'ground': 71}[clip])
 dry = np.zeros((2, n))      # goes through the reverb
 cues = np.zeros((2, n))     # mostly direct, a little reverb
 
@@ -69,6 +69,14 @@ if clip == 'breath':
         base = intro + c * 10
         place(cues, base, swell(196.00, 261.63, 4.0, 0.10))        # breathe in: rising, G to C
         place(cues, base + 4, swell(261.63, 196.00, 6.0, 0.10))    # breathe out: falling, and longer
+elif clip == '478':
+    for c in range(int(active // 19)):
+        base = intro + c * 19
+        place(cues, base, swell(196.00, 261.63, 4.0, 0.10))        # in for four: rising
+        place(cues, base + 11, swell(261.63, 174.61, 8.0, 0.10))   # out for eight: a long fall
+elif clip == 'ground':
+    for i, f in enumerate([392.00, 329.63, 293.66, 261.63, 196.00]):   # one settling note as each sense begins
+        place(cues, intro + i * 5.5 + 0.1, soft(f, 0.17))
 else:
     for i in range(int(active)):                                   # one note a second: right, left, right, left
         right = i % 2 == 0
@@ -86,6 +94,10 @@ if clip == 'breath':
     u = t - intro
     into = np.mod(u, 10)
     env = np.where((u < 0) | (u >= active), 0.25, np.where(into < 4, 0.25 + 0.75 * np.sin(np.pi / 2 * into / 4) ** 2, 0.25 + 0.75 * np.cos(np.pi / 2 * (into - 4) / 6) ** 2))
+elif clip == '478':
+    u = t - intro
+    into = np.mod(u, 19)
+    env = np.where((u < 0) | (u >= active), 0.25, np.where(into < 4, 0.25 + 0.75 * np.sin(np.pi / 2 * into / 4) ** 2, np.where(into < 11, 1.0, 0.25 + 0.75 * np.cos(np.pi / 2 * (into - 11) / 8) ** 2)))
 else:
     env = 0.45 + 0.55 * np.sin(np.pi * t / 9.0) ** 2
 k = int(0.6 * SR)                                   # smooth the swell (running mean, done by running sums)
