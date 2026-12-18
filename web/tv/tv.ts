@@ -163,10 +163,13 @@ function home(row: number, col: number): void {
   langBtn.onclick = nextLang;
   const soundBtn = el('button', 'pill', T.soundLabel + ': ' + (sound ? T.on : T.off));
   soundBtn.onclick = toggleSound;
-  rows[2].push(langBtn, soundBtn);
+  // With a single language there is nothing to choose, so the button is left out.
+  const many = bundle.langs.length > 1;
+  if (many) rows[2].push(langBtn);
+  rows[2].push(soundBtn);
 
   const top = add(el('div', 'top'), [brand(), el('p', 'tagline', T.eyebrow)]);
-  show([top, grid, add(el('div', 'pills'), [langBtn, soundBtn]), hint(T.hintHome), el('p', 'more', T.more)]);
+  show([top, grid, add(el('div', 'pills'), [many ? langBtn : null, soundBtn]), hint(T.hintHome), el('p', 'more', T.more)]);
 
   function paint(): void {
     for (let r = 0; r < rows.length; r++) for (let c = 0; c < rows[r].length; c++) rows[r][c].className = rows[r][c].className.replace(' focus', '') + (r === row && c === col ? ' focus' : '');
@@ -182,7 +185,7 @@ function home(row: number, col: number): void {
   function toggleSound(): void {
     sound = !sound;
     write('calmtide-tv-sound', sound ? 'on' : 'off');
-    home(2, 1);
+    home(2, many ? 1 : 0);
   }
   // Pointing with the remote (or a mouse) moves the highlight too.
   rows.forEach(function (list, r) {
