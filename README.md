@@ -22,7 +22,7 @@ up a distressing memory. See [docs/RESEARCH.md](docs/RESEARCH.md) for the eviden
 | **Stop & ground** | Always one click or `Esc` away. Silences everything and walks you back to the room. |
 | **With my therapist** | Gated screen with reprocessing speeds (up to 2 Hz, 24+ passes) and a SUD / VoC log, for sessions led by a trained EMDR clinician. |
 | **Progress** | Before / after chart, history, streak. Export to CSV or JSON. Erase everything in one click. |
-| **Privacy** | No account, no analytics, no network connections at all. Data is encrypted at rest where the OS keychain is available. |
+| **Privacy** | No account, no cookies, no tracking. The desktop app makes no network connections at all; the website only counts page views anonymously (see below). Data is encrypted at rest where the OS keychain is available. |
 
 Keyboard: `Space` start / pause · `Esc` stop & ground.
 
@@ -52,6 +52,14 @@ To publish, upload the **contents** of `dist-web/` to the web root of any static
 - **Apache hosting (GoDaddy cPanel and similar):** upload into `public_html`. The included `.htaccess` forces HTTPS and sets
   caching and security headers. It is a hidden file, so make sure your upload tool includes it.
 - **GitHub Pages, Cloudflare Pages, Netlify:** publish the folder as it is. `_headers` is read by Cloudflare Pages and Netlify.
+
+### Visit counting
+
+The website counts page views with [GoatCounter](https://www.goatcounter.com), dashboard at
+`https://calmtide.goatcounter.com`. `web/public/count.js` (our own few lines, no third-party script) requests one tiny image
+per page view, carrying only the page path, the referring site and the screen width. It sets no cookies, stores nothing, and
+runs only on `calmtide.org`, so local copies, tests and the desktop app send nothing. It also stays silent when the browser
+sends Do Not Track or Global Privacy Control. The content policy allows images from that one host and nothing else.
 
 ### Languages
 

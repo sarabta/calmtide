@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' https://calmtide.goatcounter.com; base-uri 'none'; form-action 'none'" />
     <title>الخصوصية · Calmtide</title>
     <meta name="description" content="Calmtide لا يجمع أي شيء. كل ما تدخله يبقى في متصفحك." />
     <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
@@ -25,12 +25,13 @@
       [data-theme='light'] .lead, [data-theme='light'] .note { color: #5e6b78; }
     </style>
     <script src="./theme.js"></script>
+    <script src="./count.js" defer></script>
   </head>
   <body>
     <main>
       <a class="back" href="./?lang=ar">&rarr; العودة إلى Calmtide</a>
       <h1>الخصوصية</h1>
-      <p class="lead">Calmtide مجاني للجميع ولا يجمع أي شيء. ما تدخله يبقى في متصفحك.</p>
+      <p class="lead">Calmtide مجاني للجميع. ما تدخله يبقى في متصفحك، ونحن نعدّ الزيارات فقط، دون أن نعرف أصحابها.</p>
 
       <h2>ما الذي يُحفظ، وأين</h2>
       <p>
@@ -41,10 +42,23 @@
       <h2>ما لا نفعله</h2>
       <ul>
         <li>لا حسابات، ولا تسجيل دخول، ولا جمع لعناوين البريد.</li>
-        <li>لا تحليلات، ولا إعلانات، ولا تتبّع من أي نوع.</li>
+        <li>لا إعلانات، ولا تتبّع للأشخاص، ولا ملفات تعريفية عنك.</li>
         <li>لا ملفات تعريف ارتباط (كوكيز).</li>
-        <li>لا سكربتات ولا خطوط ولا محتوى مضمَّن من أطراف أخرى. بعد تحميل الصفحة لا تُجري أي طلبات إضافية.</li>
+        <li>لا سكربتات ولا خطوط ولا محتوى مضمَّن من أطراف أخرى. بعد تحميل الصفحة لا تُجري أي طلبات إضافية، سوى عدّ الزيارة الموضّح أدناه.</li>
       </ul>
+
+      <h2>عدّ الزيارات</h2>
+      <p>
+        لنعرف كم شخصًا يصل إليه Calmtide، تُعدّ كل زيارة لصفحة على calmtide.org باستخدام
+        <a href="https://www.goatcounter.com">GoatCounter</a>، وهو عدّاد مفتوح المصدر يحترم الخصوصية. عند فتح الصفحة يطلب متصفحك
+        من GoatCounter صورة صغيرة غير مرئية. يخبره هذا الطلب بالصفحة التي فُتحت من Calmtide، والموقع الذي جئت منه (إن وُجد)،
+        وعرض شاشتك، ومثل أي طلب على الإنترنت، نوع المتصفح واللغة والبلد التقريبي.
+      </p>
+      <p>
+        لا يستخدم ملفات تعريف الارتباط (كوكيز) ولا يحفظ أي شيء على جهازك. لا يحتفظ GoatCounter بعنوان IP الخاص بك، ولا يستطيع
+        تتبّعك من يوم إلى آخر أو في مواقع أخرى. نحن نرى المجاميع فقط، مثل عدد زيارات دليل ما. ولا يدخل في ذلك أي شيء تكتبه في
+        Calmtide، كالتقييمات أو الملاحظات. وإذا كان متصفحك يفعّل خيار Do Not Track أو Global Privacy Control، فلا يُرسل أي عدّ.
+      </p>
 
       <h2>الاستضافة</h2>
       <p>
