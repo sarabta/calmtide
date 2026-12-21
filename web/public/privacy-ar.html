@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' https://calmtide.goatcounter.com; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'" />
     <title>الخصوصية · Calmtide</title>
     <meta name="description" content="Calmtide لا يجمع أي شيء. كل ما تدخله يبقى في متصفحك." />
     <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
@@ -25,13 +25,13 @@
       [data-theme='light'] .lead, [data-theme='light'] .note { color: #5e6b78; }
     </style>
     <script src="./theme.js"></script>
-    <script src="./count.js" defer></script>
+    <script src="./analytics.js" defer></script>
   </head>
   <body>
     <main>
       <a class="back" href="./?lang=ar">&rarr; العودة إلى Calmtide</a>
       <h1>الخصوصية</h1>
-      <p class="lead">Calmtide مجاني للجميع. ما تدخله يبقى في متصفحك، ونحن نعدّ الزيارات فقط، دون أن نعرف أصحابها.</p>
+      <p class="lead">Calmtide مجاني للجميع. ما تدخله يبقى في متصفحك. ونستخدم Google Analytics لنعرف كم شخصًا يزور الموقع.</p>
 
       <h2>ما الذي يُحفظ، وأين</h2>
       <p>
@@ -42,22 +42,23 @@
       <h2>ما لا نفعله</h2>
       <ul>
         <li>لا حسابات، ولا تسجيل دخول، ولا جمع لعناوين البريد.</li>
-        <li>لا إعلانات، ولا تتبّع للأشخاص، ولا ملفات تعريفية عنك.</li>
-        <li>لا ملفات تعريف ارتباط (كوكيز).</li>
-        <li>لا سكربتات ولا خطوط ولا محتوى مضمَّن من أطراف أخرى. بعد تحميل الصفحة لا تُجري أي طلبات إضافية، سوى عدّ الزيارة الموضّح أدناه.</li>
+        <li>لا إعلانات، ولا ملفات تعريفية عنك لأغراض إعلانية.</li>
+        <li>لا ملفات تعريف ارتباط (كوكيز) خاصة بنا. يضع Google Analytics ملفاته، كما هو موضّح أدناه.</li>
+        <li>لا خطوط ولا محتوى مضمَّن من أطراف أخرى. السكربت الخارجي الوحيد هو Google Analytics، الموضّح أدناه.</li>
       </ul>
 
-      <h2>عدّ الزيارات</h2>
+      <h2>إحصاءات الزيارات (Google Analytics)</h2>
       <p>
-        لنعرف كم شخصًا يصل إليه Calmtide، تُعدّ كل زيارة لصفحة على calmtide.org باستخدام
-        <a href="https://www.goatcounter.com">GoatCounter</a>، وهو عدّاد مفتوح المصدر يحترم الخصوصية. عند فتح الصفحة يطلب متصفحك
-        من GoatCounter صورة صغيرة غير مرئية. يخبره هذا الطلب بالصفحة التي فُتحت من Calmtide، والموقع الذي جئت منه (إن وُجد)،
-        وعرض شاشتك، ومثل أي طلب على الإنترنت، نوع المتصفح واللغة والبلد التقريبي.
+        يستخدم calmtide.org خدمة Google Analytics لعدّ الزيارات ومعرفة الصفحات التي تُقرأ. عند فتح الصفحة يسجّل سكربت Google
+        عنوان الصفحة، والموقع الذي جئت منه، وجهازك ومتصفحك ولغتك وحجم شاشتك وموقعك التقريبي (البلد والمدينة)، ومدة بقائك.
+        ولتمييز الزوار العائدين يضع ملفات تعريف ارتباط (باسم <code>_ga</code>) في متصفحك. تعالج Google هذه البيانات نيابةً عنا؛
+        اطّلع على <a href="https://policies.google.com/technologies/partner-sites">كيف تستخدم Google بيانات المواقع التي تستخدم خدماتها</a>.
       </p>
       <p>
-        لا يستخدم ملفات تعريف الارتباط (كوكيز) ولا يحفظ أي شيء على جهازك. لا يحتفظ GoatCounter بعنوان IP الخاص بك، ولا يستطيع
-        تتبّعك من يوم إلى آخر أو في مواقع أخرى. نحن نرى المجاميع فقط، مثل عدد زيارات دليل ما. ولا يدخل في ذلك أي شيء تكتبه في
-        Calmtide، كالتقييمات أو الملاحظات. وإذا كان متصفحك يفعّل خيار Do Not Track أو Global Privacy Control، فلا يُرسل أي عدّ.
+        نحن نرى المجاميع والاتجاهات فقط، ولا نعرف من أنت. إشارات Google وتخصيص الإعلانات معطّلة، فلا تُستخدم هذه البيانات
+        للإعلانات. ولا يُرسل أبدًا أي شيء تكتبه في Calmtide، كالتقييمات أو الأسماء أو الملاحظات. وإذا كان متصفحك يفعّل خيار
+        Do Not Track أو Global Privacy Control، فلا يُحمَّل Google Analytics إطلاقًا. ويمكنك أيضًا حجبه بإضافة إلغاء الاشتراك
+        من Google أو بأي أداة حجب، ويعمل Calmtide تمامًا كما هو.
       </p>
 
       <h2>الاستضافة</h2>

@@ -298,7 +298,7 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
       },
       {
         h: 'Gratis y privada',
-        html: `<p>Todo lo que escribes se queda en tu propio navegador. No hay cuentas, cookies ni rastreo. El sitio cuenta las visitas de forma anónima, y nada de lo que escribes se envía a ningún sitio. Después de la primera visita funciona sin conexión a internet, y puedes añadirla a la pantalla de inicio de tu teléfono.</p>`,
+        html: `<p>Todo lo que escribes se queda en tu propio navegador. No hay cuentas ni anuncios. El sitio usa Google Analytics para contar las visitas, y nada de lo que escribes se envía a ningún sitio. Después de la primera visita funciona sin conexión a internet, y puedes añadirla a la pantalla de inicio de tu teléfono.</p>`,
       },
       {
         h: 'Lo que no es',

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' https://calmtide.goatcounter.com; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'" />
     <title>Confidentialité · Calmtide</title>
     <meta name="description" content="Calmtide ne collecte rien. Tout ce que vous saisissez reste dans votre propre navigateur." />
     <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
@@ -25,13 +25,13 @@
       [data-theme='light'] .lead, [data-theme='light'] .note { color: #5e6b78; }
     </style>
     <script src="./theme.js"></script>
-    <script src="./count.js" defer></script>
+    <script src="./analytics.js" defer></script>
   </head>
   <body>
     <main>
       <a class="back" href="./?lang=fr">&larr; Retour à Calmtide</a>
       <h1>Confidentialité</h1>
-      <p class="lead">Calmtide est gratuit pour tous. Ce que vous saisissez reste dans votre propre navigateur, et nous comptons seulement les visites, de façon anonyme.</p>
+      <p class="lead">Calmtide est gratuit pour tous. Ce que vous saisissez reste dans votre propre navigateur. Nous utilisons Google Analytics pour savoir combien de personnes visitent le site.</p>
 
       <h2>Ce qui est conservé, et où</h2>
       <p>
@@ -43,24 +43,25 @@
       <h2>Ce que nous ne faisons pas</h2>
       <ul>
         <li>Pas de compte, de connexion ni de collecte d'adresses e-mail.</li>
-        <li>Pas de publicité, pas de suivi des personnes et aucun profil vous concernant.</li>
-        <li>Pas de cookies.</li>
-        <li>Pas de scripts, de polices ni de contenus intégrés provenant de tiers. À part le comptage de visite décrit plus bas, la page n'effectue plus aucune requête une fois chargée.</li>
+        <li>Pas de publicité, ni de profil vous concernant à des fins publicitaires.</li>
+        <li>Pas de cookies de notre part. Google Analytics dépose les siens, comme expliqué plus bas.</li>
+        <li>Pas de polices ni de contenus intégrés provenant de tiers. Le seul script externe est Google Analytics, décrit plus bas.</li>
       </ul>
 
-      <h2>Comptage des visites</h2>
+      <h2>Statistiques de visite (Google Analytics)</h2>
       <p>
-        Pour savoir combien de personnes Calmtide atteint, chaque page vue sur calmtide.org est comptée avec
-        <a href="https://www.goatcounter.com">GoatCounter</a>, un compteur libre et respectueux de la vie privée. À l'ouverture
-        d'une page, votre navigateur demande à GoatCounter une minuscule image invisible. Cette requête lui indique quelle page de
-        Calmtide a été ouverte, le site d'où vous venez (le cas échéant), la largeur de votre écran et, comme toute requête web,
-        le type de navigateur, la langue et le pays approximatif.
+        calmtide.org utilise Google Analytics pour compter les visites et voir quelles pages sont lues. À l'ouverture d'une page, le
+        script de Google enregistre l'adresse de la page, le site d'où vous venez, votre appareil, navigateur, langue, taille
+        d'écran et localisation approximative (pays et ville), ainsi que la durée de la visite. Pour reconnaître les visiteurs qui
+        reviennent, il dépose des cookies (nommés <code>_ga</code>) dans votre navigateur. Google traite ces données pour notre
+        compte ; voir <a href="https://policies.google.com/technologies/partner-sites">comment Google utilise les données des sites qui utilisent ses services</a>.
       </p>
       <p>
-        Il n'utilise aucun cookie et n'enregistre rien sur votre appareil. GoatCounter ne conserve pas votre adresse IP et ne peut
-        pas vous suivre d'un jour à l'autre ni sur d'autres sites. Nous ne voyons que des totaux, par exemple le nombre de
-        visites d'un guide. Rien de ce que vous saisissez dans Calmtide, comme les évaluations ou les notes, n'en fait partie. Si
-        votre navigateur active Do Not Track ou Global Privacy Control, aucun comptage n'est envoyé.
+        Nous ne voyons que des totaux et des tendances, jamais qui vous êtes. Les signaux Google et la personnalisation des annonces
+        sont désactivés : ces données ne servent pas à la publicité. Rien de ce que vous saisissez dans Calmtide (évaluations, noms,
+        notes) n'est jamais envoyé. Si votre navigateur active Do Not Track ou Global Privacy Control, Google Analytics n'est pas
+        chargé du tout. Vous pouvez aussi le bloquer avec le module de désactivation de Google ou un bloqueur de contenu, et
+        Calmtide fonctionne exactement de la même façon.
       </p>
 
       <h2>Hébergement</h2>

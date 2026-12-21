@@ -65,7 +65,8 @@ try {
     canonical: document.querySelector('link[rel=canonical]')?.href,
   }));
   assert.match(head.title, /Calmtide/);
-  assert.match(head.csp, /connect-src 'none'/);
+  // The only hosts the page may reach are Google Analytics' (loaded on calmtide.org only, see web/public/analytics.js).
+  assert.match(head.csp, /connect-src https:\/\/\*\.google-analytics\.com https:\/\/\*\.analytics\.google\.com https:\/\/\*\.googletagmanager\.com;/);
   assert.ok(head.description.length > 60);
   assert.equal(head.canonical, 'https://calmtide.org/');
   step('page has its title, description, canonical address and a strict content policy');
