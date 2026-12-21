@@ -56,7 +56,8 @@ To publish, upload the **contents** of `dist-web/` to the web root of any static
 ### Visit statistics
 
 The website uses Google Analytics 4 (property "Calmtide", measurement ID `G-EMF60QHHQW`). `web/public/analytics.js` loads
-Google's tag only on `calmtide.org`, so local copies, tests and the desktop app send nothing, and skips it when the browser sends
+Google's tag only on `calmtide.org` and only after the visitor accepts it in a small consent banner (four languages; the
+answer is kept in localStorage and can be changed from the privacy page), so local copies, tests and the desktop app send nothing, and skips it when the browser sends
 Do Not Track or Global Privacy Control. Google signals and ad personalisation are off. The content policy of the web build, the
 guides and the privacy pages allows Google's tag and collection hosts and nothing else; the desktop build still allows no
 network access at all.
