@@ -18,9 +18,13 @@ const SITE = 'https://calmtide.org/';
 const DESCRIPTION =
   'A free tool for easing anxiety, open to everyone: slow left-right exercises from EMDR practice, paced breathing and grounding. No subscription, no account, no adverts. Private and works offline.';
 
-// No network access for the page itself. The web build additionally allows its own offline worker and manifest.
+// The anonymous visit counter (web/public/count.js) loads one tiny image from here, on calmtide.org only.
+const COUNTER = 'https://calmtide.goatcounter.com';
+
+// No network access for the page itself. The web build additionally allows its own offline worker and manifest,
+// and the visit counter's image.
 const csp = (web: boolean) =>
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; " +
+  `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:${web ? ` ${COUNTER}` : ''}; font-src 'self'; ` +
   "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" +
   (web ? "; worker-src 'self'; manifest-src 'self'" : '');
 
@@ -35,6 +39,7 @@ ${LANGS.map((l) => `    <link rel="alternate" hreflang="${l.code}" href="${SITE}
     <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <script src="./count.js" defer></script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta property="og:type" content="website" />

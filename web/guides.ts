@@ -339,7 +339,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       },
       {
         h: 'Free, and private',
-        html: `<p>Everything you enter stays in your own browser. There are no accounts, analytics or tracking, and the site makes no further requests once it has loaded. After the first visit it works with no internet connection, and you can add it to your phone's home screen.</p>`,
+        html: `<p>Everything you enter stays in your own browser. There are no accounts, cookies or tracking. The site counts visits anonymously, and nothing you enter is ever sent anywhere. After the first visit it works with no internet connection, and you can add it to your phone's home screen.</p>`,
       },
       {
         h: 'What it is not',
@@ -1242,7 +1242,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <p>A printable one-page handout with a QR code is available in <a href="../flyer/calmtide-flyer-en.pdf">English</a> and <a href="../flyer/calmtide-flyer-ar.pdf">Arabic</a>, for a waiting room or to give at the end of a session.</p>` },
       { h: "The in-session screen", html: `<p>Under "With my therapist" there is a second stimulation screen meant for use with you present, in the room or on a call. After a confirmation it allows faster speeds and longer sets than the self-guided screens, with visual, audio and tapping cues and your choice of path, colour and tone.</p>
 <p>It provides the stimulation only. The protocol, the judgement and the relationship are yours.</p>` },
-      { h: "Privacy", html: `<p>There are no accounts, no adverts and no analytics. Ratings and notes are stored only in the client's own browser or, in the desktop app, in an encrypted file on their computer. You cannot see a client's data, and neither can anyone else. Clients can show you their Progress screen, export their history as a file, or erase everything.</p>
+      { h: "Privacy", html: `<p>There are no accounts and no adverts, and the website only counts visits anonymously. Ratings and notes are stored only in the client's own browser or, in the desktop app, in an encrypted file on their computer. You cannot see a client's data, and neither can anyone else. Clients can show you their Progress screen, export their history as a file, or erase everything.</p>
 <p>The code is open: anyone can read exactly what it does on <a href="https://github.com/sarabta/calmtide" rel="noopener">GitHub</a>.</p>` },
       { h: "Evidence and limits", html: `<p>The exercises are standard stabilisation and resourcing techniques from EMDR preparation and from trauma-informed practice. The evidence behind them varies. Slow breathing has several randomised trials. The butterfly hug and calm place are widely used in the field, with less controlled research. Laboratory work suggests fast eye movements can make positive images less vivid, which is one reason Calmtide keeps resourcing sets slow and short.</p>
 <p>If you find a mistake, or something that should be safer, please open an issue on GitHub.</p>` },

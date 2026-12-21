@@ -121,7 +121,7 @@ function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScri
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://calmtide.goatcounter.com; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
     <title>${esc(g.metaTitle)} · Calmtide</title>
     <meta name="description" content="${esc(g.description)}" />
     <link rel="canonical" href="${url}" />
@@ -131,7 +131,8 @@ ${alternates}
     <link rel="icon" href="${root}icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="${root}icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="${root}guide.css" />
-    <script src="${root}theme.js"></script>${tool ? `\n    <script src="${root}${toolScript}" defer></script>` : ''}
+    <script src="${root}theme.js"></script>
+    <script src="${root}count.js" defer></script>${tool ? `\n    <script src="${root}${toolScript}" defer></script>` : ''}
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${esc(g.metaTitle)}" />

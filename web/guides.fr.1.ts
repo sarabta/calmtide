@@ -295,7 +295,7 @@ export const GUIDE_PAGES_FR_1: Record<string, GuidePage> = {
       },
       {
         h: "Gratuit, et privé",
-        html: `<p>Tout ce que vous saisissez reste dans votre propre navigateur. Il n'y a ni compte, ni mesure d'audience, ni suivi, et le site n'envoie plus aucune requête une fois chargé. Après la première visite, il fonctionne sans connexion internet, et vous pouvez l'ajouter à l'écran d'accueil de votre téléphone.</p>`,
+        html: `<p>Tout ce que vous saisissez reste dans votre propre navigateur. Il n'y a ni compte, ni cookie, ni suivi. Le site compte les visites de façon anonyme, et rien de ce que vous saisissez n'est envoyé nulle part. Après la première visite, il fonctionne sans connexion internet, et vous pouvez l'ajouter à l'écran d'accueil de votre téléphone.</p>`,
       },
       {
         h: "Ce qu'il n'est pas",

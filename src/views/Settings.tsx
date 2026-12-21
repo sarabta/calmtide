@@ -96,7 +96,7 @@ export function Settings() {
           <section className="card">
             <h3>{t('Privacy & data')}</h3>
             <p>
-              {t('Everything stays on {place}. The app has no accounts and no analytics, and sends nothing anywhere.', { place: t(bridge.place) })}
+              {t('Everything stays on {place}. The app has no accounts and never sends anything you enter anywhere.', { place: t(bridge.place) })}
               {info &&
                 (info.platform === 'web'
                   ? t(' Running in a browser: your data is kept in this browser’s own storage, and clearing the browser’s site data removes it.')

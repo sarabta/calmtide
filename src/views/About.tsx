@@ -191,7 +191,7 @@ export function About({ onStart }: { onStart?: () => void }) {
         <h2>{t('Private by design')}</h2>
         <div>
           <p>
-            {t('There are no accounts, no analytics and no tracking. Everything you enter stays on {place}, and you can export or erase it at any time.', {
+            {t('There are no accounts, no cookies and no tracking. Everything you enter stays on {place}, and you can export or erase it at any time.', {
               place: t(bridge.place),
             })}
           </p>
