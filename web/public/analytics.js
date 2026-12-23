@@ -88,6 +88,13 @@
   }
 
   var banner = null;
+  // Keeps the page clear of the banner, so it never lies on top of a button: the app gets shorter, a long page
+  // can be scrolled further.
+  function makeRoom() {
+    var room = banner ? Math.ceil(banner.offsetHeight) + 24 + 'px' : '';
+    document.body.style.paddingBottom = room;
+    document.documentElement.style.setProperty('--ask-room', room || '0px'); // read by the app's own height (styles.css)
+  }
   function style(el, rules) {
     for (var k in rules) el.style[k] = rules[k];
   }
@@ -168,10 +175,12 @@
     banner.appendChild(p);
     banner.appendChild(actions);
     document.body.appendChild(banner);
+    makeRoom();
   }
   function close() {
     if (banner) banner.remove();
     banner = null;
+    makeRoom();
   }
 
   function start() {
@@ -181,6 +190,7 @@
     var c = choice();
     if (c === 'yes') load();
     else if (c !== 'no') ask();
+    window.addEventListener('resize', makeRoom);
     // The app picks its language after loading (from the address, a saved setting or the browser); follow it.
     new MutationObserver(function () {
       if (banner && banner.lang !== lang()) {

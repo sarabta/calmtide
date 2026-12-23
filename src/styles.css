@@ -1379,8 +1379,9 @@ button.card:hover {
 }
 
 /* ---------- small screens (web version on phones and tablets) ---------- */
+/* --ask-room: space kept free while the website's cookie question is open (web/public/analytics.js). */
 #root {
-  height: 100dvh;
+  height: calc(100dvh - var(--ask-room, 0px));
 }
 .topbar,
 .rotate-hint {
@@ -1638,7 +1639,7 @@ a.link {
   user-select: text;
 }
 .about.is-landing {
-  height: 100dvh;
+  height: calc(100dvh - var(--ask-room, 0px));
   max-width: none;
   overflow-y: auto;
   padding: 0;
