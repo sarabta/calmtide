@@ -1872,6 +1872,18 @@ a.link {
     grid-template-columns: 1fr;
   }
 }
+/* On a phone the top bar has no room for a third control; the big Start button is just below it. */
+@media (max-width: 540px) {
+  .about-nav .btn.primary {
+    display: none;
+  }
+  .about-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about .btn.big {
+    white-space: normal;
+  }
+}
 
 .about-guides {
   list-style: none;
