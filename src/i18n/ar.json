@@ -365,7 +365,6 @@
   "Free, with no sign-up": "مجاني، وبلا تسجيل",
   "Private: nothing you enter leaves {place}": "خاص: لا شيء مما تدخله يغادر {place}",
   "Works offline, on phone or computer": "يعمل بلا إنترنت، على الهاتف أو الحاسوب",
-  "slow · left · right": "ببطء · يسار · يمين",
   "Why it is free": "لماذا هو مجاني",
   "Tools like this usually sit behind a monthly fee. Anxiety does not check whether you can afford one. Calmtide was made so that anyone, anywhere, can have a few steadying minutes when they need them, whatever their means.": "أدوات كهذه تكون عادةً خلف رسوم شهرية. والقلق لا يسأل إن كنت قادرًا على الدفع. صُنع Calmtide ليحظى أي إنسان، في أي مكان، بدقائق من الثبات حين يحتاج إليها، مهما كانت إمكاناته.",
   "It is free today and it will stay free. That means:": "هو مجاني اليوم وسيبقى مجانيًا. وهذا يعني:",
@@ -423,5 +422,18 @@
   "calm": "هدوء",
   "See it in one minute": "شاهده في دقيقة واحدة",
   "A short tour of the exercises. The video is silent, with captions.": "جولة قصيرة في التمارين. الفيديو صامت، ومعه شرح مكتوب.",
-  "Calmtide for TV": "Calmtide للتلفاز"
+  "Calmtide for TV": "Calmtide للتلفاز",
+  "What is it like right now?": "ما حالك الآن؟",
+  "My body is racing": "جسمي متوتر وقلبي يخفق بسرعة",
+  "Two breaths in, one long breath out.": "شهيقان ثم زفير واحد طويل.",
+  "My thoughts will not stop": "أفكاري لا تتوقف",
+  "Slow taps, one side and then the other.": "نقرات بطيئة، جهة ثم الأخرى.",
+  "Everything is too much": "كل شيء فوق طاقتي",
+  "Come back to the room through your senses.": "عُد إلى المكان من حولك عبر حواسك.",
+  "I cannot sleep": "لا أستطيع النوم",
+  "Once more?": "مرة أخرى؟",
+  "Tap and take three slow breaths": "انقر وخذ ثلاثة أنفاس بطيئة",
+  "Three slow breaths. That is a good start.": "ثلاثة أنفاس بطيئة. بداية جيدة.",
+  "Keep the water still": "أوقف حركة الماء",
+  "Move the water": "حرّك الماء"
 }

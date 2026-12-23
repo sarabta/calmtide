@@ -365,7 +365,6 @@
   "Free, with no sign-up": "Gratis y sin registro",
   "Private: nothing you enter leaves {place}": "Privado: nada de lo que escribes sale de {place}",
   "Works offline, on phone or computer": "Funciona sin conexión, en el teléfono o en la computadora",
-  "slow · left · right": "lento · izquierda · derecha",
   "Why it is free": "Por qué es gratis",
   "Tools like this usually sit behind a monthly fee. Anxiety does not check whether you can afford one. Calmtide was made so that anyone, anywhere, can have a few steadying minutes when they need them, whatever their means.": "Las herramientas como esta suelen estar detrás de una cuota mensual. La ansiedad no pregunta si puedes pagarla. Calmtide se creó para que cualquier persona, en cualquier lugar, pueda tener unos minutos de estabilidad cuando los necesite, sean cuales sean sus medios.",
   "It is free today and it will stay free. That means:": "Es gratis hoy y lo seguirá siendo. Eso significa:",
@@ -423,5 +422,18 @@
   "calm": "calma",
   "See it in one minute": "Míralo en un minuto",
   "A short tour of the exercises. The video is silent, with captions.": "Un recorrido breve por los ejercicios. El vídeo no tiene sonido y lleva subtítulos.",
-  "Calmtide for TV": "Calmtide para TV"
+  "Calmtide for TV": "Calmtide para TV",
+  "What is it like right now?": "¿Cómo te sientes ahora mismo?",
+  "My body is racing": "Tengo el cuerpo acelerado",
+  "Two breaths in, one long breath out.": "Dos inhalaciones y una exhalación larga.",
+  "My thoughts will not stop": "Mis pensamientos no paran",
+  "Slow taps, one side and then the other.": "Toques lentos, un lado y luego el otro.",
+  "Everything is too much": "Todo me supera",
+  "Come back to the room through your senses.": "Vuelve a la habitación a través de tus sentidos.",
+  "I cannot sleep": "No puedo dormir",
+  "Once more?": "¿Otra vez?",
+  "Tap and take three slow breaths": "Toca y haz tres respiraciones lentas",
+  "Three slow breaths. That is a good start.": "Tres respiraciones lentas. Es un buen comienzo.",
+  "Keep the water still": "Detener el agua",
+  "Move the water": "Mover el agua"
 }

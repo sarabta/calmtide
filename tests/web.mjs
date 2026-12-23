@@ -600,6 +600,47 @@ try {
   step('Calmtide for TV: guided exercises with ratings, Stop & ground, progress, free practice and the therapist screen, by remote');
   await tvSet.close();
 
+  /* ================= the front page: feelings, the breathing moon, stillness ================= */
+  const front = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+  const f = await front.newPage();
+  const moving = () => f.evaluate(() => document.getAnimations().filter((x) => x.playState === 'running' && x.animationName).length);
+  await f.goto(base);
+  await f.getByRole('button', { name: 'Tap and take three slow breaths' }).click();
+  await f.locator('.orb-text', { hasText: 'Breathe in' }).waitFor();
+  await f.locator('.orb-text', { hasText: 'Breathe out' }).waitFor({ timeout: 8000 });
+  assert.match(await f.locator('.orb-disc').evaluate((el) => el.style.transform), /^scale/);
+  await f.getByRole('button', { name: 'Stop', exact: true }).click();
+  await f.locator('.orb-text', { hasText: /^Breathe$/ }).waitFor();
+  assert.equal(await f.locator('.scene-tide').first().evaluate((el) => el.style.transform), '', 'the water should settle again');
+  assert.ok((await moving()) > 10);
+  await f.getByRole('button', { name: 'Keep the water still' }).click();
+  assert.equal(await moving(), 0, 'nothing on the front page may move once it is stilled');
+  await f.reload();
+  await f.getByRole('button', { name: 'Move the water' }).waitFor();
+  assert.equal(await moving(), 0, 'stillness should be remembered');
+  // A feeling leads to its exercise, but never around the safety check.
+  await f.getByRole('button', { name: /Everything is too much/ }).click();
+  await f.getByRole('heading', { name: 'What this is, and is not' }).waitFor();
+  await f.getByRole('button', { name: 'Continue' }).click();
+  await f.getByText('I understand this is a self-care tool').click();
+  await f.getByRole('button', { name: 'Begin' }).click();
+  await f.getByRole('heading', { name: '5-4-3-2-1 grounding', level: 1 }).waitFor();
+  await front.close();
+
+  const calm = await browser.newContext({ ...devices['iPhone 13'], reducedMotion: 'reduce' });
+  const c = await calm.newPage();
+  await c.goto(base);
+  await c.getByRole('button', { name: 'Tap and take three slow breaths' }).click();
+  await c.locator('.orb-text', { hasText: 'Breathe in' }).waitFor();
+  assert.deepEqual(
+    await c.evaluate(() => [document.getAnimations().filter((x) => x.animationName).length, document.querySelector('.orb-disc').style.transform]),
+    [0, ''],
+    'with reduced motion the pacer uses words and numbers only',
+  );
+  assert.equal(await c.locator('.motion-toggle').count(), 0);
+  await calm.close();
+  step('front page: a feeling leads to its exercise through the safety check; the moon paces breaths; everything can be stilled');
+
   /* ================= day view and night view ================= */
   const themed = await browser.newContext({ viewport: { width: 1280, height: 820 }, deviceScaleFactor: shots ? 2 : 1 });
   const d = await themed.newPage();

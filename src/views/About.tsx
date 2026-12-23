@@ -1,8 +1,11 @@
 import { GUIDES } from '../../web/guide-list';
+import { BreatheHero } from '../components/BreatheHero';
+import { Glyph, type GlyphName } from '../components/Glyph';
 import { Icon } from '../components/Icon';
 import { LangSwitch } from '../components/LangSwitch';
 import { ShareButton } from '../components/ShareButton';
 import { Logo } from '../components/Logo';
+import { Scene } from '../components/Scene';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Rich } from '../components/Rich';
 import { bridge } from '../lib/bridge';
@@ -36,6 +39,17 @@ const INSIDE: [string, string][] = [
   ],
 ];
 
+/** The moving picture beside each line of INSIDE, in the same order. */
+const INSIDE_GLYPHS: GlyphName[] = ['sway', 'breath', 'ground', 'checkin', 'pair'];
+
+/** Ways in by feeling rather than by technique. Each goes to the exercise named, after the safety check. */
+const FEELINGS: { id: string; kind: GlyphName; title: string; text: string }[] = [
+  { id: 'breath-sigh', kind: 'breath', title: 'My body is racing', text: 'Two breaths in, one long breath out.' },
+  { id: 'butterfly-hug', kind: 'sway', title: 'My thoughts will not stop', text: 'Slow taps, one side and then the other.' },
+  { id: 'grounding', kind: 'ground', title: 'Everything is too much', text: 'Come back to the room through your senses.' },
+  { id: 'breath-478', kind: 'night', title: 'I cannot sleep', text: 'In for four, hold for seven, out for eight.' },
+];
+
 const FREE_MEANS = ['No subscription', 'No account or sign-up', 'No adverts', 'No trial that runs out', 'Nothing locked behind a payment'];
 
 const WHO = [
@@ -47,30 +61,32 @@ const WHO = [
  * The public face of Calmtide: who it is for and why it is free.
  * Shown to first-time visitors of the website (with a Start button), and as the About page inside the app.
  */
-export function About({ onStart }: { onStart?: () => void }) {
+export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
   const landing = !!onStart;
   // The recorded tour exists in these languages; anyone else gets the English one.
   const tour = (['en', 'ar', 'es', 'fr'] as string[]).includes(getLang()) ? getLang() : 'en';
 
   return (
     <div className={`about ${landing ? 'is-landing' : ''}`}>
-      {landing && (
-        <header className="about-nav">
-          <div className="brand">
-            <Logo size={30} />
-            Calmtide
-          </div>
-          <div className="row">
-            <ThemeToggle />
-            <LangSwitch />
-            <button className="btn primary" onClick={onStart}>
-              {t('Start now')}
-            </button>
-          </div>
-        </header>
-      )}
-
-      <section className="about-hero">
+      <BreatheHero
+        nav={
+          landing && (
+            <header className="about-nav">
+              <div className="brand">
+                <Logo size={30} />
+                Calmtide
+              </div>
+              <div className="row">
+                <ThemeToggle />
+                <LangSwitch />
+                <button className="btn primary" onClick={() => onStart?.()}>
+                  {t('Start now')}
+                </button>
+              </div>
+            </header>
+          )
+        }
+      >
         <div className="about-hero-text">
           <p className="eyebrow">{t('Free for everyone')}</p>
           <h1>{t('Calm for an anxious mind, without a subscription.')}</h1>
@@ -82,7 +98,7 @@ export function About({ onStart }: { onStart?: () => void }) {
           <div className="row wrap">
             {landing ? (
               <>
-                <button className="btn primary big" onClick={onStart} autoFocus>
+                <button className="btn primary big" onClick={() => onStart?.()} autoFocus>
                   {t('Start now, it is free')} <Icon name="arrow" />
                 </button>
                 <ShareButton className="btn ghost big" label={t('Share')} />
@@ -103,12 +119,23 @@ export function About({ onStart }: { onStart?: () => void }) {
             </li>
           </ul>
         </div>
+      </BreatheHero>
 
-        <div className="about-demo" aria-hidden="true">
-          <div className="about-demo-dot" />
-          <span>{t('slow · left · right')}</span>
-        </div>
-      </section>
+      {landing && (
+        <section className="feelings">
+          <h2>{t('What is it like right now?')}</h2>
+          <div className="feelings-grid">
+            {FEELINGS.map((f) => (
+              <button key={f.id} className={`feeling tone-${f.kind}`} onClick={() => onStart(f.id)}>
+                <Glyph name={f.kind} />
+                <strong>{t(f.title)}</strong>
+                <span>{t(f.text)}</span>
+              </button>
+            ))}
+          </div>
+          <p className="hint">{t('A short safety check comes first. It takes under a minute.')}</p>
+        </section>
+      )}
 
       {!bridge.isDesktop && (
         <section className="about-split">
@@ -120,7 +147,7 @@ export function About({ onStart }: { onStart?: () => void }) {
         </section>
       )}
 
-      <section className="about-split">
+      <section className="about-split band">
         <h2>{t('Why it is free')}</h2>
         <div>
           <p>
@@ -139,11 +166,12 @@ export function About({ onStart }: { onStart?: () => void }) {
         </div>
       </section>
 
-      <section className="about-split">
+      <section className="about-inside">
         <h2>{t('What is inside')}</h2>
         <dl className="about-list">
-          {INSIDE.map(([title, text]) => (
-            <div key={title}>
+          {INSIDE.map(([title, text], i) => (
+            <div key={title} className={`tone-${INSIDE_GLYPHS[i]}`}>
+              <Glyph name={INSIDE_GLYPHS[i]!} />
               <dt>{t(title)}</dt>
               <dd>{t(text)}</dd>
             </div>
@@ -253,8 +281,9 @@ export function About({ onStart }: { onStart?: () => void }) {
 
       {landing && (
         <section className="about-cta">
+          <Scene />
           <h2>{t('Take a few quiet minutes.')}</h2>
-          <button className="btn primary big" onClick={onStart}>
+          <button className="btn primary big" onClick={() => onStart?.()}>
             {t('Start now, it is free')} <Icon name="arrow" />
           </button>
           <p className="hint">{t('A short safety check comes first. It takes under a minute.')}</p>

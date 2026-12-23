@@ -365,7 +365,6 @@
   "Free, with no sign-up": "Gratuit, sans inscription",
   "Private: nothing you enter leaves {place}": "Privé : rien de ce que vous saisissez ne quitte {place}",
   "Works offline, on phone or computer": "Fonctionne hors ligne, sur téléphone ou ordinateur",
-  "slow · left · right": "lent · gauche · droite",
   "Why it is free": "Pourquoi c'est gratuit",
   "Tools like this usually sit behind a monthly fee. Anxiety does not check whether you can afford one. Calmtide was made so that anyone, anywhere, can have a few steadying minutes when they need them, whatever their means.": "Les outils de ce genre sont le plus souvent accessibles contre un abonnement mensuel. L'anxiété ne vérifie pas si vous pouvez vous le permettre. Calmtide a été créé pour que chacun, partout, puisse avoir quelques minutes pour retrouver son équilibre quand il en a besoin, quels que soient ses moyens.",
   "It is free today and it will stay free. That means:": "C'est gratuit aujourd'hui et cela le restera. Cela veut dire :",
@@ -423,5 +422,18 @@
   "calm": "calme",
   "See it in one minute": "Découvrez-le en une minute",
   "A short tour of the exercises. The video is silent, with captions.": "Une courte visite des exercices. La vidéo est muette et sous-titrée.",
-  "Calmtide for TV": "Calmtide pour la TV"
+  "Calmtide for TV": "Calmtide pour la TV",
+  "What is it like right now?": "Comment vous sentez-vous, là, maintenant ?",
+  "My body is racing": "Mon corps s'emballe",
+  "Two breaths in, one long breath out.": "Deux inspirations, une longue expiration.",
+  "My thoughts will not stop": "Mes pensées ne s'arrêtent pas",
+  "Slow taps, one side and then the other.": "Des tapotements lents, d'un côté puis de l'autre.",
+  "Everything is too much": "Tout est trop",
+  "Come back to the room through your senses.": "Revenez dans la pièce grâce à vos sens.",
+  "I cannot sleep": "Je n'arrive pas à dormir",
+  "Once more?": "Encore une fois ?",
+  "Tap and take three slow breaths": "Touchez et prenez trois respirations lentes",
+  "Three slow breaths. That is a good start.": "Trois respirations lentes. C'est un bon début.",
+  "Keep the water still": "Arrêter l'eau",
+  "Move the water": "Faire bouger l'eau"
 }
