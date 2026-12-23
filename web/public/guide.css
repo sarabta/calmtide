@@ -7,6 +7,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 'Se
 a { color: var(--accent); text-underline-offset: 3px; }
 .top .narrow { display: none; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1000px; margin: 0 auto; padding: 16px 22px; }
+.top-actions { display: flex; align-items: center; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
 .mark { width: 28px; height: 28px; flex: none; color: var(--text); }
 .mark .moon { fill: var(--accent); }
@@ -57,8 +58,15 @@ footer { max-width: 760px; margin: 0 auto; padding: 24px 22px 48px; border-top: 
   .top .narrow { display: inline; }
   main, footer { padding-left: 18px; padding-right: 18px; }
 }
+@media (max-width: 400px) {
+  .top { padding: 14px 12px; gap: 4px; }
+  .top-actions { gap: 2px; }
+  .top .btn { padding: 9px 11px; }
+  .brand { gap: 6px; font-size: 16px; }
+  .langs { font-size: 14.5px; }
+  .langs summary { padding: 7px 5px; }
+}
 
-.top-actions { display: flex; align-items: center; gap: 16px; }
 .theme { display: inline-flex; padding: 7px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; }
 .theme[hidden] { display: none; }
 .theme:hover { color: var(--text); background: var(--surface); }
