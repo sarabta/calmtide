@@ -1,5 +1,6 @@
 import { GUIDES } from '../../web/guide-list';
 import { BreatheHero } from '../components/BreatheHero';
+import { ContactAddress } from '../components/ContactAddress';
 import { Glyph, type GlyphName } from '../components/Glyph';
 import { Icon } from '../components/Icon';
 import { LangSwitch } from '../components/LangSwitch';
@@ -9,7 +10,6 @@ import { Scene } from '../components/Scene';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Rich } from '../components/Rich';
 import { bridge } from '../lib/bridge';
-import { CONTACT_EMAIL } from '../lib/contact';
 import { getLang, guideNames, t } from '../lib/i18n';
 
 const SOURCE = 'https://github.com/sarabta/calmtide';
@@ -117,6 +117,12 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
             </li>
             <li>
               <Icon name="check" size={16} /> {t('Works offline, on phone or computer')}
+            </li>
+            <li>
+              <Icon name="mail" size={16} />
+              <span>
+                {t('Questions about Calmtide?')} <ContactAddress />
+              </span>
             </li>
           </ul>
         </div>
@@ -285,13 +291,7 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
         <div>
           <p>
             {t('Questions, corrections or ideas about Calmtide? Write to us:')}{' '}
-            {bridge.isDesktop ? (
-              <span className="mono selectable">{CONTACT_EMAIL}</span>
-            ) : (
-              <a className="link" href={`mailto:${CONTACT_EMAIL}`}>
-                <bdi>{CONTACT_EMAIL}</bdi>
-              </a>
-            )}
+            <ContactAddress />
           </p>
           <p>
             {t(

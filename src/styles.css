@@ -1917,15 +1917,18 @@ a.btn.primary {
   margin-top: auto;
   padding: 0 2px;
 }
-.sidebar-tools + .sidebar-foot {
-  margin-top: 0;
+.sidebar-tools ~ .sidebar-foot {
+  margin: 0;
+  padding-block: 5px;
+}
+.home-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 @media (max-width: 860px) {
   .sidebar-tools {
     display: none;
-  }
-  .sidebar-tools + .sidebar-foot {
-    margin-top: 6px;
   }
 }
 

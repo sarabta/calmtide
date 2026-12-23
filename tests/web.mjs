@@ -345,8 +345,12 @@ try {
   });
   assert.equal(overlaps, 0, 'front page sections overlap on a phone');
   await shot(m, 'web-phone-front');
+  // The contact address is on the front page and, for people who have been here before, on Home.
+  const address = m.locator('a[href="mailto:hello@calmtide.org"]:visible');
+  await m.locator('.about-facts').locator(address).waitFor();
   await onboard(m);
   await m.getByRole('button', { name: 'Menu' }).waitFor();
+  await m.locator('.home-contact').locator(address).waitFor();
   // Language and day/night sit in the top bar, without opening the menu.
   const bar = m.locator('.topbar');
   assert.equal(await bar.getByRole('button', { name: 'Switch to day view' }).isVisible(), true);

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Go } from '../App';
+import { ContactAddress } from '../components/ContactAddress';
 import { Glyph, type GlyphName } from '../components/Glyph';
 import { Icon } from '../components/Icon';
 import { Scene } from '../components/Scene';
@@ -136,6 +137,13 @@ export function Home({ go }: { go: Go }) {
           </div>
         </section>
       )}
+
+      <p className="hint home-contact">
+        <Icon name="mail" size={16} />
+        <span>
+          {t('Questions about Calmtide?')} <ContactAddress />
+        </span>
+      </p>
     </div>
   );
 }
