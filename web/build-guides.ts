@@ -36,6 +36,9 @@ const TOOLS: Record<string, ToolSpec> = {
   'how-to-fall-asleep': { kind: 'breath', pattern: '478' },
   'stress-relief': { kind: 'breath', pattern: 'sigh' },
   'social-anxiety': { kind: 'breath', pattern: 'box' },
+  nightmares: { kind: 'breath', pattern: 'long-exhale' },
+  'racing-heart-anxiety': { kind: 'breath', pattern: 'coherent' },
+  'fear-of-death': { kind: 'breath', pattern: 'long-exhale' },
   'bilateral-stimulation': { kind: 'bls', mode: 'dot' },
   'emdr-light-bar': { kind: 'bls', mode: 'dot' },
   'free-online-emdr-tool': { kind: 'bls', mode: 'dot' },
@@ -60,9 +63,11 @@ const LOOKS: Record<string, GlyphName> = {
   '4-7-8-breathing': 'night',
   'anxiety-at-night': 'night',
   'how-to-fall-asleep': 'night',
+  nightmares: 'night',
   'how-to-stop-overthinking': 'checkin',
   'test-anxiety': 'checkin',
   'social-anxiety': 'checkin',
+  'fear-of-death': 'checkin',
   'how-it-works': 'checkin',
 };
 const lookOf = (slug: string): GlyphName => LOOKS[slug] ?? 'place';
