@@ -26,6 +26,8 @@ main { max-width: 760px; margin: 0 auto; padding: 18px 22px 40px; }
 h1 { margin: 0 0 16px; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; }
 h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
 .lead { font-size: 20px; line-height: 1.55; color: var(--muted); margin: 0 0 22px; }
+.updated { font-size: 14.5px; margin: -6px 0 14px; }
+article .updated { color: var(--muted); }
 .note { font-size: 14.5px; color: var(--muted); margin-top: -4px; }
 section { margin-top: 44px; padding-top: 30px; border-top: 1px solid var(--line); }
 p { margin: 0 0 14px; }
@@ -45,6 +47,7 @@ li { margin-bottom: 8px; }
 .guides a { display: block; font-weight: 650; }
 .guides span { display: block; font-size: 14.5px; color: var(--muted); }
 .sources li { font-size: 14px; color: var(--muted); }
+.sources a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
 footer { max-width: 760px; margin: 0 auto; padding: 24px 22px 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 600px) {
