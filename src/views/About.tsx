@@ -96,7 +96,7 @@ export function About({ onStart }: { onStart?: () => void }) {
               <Icon name="check" size={16} /> {t('Free, with no sign-up')}
             </li>
             <li>
-              <Icon name="lock" size={16} /> {t('Private: nothing leaves {place}', { place: t(bridge.place) })}
+              <Icon name="lock" size={16} /> {t('Private: nothing you enter leaves {place}', { place: t(bridge.place) })}
             </li>
             <li>
               <Icon name="check" size={16} /> {t('Works offline, on phone or computer')}

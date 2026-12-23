@@ -276,7 +276,7 @@ export const GUIDE_PAGES_ES_3: Record<string, GuidePage> = {
     ],
     faq: [
       { q: "¿Es gratis para clínicas y servicios?", a: "Sí. Es gratis para todo el mundo, sin licencia, sin registro y sin límite de uso. Puedes enlazarla, imprimir la hoja y usarla en las sesiones." },
-      { q: "¿Puedo ver las valoraciones de mis pacientes?", a: "No. Nada sale de su dispositivo. Pueden mostrarte la pantalla de Progreso o exportar un archivo si así lo deciden." },
+      { q: "¿Puedo ver las valoraciones de mis pacientes?", a: "No. Nada de lo que introducen sale de su dispositivo. Pueden mostrarte la pantalla de Progreso o exportar un archivo si así lo deciden." },
       { q: "¿Funciona para sesiones a distancia?", a: "Sí. El paciente la abre en su propio navegador. El audio izquierda-derecha necesita auriculares." },
     ],
     sources: ["shapiro", "jarero", "hornsveld", "fincham"],
