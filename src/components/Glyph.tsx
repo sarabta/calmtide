@@ -23,7 +23,7 @@ export function Glyph({ name }: { name: GlyphName }) {
         <>
           <path className="line" d="M8 54H88" />
           {[5, 4, 3, 2, 1].map((n, i) => (
-            <rect key={n} className="step" x={14 + i * 14.5} y={50 - n * 8} width="10" height={n * 8} rx="4" style={{ animationDelay: `${i * 0.9}s` }} />
+            <rect key={n} className="step" x={14 + i * 14.5} y={50 - n * 8} width="10" height={n * 8} rx="4" />
           ))}
         </>
       )}

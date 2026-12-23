@@ -9,7 +9,8 @@ const Wave = ({ n }: { n: number }) => (
   </svg>
 );
 
-/** x and y in percent, size in pixels. Fixed, so the sky is the same on every visit. */
+/** x and y in percent, size in pixels. Fixed, so the sky is the same on every visit.
+ * Drawn without inline styles, because the guide pages use this picture too and their content policy forbids them. */
 const STARS: [number, number, number][] = [
   [4, 12, 2], [9, 38, 1.5], [14, 7, 2.5], [21, 22, 1.5], [27, 9, 2], [33, 31, 1.5], [38, 6, 2], [44, 18, 2.5], [49, 40, 1.5],
   [53, 8, 2], [58, 26, 1.5], [63, 12, 2.5], [68, 45, 1.5], [72, 6, 2], [79, 14, 1.5], [84, 7, 2.5], [88, 30, 2], [93, 17, 1.5], [97, 42, 2],
@@ -22,11 +23,11 @@ const STARS: [number, number, number][] = [
 export function Scene({ tide, boat = false }: { tide?: Ref<HTMLDivElement>; boat?: boolean }) {
   return (
     <div className="scene" aria-hidden="true">
-      <div className="scene-stars">
-        {STARS.map(([x, y, size], i) => (
-          <i key={x} style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, animationDelay: `${-(i % 7) * 1.3}s` }} />
+      <svg className="scene-stars">
+        {STARS.map(([x, y, size]) => (
+          <circle key={x} cx={`${x}%`} cy={`${y}%`} r={size / 2} />
         ))}
-      </div>
+      </svg>
       <div className="scene-cloud one" />
       <div className="scene-cloud two" />
       <div className="scene-tide" ref={tide}>

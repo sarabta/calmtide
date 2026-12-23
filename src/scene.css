@@ -64,10 +64,13 @@
 [dir='rtl'] .scene {
   --glow-x: 24%;
 }
-.scene-stars i {
+.scene-stars {
   position: absolute;
-  border-radius: 50%;
-  background: #fff;
+  width: 100%;
+  height: 100%;
+}
+.scene-stars circle {
+  fill: #fff;
   opacity: 0.75;
   animation: twinkle 7s ease-in-out infinite;
 }
@@ -100,6 +103,12 @@
   left: 84%;
   scale: 0.7;
   animation-duration: 85s;
+}
+.scene-stars circle:nth-child(3n) {
+  animation-delay: -2.3s;
+}
+.scene-stars circle:nth-child(3n + 1) {
+  animation-delay: -4.7s;
 }
 [data-theme='light'] .scene-stars {
   display: none;
@@ -477,6 +486,18 @@ html[lang='ar'] .about-inside h2 {
 .glyph-ground .step {
   opacity: 0.9;
   animation: glyph-step 9s ease-in-out infinite;
+}
+.glyph-ground .step:nth-of-type(2) {
+  animation-delay: 0.9s;
+}
+.glyph-ground .step:nth-of-type(3) {
+  animation-delay: 1.8s;
+}
+.glyph-ground .step:nth-of-type(4) {
+  animation-delay: 2.7s;
+}
+.glyph-ground .step:nth-of-type(5) {
+  animation-delay: 3.6s;
 }
 .glyph-checkin .needle {
   transform-box: view-box;

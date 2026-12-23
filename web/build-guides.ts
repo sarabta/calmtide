@@ -1,7 +1,11 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { buildSync } from 'esbuild';
 import path from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Glyph, type GlyphName } from '../src/components/Glyph';
+import { Scene } from '../src/components/Scene';
 import type { GuideMeta } from './guide-list';
 import type { GuidePage } from './guides';
 import { ALL_SOURCES, SITE_LANGS, type SiteLang } from './langs';
@@ -39,6 +43,31 @@ const TOOLS: Record<string, ToolSpec> = {
   'emdr-tapping': { kind: 'bls', mode: 'tap' },
 };
 
+/** The colour and small moving picture of each guide, shared with the app's exercise cards. Anything not listed is a 'place'. */
+const LOOKS: Record<string, GlyphName> = {
+  ...Object.fromEntries(Object.entries(TOOLS).map(([slug, tool]) => [slug, tool.kind === 'breath' ? 'breath' : 'sway'] as const)),
+  'what-is-emdr': 'pair',
+  'emdr-for-anxiety': 'pair',
+  'self-emdr-at-home': 'sway',
+  'find-emdr-therapist': 'pair',
+  'for-therapists': 'pair',
+  'ptsd-and-emdr': 'pair',
+  '5-4-3-2-1-grounding': 'ground',
+  'grounding-techniques': 'ground',
+  'panic-attack-grounding': 'ground',
+  'panic-attack-symptoms': 'ground',
+  '4-7-8-breathing': 'night',
+  'anxiety-at-night': 'night',
+  'how-to-fall-asleep': 'night',
+  'how-to-stop-overthinking': 'checkin',
+  'test-anxiety': 'checkin',
+  'social-anxiety': 'checkin',
+  'how-it-works': 'checkin',
+};
+const lookOf = (slug: string): GlyphName => LOOKS[slug] ?? 'place';
+const glyph = (slug: string): string => renderToStaticMarkup(createElement(Glyph, { name: lookOf(slug) }));
+const SCENE = renderToStaticMarkup(createElement(Scene));
+
 /** The wording a page's tool needs, in the page's language. Breathing phases reuse the app's own translations. */
 function toolText(L: SiteLang, spec: ToolSpec): Record<string, string> {
   const text: Record<string, string> = { ...L.tool };
@@ -69,7 +98,14 @@ const MARK = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path c
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScript: string): string {
+/** A string of the app's interface in the page's language. */
+function words(L: SiteLang, text: string): string {
+  const out = L.ui ? L.ui[text] : text;
+  if (!out) throw new Error(`No ${L.name} for "${text}"`);
+  return out;
+}
+
+function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScript: string, styles: string): string {
   const t = L.text;
   const lang = L.code;
   const en = lang === 'en';
@@ -143,7 +179,7 @@ ${alternates}
     <link rel="icon" href="${root}icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="${root}icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="${root}icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="${root}guide.css" />
+    <link rel="stylesheet" href="${root}${styles}" />
     <script src="${root}theme.js"></script>
     <script src="${root}analytics.js" defer></script>${tool ? `\n    <script src="${root}${toolScript}" defer></script>` : ''}
     <meta property="og:type" content="article" />
@@ -155,7 +191,7 @@ ${alternates}
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
   </head>
-  <body>
+  <body class="tone-${lookOf(meta.slug)}">
     <header class="top">
       <a class="brand" href="${home}">${MARK}Calmtide</a>
       <span class="top-actions">
@@ -168,12 +204,19 @@ ${alternates}
       </span>
     </header>
     <main>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">Calmtide</a> <span aria-hidden="true">/</span> ${esc(meta.title)}</nav>
       <article>
-        <p class="eyebrow">${t.eyebrow}</p>
-        <h1>${esc(g.h1)}</h1>
-        <p class="updated">${t.updated} <time datetime="${dates.updated}">${day}</time></p>
-        <p class="lead">${esc(g.lead)}</p>
+        <header class="hero">
+          ${SCENE}
+          <div class="hero-text">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">Calmtide</a> <span aria-hidden="true">/</span> ${esc(meta.title)}</nav>
+            ${glyph(meta.slug)}
+            <p class="eyebrow">${t.eyebrow}</p>
+            <h1>${esc(g.h1)}</h1>
+            <p class="updated">${t.updated} <time datetime="${dates.updated}">${day}</time></p>
+            <p class="lead">${esc(g.lead)}</p>
+          </div>
+          <button class="motion" type="button" data-motion-toggle hidden data-still="${esc(words(L, 'Keep the water still'))}" data-move="${esc(words(L, 'Move the water'))}"></button>
+        </header>
 ${
   tool
     ? `        <div class="tool" data-tool='${JSON.stringify(tool)}' hidden></div>
@@ -203,7 +246,7 @@ ${g.faq.map((f) => `            <div><dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd></d
         <section>
           <h2>${t.more}</h2>
           <ul class="guides">
-${others.map((o) => `            <li><a href="../${o.slug}/">${esc(o.title)}</a><span>${esc(o.blurb)}</span></li>`).join('\n')}
+${others.map((o) => `            <li class="tone-${lookOf(o.slug)}"><a href="../${o.slug}/">${glyph(o.slug)}${esc(o.title)}</a><span>${esc(o.blurb)}</span></li>`).join('\n')}
           </ul>
         </section>
         <section class="sources">
@@ -229,6 +272,11 @@ export function buildGuides(outDir: string, site: string): void {
   const code = built.outputFiles[0]!.text;
   const toolScript = `tool-${createHash('sha256').update(code).digest('hex').slice(0, 10)}.js`;
   writeFileSync(path.join(outDir, toolScript), code);
+  // The guides share the app's scene and small pictures. Named after its contents for the same reason: a page is always
+  // fetched fresh, while a browser that has been here before would go on using the stored style sheet of the last release.
+  const css = readFileSync('src/scene.css', 'utf8') + readFileSync('web/guide.css', 'utf8');
+  const styles = `guide-${createHash('sha256').update(css).digest('hex').slice(0, 10)}.css`;
+  writeFileSync(path.join(outDir, styles), css);
   // Only pages with a known date say when they changed; a date that moves on every release is one search engines learn to ignore.
   const changed = new Map<string, string>();
   const urls = [site, ...SITE_LANGS.slice(1).map((L) => `${site}?lang=${L.code}`)];
@@ -251,7 +299,7 @@ export function buildGuides(outDir: string, site: string): void {
       if (!PAGE_DATES[id]) throw new Error(`Guide "${id}" has no date; run: npm run dates`);
       const dir = path.join(outDir, L.prefix, meta.slug);
       mkdirSync(dir, { recursive: true });
-      writeFileSync(path.join(dir, 'index.html'), page(site, L, meta, g, toolScript));
+      writeFileSync(path.join(dir, 'index.html'), page(site, L, meta, g, toolScript, styles));
       urls.push(`${site}${L.prefix}${meta.slug}/`);
       changed.set(`${site}${L.prefix}${meta.slug}/`, PAGE_DATES[id]!.updated);
       if (meta.slug === VIDEO_SLUG) {

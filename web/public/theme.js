@@ -34,6 +34,25 @@
     }
   }
 
+  // Moving scenery: the same choice as in the app (src/lib/motion.ts).
+  var MOTION = 'calmtide-motion';
+  var still = false;
+  try {
+    still = localStorage.getItem(MOTION) === 'off';
+  } catch (e) {}
+  function applyMotion() {
+    root.setAttribute('data-motion', still ? 'off' : 'on');
+    // A device that asks for less motion already gets a still page, so there is nothing to switch.
+    var needed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var buttons = document.querySelectorAll('[data-motion-toggle]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].hidden = !needed;
+      buttons[i].textContent = buttons[i].getAttribute(still ? 'data-move' : 'data-still');
+    }
+  }
+
+  applyMotion();
+  document.addEventListener('DOMContentLoaded', applyMotion);
   apply();
   document.addEventListener('DOMContentLoaded', apply);
   // Coming back with the Back button, after changing the view in the app.
@@ -81,6 +100,14 @@
   document.addEventListener('click', function (event) {
     var shareButton = event.target.closest ? event.target.closest('[data-share]') : null;
     if (shareButton) return share(shareButton);
+    if (event.target.closest && event.target.closest('[data-motion-toggle]')) {
+      still = !still;
+      try {
+        if (still) localStorage.setItem(MOTION, 'off');
+        else localStorage.removeItem(MOTION);
+      } catch (e) {}
+      return applyMotion();
+    }
     var button = event.target.closest ? event.target.closest('[data-theme-toggle]') : null;
     if (!button) return;
     var next = shown() === 'light' ? 'dark' : 'light';

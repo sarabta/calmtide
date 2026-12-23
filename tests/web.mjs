@@ -627,6 +627,21 @@ try {
   await f.getByRole('heading', { name: '5-4-3-2-1 grounding', level: 1 }).waitFor();
   await front.close();
 
+  // The guides share the scene, and the choice to keep it still. Their policy allows no inline styles.
+  const guideFront = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+  const gf = await guideFront.newPage();
+  const guideBlocked = [];
+  gf.on('console', (m) => /Content Security Policy/i.test(m.text()) && guideBlocked.push(m.text()));
+  const guideMoving = () => gf.evaluate(() => document.getAnimations().filter((x) => x.playState === 'running').length);
+  await gf.goto(`${base}es/grounding-techniques/`);
+  assert.ok((await guideMoving()) > 0);
+  await gf.getByRole('button', { name: 'Detener el agua' }).click();
+  assert.equal(await guideMoving(), 0);
+  await gf.goto(base);
+  await gf.getByRole('button', { name: 'Move the water' }).waitFor();
+  assert.deepEqual(guideBlocked, []);
+  await guideFront.close();
+
   const calm = await browser.newContext({ ...devices['iPhone 13'], reducedMotion: 'reduce' });
   const c = await calm.newPage();
   await c.goto(base);
