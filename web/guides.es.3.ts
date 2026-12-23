@@ -3,7 +3,7 @@ import type { GuidePage } from './guides';
 /** Spanish guide pages, part 3 of 3: the last eight guides, in the order of GUIDES. */
 export const GUIDE_PAGES_ES_3: Record<string, GuidePage> = {
   "breathing-exercises-for-anxiety": {
-    metaTitle: "5 ejercicios de respiración para la ansiedad, con temporizador",
+    metaTitle: "Respiraciones para la ansiedad: 5 ejercicios con temporizador",
     description: "Cinco ejercicios de respiración lenta para la ansiedad y el estrés: cómo hacer cada uno, cuál elegir y un temporizador gratuito que te marca el ritmo.",
     h1: "Ejercicios de respiración para la ansiedad",
     lead: "La respiración lenta es uno de los pocos métodos para calmarte que puedes usar en cualquier lugar, en un minuto y sin que nadie lo note. Aquí tienes cinco ejercicios, cómo se hace cada uno y cómo elegir entre ellos.",
@@ -176,7 +176,7 @@ export const GUIDE_PAGES_ES_3: Record<string, GuidePage> = {
     sources: ["vonderembse", "jamieson", "balban"],
   },
   "progressive-muscle-relaxation": {
-    metaTitle: "Relajación muscular progresiva de Jacobson: guion paso a paso",
+    metaTitle: "Relajación progresiva de Jacobson: guion paso a paso, gratis",
     description: "Cómo hacer la relajación muscular progresiva: guion completo de manos a pies, una versión corta de cinco minutos y consejos para la ansiedad y el sueño.",
     h1: "Relajación muscular progresiva: paso a paso",
     lead: "La relajación muscular progresiva es sencilla: tensas un grupo de músculos, sueltas, notas la diferencia y pasas al siguiente. La desarrolló el médico Edmund Jacobson, y le enseña a tu cuerpo cómo se siente estar relajado.",

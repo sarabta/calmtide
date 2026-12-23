@@ -136,7 +136,7 @@ try {
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   assert.ok(locs.includes('https://calmtide.org/tv/'), 'the TV version should be in the sitemap');
   const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u) && !u.endsWith('/tv/')).map((u) => u.split('/').at(-2));
-  assert.equal(slugs.length, 29, `expected 29 English guides in the sitemap, found ${slugs.length}`);
+  assert.equal(slugs.length, 35, `expected 35 English guides in the sitemap, found ${slugs.length}`);
   const OTHER = ['ar', 'es', 'fr'];
   for (const code of OTHER) {
     const theirs = locs.filter((u) => new RegExp(`calmtide\\.org/${code}/[a-z0-9-]+/$`).test(u)).map((u) => u.split('/').at(-2));

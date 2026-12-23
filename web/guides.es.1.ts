@@ -227,7 +227,7 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
   },
 
   'emdr-for-anxiety': {
-    metaTitle: 'EMDR para la ansiedad: qué dice la investigación',
+    metaTitle: 'Terapia EMDR para la ansiedad: qué dice la investigación',
     description:
       '¿El EMDR ayuda con la ansiedad? Qué muestran los ensayos clínicos sobre ansiedad, pánico y fobias, dónde escasea la evidencia y ejercicios calmantes gratis.',
     h1: 'EMDR para la ansiedad: qué dice la investigación',
@@ -406,7 +406,7 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
   },
 
   'box-breathing': {
-    metaTitle: 'Respiración cuadrada (box breathing): cómo hacerla, guía gratis',
+    metaTitle: 'Box breathing en español: respiración cuadrada, guía gratis',
     description:
       'La respiración cuadrada son cuatro tiempos iguales: inhalar, retener, exhalar, retener. Aprende los pasos, qué dice la investigación y sigue una guía gratis.',
     h1: 'Respiración cuadrada: cómo hacerla',

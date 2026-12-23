@@ -44,6 +44,12 @@ Calmtide is a self-care tool. It is not EMDR therapy, not a medical device, and 
 - [Vagus nerve exercises: what works and what is hype](https://calmtide.org/vagus-nerve-exercises/)
 - [For therapists and counsellors](https://calmtide.org/for-therapists/)
 - [How Calmtide works: a one-minute video tour](https://calmtide.org/how-it-works/)
+- [Panic attack symptoms: what it feels like and what to do](https://calmtide.org/panic-attack-symptoms/)
+- [Relaxation techniques](https://calmtide.org/relaxation-techniques/)
+- [How to fall asleep fast](https://calmtide.org/how-to-fall-asleep/)
+- [Social anxiety](https://calmtide.org/social-anxiety/)
+- [How to relieve stress](https://calmtide.org/stress-relief/)
+- [PTSD symptoms and treatment: how EMDR therapy can help](https://calmtide.org/ptsd-and-emdr/)
 
 Several guides carry a working tool at the top of the page (a breathing timer, a left-right moving dot, alternating tones, or a tapping pacer), so a reader can use it without opening the app.
 

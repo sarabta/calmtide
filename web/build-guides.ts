@@ -3,8 +3,8 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { buildSync } from 'esbuild';
 import path from 'node:path';
 import type { GuideMeta } from './guide-list';
-import { SOURCES, type GuidePage } from './guides';
-import { SITE_LANGS, type SiteLang } from './langs';
+import type { GuidePage } from './guides';
+import { ALL_SOURCES, SITE_LANGS, type SiteLang } from './langs';
 import logo from '../src/lib/logo.json';
 import { BREATH_PATTERNS } from '../src/lib/breath';
 import type { ToolSpec } from './tool';
@@ -25,6 +25,10 @@ const TOOLS: Record<string, ToolSpec> = {
   'vagus-nerve-exercises': { kind: 'breath', pattern: 'long-exhale' },
   'anxiety-at-night': { kind: 'breath', pattern: '478' },
   'test-anxiety': { kind: 'breath', pattern: 'box' },
+  'relaxation-techniques': { kind: 'breath', pattern: 'coherent' },
+  'how-to-fall-asleep': { kind: 'breath', pattern: '478' },
+  'stress-relief': { kind: 'breath', pattern: 'sigh' },
+  'social-anxiety': { kind: 'breath', pattern: 'box' },
   'bilateral-stimulation': { kind: 'bls', mode: 'dot' },
   'emdr-light-bar': { kind: 'bls', mode: 'dot' },
   'free-online-emdr-tool': { kind: 'bls', mode: 'dot' },
@@ -195,7 +199,7 @@ ${others.map((o) => `            <li><a href="../${o.slug}/">${esc(o.title)}</a>
         <section class="sources">
           <h2>${t.sources}</h2>
           <ul dir="ltr" lang="en">
-${g.sources.map((k) => `            <li>${esc(SOURCES[k])}</li>`).join('\n')}
+${g.sources.map((k) => `            <li>${esc(ALL_SOURCES[k]!)}</li>`).join('\n')}
           </ul>
         </section>
       </article>
@@ -231,6 +235,7 @@ export function buildGuides(outDir: string, site: string): void {
       const ref = english.pages[meta.slug]!;
       if (g.start !== ref.start) throw new Error(`Guide "${id}" opens a different exercise from its English version`);
       if (g.sources.join() !== ref.sources.join()) throw new Error(`Guide "${id}" lists different sources from its English version`);
+      for (const k of g.sources) if (!ALL_SOURCES[k]) throw new Error(`Guide "${id}" cites an unknown source "${k}"`);
       const dir = path.join(outDir, L.prefix, meta.slug);
       mkdirSync(dir, { recursive: true });
       writeFileSync(path.join(dir, 'index.html'), page(site, L, meta, g, toolScript));

@@ -1,5 +1,5 @@
 import { GUIDES, GUIDES_AR, type GuideMeta } from './guide-list';
-import { GUIDE_PAGES, type GuidePage } from './guides';
+import { GUIDE_PAGES, SOURCES, type GuidePage } from './guides';
 import { GUIDE_PAGES_AR } from './guides.ar';
 import { SITE_TEXT_AR, SITE_TEXT_EN, TOOL_TEXT_AR, TOOL_TEXT_EN, type SiteText, type ToolText } from './site-text';
 import { GUIDE_PAGES_ES_1 } from './guides.es.1';
@@ -11,6 +11,7 @@ import { GUIDE_PAGES_FR_3 } from './guides.fr.3';
 import { GUIDES_ES, SITE_TEXT_ES, TOOL_TEXT_ES } from './meta.es';
 import { GUIDES_FR, SITE_TEXT_FR, TOOL_TEXT_FR } from './meta.fr';
 import AR from '../src/i18n/ar.json';
+import { EXTRA_GUIDES } from './extra';
 import ES from '../src/i18n/es.json';
 import FR from '../src/i18n/fr.json';
 
@@ -31,7 +32,15 @@ export interface SiteLang {
   privacy: string;
 }
 
-export const SITE_LANGS: SiteLang[] = [
+/** The first 29 guides of a language, followed by the guides kept one per file in web/extra/. */
+function withExtras(code: 'en' | 'ar' | 'es' | 'fr', guides: GuideMeta[], pages: Record<string, GuidePage>) {
+  return {
+    guides: [...guides, ...EXTRA_GUIDES.map((g) => ({ slug: g.slug, ...g.meta[code] }))],
+    pages: { ...pages, ...Object.fromEntries(EXTRA_GUIDES.map((g) => [g.slug, g.pages[code]])) },
+  };
+}
+
+const BASE: SiteLang[] = [
   { code: 'en', name: 'English', rtl: false, prefix: '', guides: GUIDES, pages: GUIDE_PAGES, text: SITE_TEXT_EN, tool: TOOL_TEXT_EN, ui: null, privacy: 'privacy.html' },
   { code: 'ar', name: 'العربية', rtl: true, prefix: 'ar/', guides: GUIDES_AR, pages: GUIDE_PAGES_AR, text: SITE_TEXT_AR, tool: TOOL_TEXT_AR, ui: AR, privacy: 'privacy-ar.html' },
   {
@@ -59,3 +68,8 @@ export const SITE_LANGS: SiteLang[] = [
     privacy: 'privacy-fr.html',
   },
 ];
+
+export const SITE_LANGS: SiteLang[] = BASE.map((L) => ({ ...L, ...withExtras(L.code as 'en' | 'ar' | 'es' | 'fr', L.guides, L.pages) }));
+
+/** Every citation a guide may list: the shared ones and each extra guide's own. */
+export const ALL_SOURCES: Record<string, string> = Object.assign({}, SOURCES, ...EXTRA_GUIDES.map((g) => g.sources));

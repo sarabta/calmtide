@@ -16,10 +16,11 @@ export interface GuidePage {
   startLabel: string;
   sections: { h: string; html: string }[];
   faq: { q: string; a: string }[];
-  sources: (keyof typeof SOURCES)[];
+  /** keys of SOURCES (or of an extra guide's own sources) */
+  sources: string[];
 }
 
-export const SOURCES = {
+export const SOURCES: Record<string, string> = {
   yunitri:
     'Yunitri N. et al. (2020). The effectiveness of EMDR toward anxiety disorder: a meta-analysis of randomized controlled trials. Journal of Psychiatric Research, 123.',
   umbrella:
@@ -45,9 +46,12 @@ export const SOURCES = {
   toussaint: "Toussaint L. et al. (2021). Effectiveness of progressive muscle relaxation, deep breathing, and guided imagery in promoting psychological and physiological states of relaxation. Evidence-Based Complementary and Alternative Medicine, 2021.",
   borkovec: "Borkovec T. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3).",
   jamieson: "Jamieson J. et al. (2010). Turning the knot in your stomach into bows: reappraising arousal improves performance on the GRE. Journal of Experimental Social Psychology, 46(1).",
+  apa: "American Psychiatric Association (2013). Diagnostic and Statistical Manual of Mental Disorders (5th ed.). American Psychiatric Publishing.",
+  niceSocial: "National Institute for Health and Care Excellence (2013). Social anxiety disorder: recognition, assessment and treatment. Clinical guideline CG159.",
+  whoStress: "World Health Organization (2020). Doing What Matters in Times of Stress: an illustrated guide. Geneva: WHO.",
   bootzin: "Bootzin R. (1972). Stimulus control treatment for insomnia. Proceedings of the American Psychological Association, 7.",
   harvey: "Harvey A. (2002). A cognitive model of insomnia. Behaviour Research and Therapy, 40(8).",
-} as const;
+};
 
 const STOP_RULE =
   '<p><strong>One rule:</strong> pair the stimulation only with something calm or neutral. If anything upsetting comes up, stop, open your eyes and look around the room. Working through distressing memories belongs with a trained therapist.</p>';
@@ -402,7 +406,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   },
 
   'self-emdr-at-home': {
-    metaTitle: 'Can you do EMDR on yourself at home? An honest answer',
+    metaTitle: 'Can you do EMDR on yourself? Self-EMDR at home, honestly',
     description:
       'Self-administered EMDR is barely researched and not advised for trauma. Learn what is safe to do at home, what is not, and try the calming exercises free.',
     h1: 'Can you do EMDR on yourself?',
@@ -500,7 +504,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   '5-4-3-2-1-grounding': {
     metaTitle: '5-4-3-2-1 grounding technique: steps and a free guide',
     description:
-      'The 5-4-3-2-1 technique uses your five senses to bring you back to the present when anxiety or panic rises. Clear steps and a free guided version.',
+      '5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste: the grounding technique for anxiety and panic, guided free.',
     h1: 'The 5-4-3-2-1 grounding technique',
     lead: 'When anxiety pulls you into your head, your senses can bring you back to the room. The 5-4-3-2-1 technique gives you a simple order to follow.',
     start: 'grounding',
@@ -743,7 +747,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   'panic-attack-grounding': {
     metaTitle: 'How to stop a panic attack: what to do right now',
     description:
-      'In a panic attack, slow your out-breath and bring your attention back to the room. Simple steps that help, when to get medical help, and a free guided exercise.',
+      'How to calm down during a panic attack: slow your out-breath, name 5 things you can see, and come back to the room. When to get help, plus a free guide.',
     h1: 'Panic attack: what to do right now',
     lead: 'A panic attack is a sudden wave of intense fear with strong physical symptoms. It is frightening and it passes. These steps can help you ride it out.',
     start: 'grounding',
@@ -883,9 +887,9 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   },
 
   'calming-exercises-for-anxiety': {
-    metaTitle: 'How to calm anxiety: 9 calming exercises to do now',
+    metaTitle: 'Anxiety exercises: 9 calming techniques to do right now',
     description:
-      'Nine calming exercises for anxiety and stress, from slow breathing to grounding and the butterfly hug, with what each is best for. All free and guided.',
+      'Nine anxiety exercises and calming techniques, from slow breathing to grounding and the butterfly hug, with what each is best for. All free and guided.',
     h1: 'Calming exercises for anxiety',
     lead: 'When anxiety or stress builds, a few minutes of the right exercise can bring it down. Here are nine, with what each is best for. All of them are free and guided in Calmtide.',
     start: 'breath-sigh',
@@ -1078,8 +1082,8 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
     sources: ["borkovec", "shapiro"],
   },
   "anxiety-at-night": {
-    metaTitle: "Anxiety at night: how to calm racing thoughts and sleep",
-    description: "Why anxiety gets worse at night, what to do in bed when your thoughts race, and evening habits that make the next night easier. With a free breathing timer.",
+    metaTitle: "How to stop racing thoughts at night and calm anxiety",
+    description: "Racing thoughts at night, or an anxiety attack in bed? What to do right now to calm your mind, why it happens, and a free 4-7-8 breathing timer.",
     h1: "Anxiety at night: how to calm racing thoughts",
     lead: "Night is when anxiety is loudest: the day is over, the room is quiet, and nothing is left to distract you. Here is what to do right now, and what to change in the evening.",
     start: "breath-478",
@@ -1111,8 +1115,8 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
     sources: ["harvey", "bootzin", "borkovec", "fincham"],
   },
   "test-anxiety": {
-    metaTitle: "Test anxiety: how to calm exam nerves before and during",
-    description: "What test anxiety is, how to calm it the night before, in the minutes before the exam, and when your mind goes blank. With a free breathing timer.",
+    metaTitle: "How to calm nerves before an exam: test anxiety tips",
+    description: "How to stay calm before an exam and during it: steps for the night before, the minutes before, and when your mind goes blank. With a free breathing timer.",
     h1: "Test anxiety: how to calm exam nerves",
     lead: "Some nerves before an exam are normal and even useful. Test anxiety is when the worry gets strong enough to block what you know. These steps cover the night before, the minutes before, and the exam itself.",
     start: "breath-box",

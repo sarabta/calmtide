@@ -224,7 +224,7 @@ export const GUIDE_PAGES_FR_1: Record<string, GuidePage> = {
   },
 
   'emdr-for-anxiety': {
-    metaTitle: "EMDR et anxiété : ce que dit la recherche",
+    metaTitle: "EMDR, anxiété généralisée et angoisse : ce que dit la recherche",
     description:
       "L'EMDR aide-t-elle contre l'anxiété ? Ce que montrent les essais pour l'anxiété, la panique et les phobies, leurs limites, et des exercices apaisants gratuits.",
     h1: "EMDR et anxiété : ce que dit la recherche",

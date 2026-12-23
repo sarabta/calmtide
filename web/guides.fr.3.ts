@@ -81,7 +81,7 @@ export const GUIDE_PAGES_FR_3: Record<string, GuidePage> = {
     sources: ["najavits", "shapiro"],
   },
   "how-to-stop-overthinking": {
-    metaTitle: "Comment arrêter de trop penser : 6 choses qui aident",
+    metaTitle: "Comment arrêter de penser : 6 choses qui aident vraiment",
     description: "Six moyens concrets d'arrêter de trop penser et de ruminer : temps d'inquiétude, écriture, exercice du contenant, et que faire quand cela arrive la nuit.",
     h1: "Comment arrêter de trop penser",
     lead: "Trop penser ressemble à de la résolution de problèmes, mais on tourne en rond sur la même piste sans arriver nulle part. Vous ne pouvez pas ordonner à une pensée de s'arrêter. Vous pouvez donner à votre esprit quelque chose de mieux à faire.",
