@@ -1067,6 +1067,22 @@ button.card:hover {
   align-items: center;
   gap: 14px;
 }
+.breath-guide {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.breath-guide .btn {
+  color: var(--muted);
+}
+.breath-guide .btn.on {
+  color: inherit;
+  border-color: var(--accent);
+}
+.breath-guide .btn.on .icon {
+  color: var(--accent);
+}
 .breath.compact .breath-ring {
   width: 190px;
   height: 190px;

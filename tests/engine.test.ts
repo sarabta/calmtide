@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BlsRunner, extremesReached, positionAt, setSeconds, sideOfExtreme, triangle, type BlsEvent } from '../src/lib/bls';
+import { EXERCISES } from '../src/content/exercises';
+import { GUIDE_SECONDS, guideFor } from '../src/lib/guided';
 import { BREATH_PATTERNS, breathStateAt, breathsPerMinute, cycleSeconds } from '../src/lib/breath';
 import type { BlsPlan } from '../src/lib/types';
 
@@ -116,6 +118,21 @@ describe('runner', () => {
     r.plan = { ...r.plan, speedHz: 1 };
     run(r, 3.05); // three more at 1 Hz
     expect(r.state).toBe('done');
+  });
+});
+
+describe('recorded guidance', () => {
+  it('covers box breathing as long as the exercise lasts, with a voice in English and Arabic', () => {
+    const step = EXERCISES.find((e) => e.id === 'breath-box')!.steps.find((s) => s.kind === 'breath')!;
+    if (step.kind !== 'breath') throw new Error('unreachable');
+    for (const lang of ['en', 'ar'] as const) expect(guideFor(step.pattern, step.seconds, lang)?.voice).toBeTruthy();
+    for (const lang of ['es', 'fr'] as const) {
+      expect(guideFor(step.pattern, step.seconds, lang)?.voice).toBeNull();
+      expect(guideFor(step.pattern, step.seconds, lang)?.music).toBeTruthy();
+    }
+    expect(GUIDE_SECONDS % cycleSeconds(BREATH_PATTERNS.box)).toBe(0);
+    expect(guideFor('478', 240, 'en')).toBeNull();
+    expect(guideFor('box', 60, 'en')).toBeNull();
   });
 });
 

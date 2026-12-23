@@ -52,6 +52,8 @@ export interface Settings {
   lang: Lang | null;
   theme: ThemeKind;
   look: BlsLook;
+  /** recorded voice and music in breathing exercises; null = follow the Sound switch */
+  guide: { voice: boolean | null; music: boolean | null };
   /** free-practice timing the person last used */
   freePlan: BlsPlan;
   /** clinician-session timing the person last used */
@@ -135,6 +137,7 @@ export function defaultData(): AppData {
       lang: null,
       theme: 'dark',
       look: { ...DEFAULT_LOOK },
+      guide: { voice: null, music: null },
       freePlan: { ...CALM_PLAN },
       clinicianPlan: { ...PROCESSING_PLAN },
       largeText: false,

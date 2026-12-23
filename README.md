@@ -117,7 +117,9 @@ is not already available on your machine.
 - `electron/main.ts`: window, hardening, encrypted storage (`safeStorage`), serialized atomic writes, display wake-lock.
 - `electron/preload.ts`: the whole bridge to the OS, eight functions.
 - `src/lib/bls.ts`: the stimulation engine. Pure functions and a small state machine, fully unit-tested.
-- `src/lib/audio.ts`: every sound is synthesised with Web Audio. There are no audio files.
+- `src/lib/audio.ts`: sounds synthesised with Web Audio.
+- `src/lib/guided.ts`: the recorded voice (English, Arabic) and music of box breathing, built by `scripts/guide-audio/make.py`. They stream
+  when switched on and are not stored for offline use; without a connection the exercise runs with its tones only.
 - `src/lib/breath.ts`: breathing patterns as data.
 - `src/content/exercises.ts`: every exercise script, as data. Edit or translate here.
 - `src/components/BlsStage.tsx`: the canvas, audio and haptics for one run of stimulation.
