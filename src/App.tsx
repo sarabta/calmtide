@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ContactAddress } from './components/ContactAddress';
 import { Icon } from './components/Icon';
 import { LangSwitch } from './components/LangSwitch';
 import { Logo } from './components/Logo';
@@ -136,6 +137,9 @@ export function App() {
           <LangSwitch />
           <ThemeToggle />
         </div>
+        <p className="sidebar-foot">
+          <Icon name="mail" size={14} /> <ContactAddress />
+        </p>
         <p className="sidebar-foot">
           <Icon name="lock" size={14} />{' '}{t('Free, private and offline')}
         </p>
