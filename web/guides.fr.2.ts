@@ -77,6 +77,12 @@ export const GUIDE_PAGES_FR_2: Record<string, GuidePage> = {
 </ol>
 <p>Terminez par trois respirations lentes, en laissant chaque expiration durer longtemps.</p>`,
       },
+      { h: "Un exemple, et quand l'utiliser", html: `<p>On l'appelle aussi technique 54321 ou exercice des cinq sens. Dans un bus, cela pourrait donner : « Je vois un manteau rouge, une fenêtre, un téléphone, une chaussure, un arbre. Je sens le siège, mon sac, ma manche, le sol. J'entends le moteur, une voix, une porte. Je sens une odeur de café et de pluie. J'ai un goût de menthe. »</p>
+<ul>
+<li><strong>Pendant la panique :</strong> commencez par une longue expiration, puis les cinq choses que vous voyez. Voir <a href="../panic-attack-grounding/">que faire pendant une crise de panique</a>.</li>
+<li><strong>Au lit :</strong> utilisez le toucher et l'ouïe plus que la vue. Voir <a href="../anxiety-at-night/">l'anxiété la nuit</a>.</li>
+<li><strong>Au travail ou en cours :</strong> faites-le en silence. Personne n'a besoin de le savoir.</li>
+</ul>` },
       {
         h: "Pourquoi cela aide",
         html: `<p>L'anxiété et la panique tirent l'attention vers ce qui pourrait arriver ensuite. Nommer ce qui se trouve devant vous donne à votre attention une autre tâche, dans le présent, où les choses sont en général plus gérables qu'elles n'en ont l'air. Le décompte apporte juste assez de structure pour avoir un fil à suivre quand il est difficile de réfléchir.</p>`,
@@ -230,6 +236,7 @@ export const GUIDE_PAGES_FR_2: Record<string, GuidePage> = {
       {
         h: "Pour les soucis et les difficultés de sommeil",
         html: `<ul>
+<li><strong><a href="../anxiety-at-night/">L'anxiété la nuit</a>.</strong> Que faire quand des pensées qui s'emballent vous empêchent de dormir.</li>
 <li><strong><a href="../container-exercise/">Le contenant</a>.</strong> Mettez vos soucis de côté jusqu'à un meilleur moment.</li>
 <li><strong><a href="../4-7-8-breathing/">La respiration 4-7-8</a>.</strong> Un rythme lent pour se détendre au coucher.</li>
 <li><strong><a href="../calm-place-exercise/">Le lieu calme</a>.</strong> Un lieu mental où revenir.</li>
@@ -269,7 +276,8 @@ export const GUIDE_PAGES_FR_2: Record<string, GuidePage> = {
 <li><strong>Nommez ce que vous voyez.</strong> Cinq choses devant vous, à voix haute si vous le pouvez.</li>
 <li><strong>Rappelez-vous :</strong> c'est de la panique, elle atteint un pic puis elle passe, en général en quelques minutes.</li>
 <li><strong>Restez où vous êtes si l'endroit est sûr.</strong> Laissez passer la vague avant de continuer.</li>
-</ol>`,
+</ol>
+<p>Si la panique vous a réveillé pendant la nuit, voir aussi <a href="../anxiety-at-night/">l'anxiété la nuit</a>.</p>`,
       },
       {
         h: "Quand demander une aide médicale",
@@ -337,7 +345,7 @@ export const GUIDE_PAGES_FR_2: Record<string, GuidePage> = {
       },
       {
         h: "Quand l'utiliser",
-        html: `<p>Au coucher, après un réveil nocturne, ou quand vous avez une minute pour ralentir. Elle n'est pas bien adaptée aux premiers instants d'une crise de panique, où une longue rétention peut sembler trop difficile ; commencez plutôt par des expirations lentes et de l'ancrage dans le présent.</p>`,
+        html: `<p>Au coucher, après un réveil nocturne, ou quand vous avez une minute pour ralentir. Elle n'est pas bien adaptée aux premiers instants d'une crise de panique, où une longue rétention peut sembler trop difficile ; commencez plutôt par des expirations lentes et de l'ancrage dans le présent. Si c'est l'inquiétude qui vous tient éveillé, voir <a href="../anxiety-at-night/">comment calmer l'anxiété la nuit</a>.</p>`,
       },
     ],
     faq: [

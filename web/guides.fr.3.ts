@@ -27,7 +27,7 @@ export const GUIDE_PAGES_FR_3: Record<string, GuidePage> = {
 <li><strong>Anxiété sur le moment :</strong> expiration plus longue ou soupir cyclique. Pas de rétention du souffle, et cela s'apprend vite.</li>
 <li><strong>Avant un moment stressant :</strong> respiration carrée, pour l'effet stabilisant du décompte.</li>
 <li><strong>Une habitude quotidienne :</strong> respiration cohérente pendant cinq à dix minutes.</li>
-<li><strong>Impossible de dormir :</strong> 4-7-8 ou expiration plus longue.</li>
+<li><strong>Impossible de dormir :</strong> 4-7-8 ou expiration plus longue. Voir <a href="../anxiety-at-night/">l'anxiété la nuit</a>.</li>
 </ul>
 <p>Le meilleur exercice est celui que vous ferez vraiment. Essayez chacun pendant deux minutes et gardez celui qui vous paraît le plus facile.</p>` },
       { h: "Comment bien le faire", html: `<ul>
@@ -123,6 +123,21 @@ export const GUIDE_PAGES_FR_3: Record<string, GuidePage> = {
 <li><strong>Au bout de vingt minutes, levez-vous.</strong> Installez-vous dans un endroit peu éclairé et faites quelque chose de calme jusqu'à ce que le sommeil vienne, puis retournez vous coucher. Votre lit reste ainsi associé au sommeil, et non à la lutte.</li>
 <li><strong>N'essayez pas de forcer le sommeil.</strong> Cherchez simplement à vous reposer confortablement. Le sommeil vient plus facilement quand on cesse de lui courir après.</li>
 </ol>` },
+      { h: "Comment arrêter les pensées qui s'emballent la nuit", html: `<p>On ne peut pas éteindre un esprit agité, et repousser une pensée a tendance à la faire revenir. Mieux vaut donner autre chose à faire à votre esprit. Choisissez une de ces idées :</p>
+<ul>
+<li><strong>Écrivez la liste de demain.</strong> Avant de vous coucher, prenez cinq minutes pour noter ce que vous avez à faire dans les prochains jours. Dans une étude d'une seule nuit en laboratoire du sommeil, menée auprès de 57 jeunes adultes en bonne santé, les personnes qui l'ont fait se sont endormies environ neuf minutes plus tôt que celles qui avaient noté des tâches déjà terminées. L'étude est petite, mais la méthode ne coûte rien.</li>
+<li><strong>Rangez l'inquiétude jusqu'au matin.</strong> Dans l'<a href="../container-exercise/">exercice du contenant</a>, vous imaginez une boîte solide, vous y déposez l'inquiétude et vous la fermez.</li>
+<li><strong>Servez-vous de vos sens dans le noir.</strong> Remarquez le poids de la couverture, l'oreiller sous votre tête, le son le plus lointain que vous entendez. C'est l'<a href="../5-4-3-2-1-grounding/">ancrage 5-4-3-2-1</a>, version allongée.</li>
+<li><strong>Comptez vos expirations.</strong> Comptez de un à dix, puis recommencez. Quand une pensée vous emporte, revenez à un. Perdre le compte est normal.</li>
+</ul>` },
+      { h: "Si une crise de panique vous réveille la nuit", html: `<p>La panique peut vous réveiller le cœur battant, en sueur et à bout de souffle, même sans cauchemar. C'est effrayant, mais elle atteint en général son pic en moins de dix minutes, puis elle retombe.</p>
+<ol>
+<li><strong>Asseyez-vous et allumez une lumière douce.</strong> Posez les pieds au sol et regardez autour de vous.</li>
+<li><strong>Expirez longuement et lentement à chaque souffle.</strong> Laissez de côté pour l'instant la longue rétention de la respiration 4-7-8 ; elle peut être trop difficile en pleine panique.</li>
+<li><strong>Dites-vous ce que c'est.</strong> C'est de la panique. Elle monte, puis elle passe.</li>
+<li><strong>Attendez que votre corps s'apaise</strong> avant de vous rallonger. Cela peut prendre un moment.</li>
+</ol>
+<p><strong>Appelez le numéro d'urgence de votre pays</strong> en cas de douleur ou de pression dans la poitrine, d'évanouissement ou de difficulté à respirer qui ne passe pas, ou si c'est nouveau et que vous ne savez pas ce que c'est. Si cela se répète, consultez un médecin : l'apnée du sommeil, l'asthme et les problèmes de thyroïde peuvent provoquer des sensations semblables. Plus d'étapes dans <a href="../panic-attack-grounding/">que faire pendant une crise de panique</a>.</p>` },
       { h: "Pourquoi c'est pire la nuit", html: `<p>Dans la journée, votre attention est occupée. Au lit, rien ne fait concurrence aux inquiétudes, alors elles prennent toute la place. La fatigue fait aussi paraître les problèmes plus gros et plus difficiles à résoudre qu'ils ne le seront au matin.</p>
 <p>Puis une boucle s'installe : s'inquiéter vous maintient en alerte, être en alerte vous empêche de dormir, et ne pas dormir devient un motif d'inquiétude de plus. Les étapes ci-dessus visent à casser cette boucle.</p>` },
       { h: "Plus tôt dans la soirée", html: `<ul>
@@ -132,14 +147,17 @@ export const GUIDE_PAGES_FR_3: Record<string, GuidePage> = {
 <li><strong>Gardez la même heure de lever,</strong> même après une mauvaise nuit.</li>
 <li><strong>Détendez le corps.</strong> La <a href="../progressive-muscle-relaxation/">relaxation musculaire progressive</a> ou le <a href="../light-stream-exercise/">faisceau de lumière</a>, au lit.</li>
 </ul>` },
-      { h: "Quand consulter un médecin", html: `<p>Consultez un médecin si le mauvais sommeil dure plus de quelques semaines et pèse sur vos journées, si vous vous réveillez souvent en pleine panique, ou si une baisse de moral s'y ajoute. L'insomnie et l'anxiété répondent toutes deux bien au traitement.</p>` },
+      { h: "Quand consulter un médecin", html: `<p>Consultez un médecin si le mauvais sommeil dure plus de quelques semaines et pèse sur vos journées, si vous vous réveillez souvent en pleine panique, ou si une baisse de moral s'y ajoute. L'insomnie et l'anxiété répondent toutes deux bien au traitement.</p>
+<p>Si la nuit amène des pensées de vous faire du mal ou de mettre fin à vos jours, n'attendez pas le matin. Appelez le numéro d'urgence de votre pays ou une ligne d'écoute, ou réveillez une personne de confiance.</p>` },
     ],
     faq: [
+      { q: "Comment empêcher mon esprit de s'emballer la nuit ?", a: "Donnez-lui une petite tâche au lieu de lutter : notez les choses à faire demain, comptez vos expirations, ou remarquez ce que vous sentez et entendez. Si vous ne dormez toujours pas après une vingtaine de minutes, levez-vous un moment." },
+      { q: "Comment calmer l'anxiété au milieu de la nuit ?", a: "Expirez lentement, plus longtemps que vous n'inspirez, retournez le réveil et notez l'inquiétude en une ligne. Si vous sentez de la tension et aucun sommeil, installez-vous dans un endroit peu éclairé jusqu'à ce que le sommeil vienne." },
       { q: "Pourquoi l'anxiété monte-t-elle quand j'essaie de dormir ?", a: "Quand il n'a rien d'autre à quoi s'occuper, l'esprit se tourne vers les inquiétudes en suspens, et la fatigue les fait paraître plus grosses. La peur de ne pas dormir vient ensuite s'y ajouter." },
       { q: "Vaut-il mieux rester au lit ou se lever ?", a: "Si vous ne dormez pas depuis une vingtaine de minutes et que vous sentez de la tension, vous lever un court moment aide généralement plus que de rester au lit à essayer de dormir." },
       { q: "La respiration 4-7-8 aide-t-elle à dormir ?", a: "Beaucoup de personnes la trouvent relaxante, et la respiration lente en général fait baisser l'état d'alerte. Le rythme 4-7-8 lui-même a été peu testé dans les études sur le sommeil." },
     ],
-    sources: ["harvey", "bootzin", "borkovec", "fincham"],
+    sources: ["harvey", "bootzin", "borkovec", "fincham", "scullin", "clevelandNight", "mayoNight"],
   },
   "test-anxiety": {
     metaTitle: "Stress des examens : se calmer avant et pendant l'épreuve",
@@ -206,7 +224,7 @@ export const GUIDE_PAGES_FR_3: Record<string, GuidePage> = {
 <p>Terminez en parcourant votre corps de la tête aux pieds. Là où il reste de la tension, expirez et laissez cet endroit se détendre. L'ensemble de la séquence prend dix à quinze minutes.</p>` },
       { h: "Une version de cinq minutes", html: `<p>Travaillez en quatre blocs : les deux bras et les mains ensemble ; le visage et la nuque ; la poitrine, les épaules et le ventre ; les deux jambes et les pieds. Contractez chaque bloc pendant cinq secondes et relâchez pendant quinze. Une fois que vous connaissez la sensation, vous pouvez sauter la contraction et simplement relâcher chaque zone tour à tour.</p>` },
       { h: "À quoi elle sert", html: `<p>Les études montrent que la relaxation musculaire progressive augmente la détente et réduit le stress, et c'est un élément classique du traitement de l'anxiété et des difficultés de sommeil. Elle convient aux personnes qui portent l'anxiété dans leur corps : épaules tendues, mâchoire serrée, jambes agitées.</p>
-<p>Elle fonctionne mieux avec de la pratique. Une fois par jour pendant une semaine ou deux, c'est un essai honnête. Au lit, elle s'associe bien à un <a href="../breathing-exercises-for-anxiety/">exercice de respiration</a> lente ou au <a href="../light-stream-exercise/">faisceau de lumière</a>.</p>` },
+<p>Elle fonctionne mieux avec de la pratique. Une fois par jour pendant une semaine ou deux, c'est un essai honnête. Au lit, elle s'associe bien à un <a href="../breathing-exercises-for-anxiety/">exercice de respiration</a> lente ou au <a href="../light-stream-exercise/">faisceau de lumière</a>. Si c'est votre esprit qui ne s'apaise pas, voir <a href="../anxiety-at-night/">comment arrêter les pensées qui s'emballent la nuit</a>.</p>` },
     ],
     faq: [
       { q: "Combien de temps dure la relaxation musculaire progressive ?", a: "La version complète prend dix à quinze minutes. La version courte en quatre blocs en prend environ cinq." },

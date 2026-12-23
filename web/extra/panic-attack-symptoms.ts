@@ -47,7 +47,7 @@ export const GUIDE: ExtraGuide = {
 <li><strong>Use your senses.</strong> Press your feet into the floor and name things you can see, hear and touch. The 5-4-3-2-1 method gives this a structure, and the guided exercise above walks you through it. More ideas are in <a href="../grounding-techniques/">grounding techniques</a>.</li>
 <li><strong>Let it rise and fall.</strong> Stay where you are if it is safe. Fighting the feelings often adds to the fear; many people find that letting the wave pass works better.</li>
 </ol>
-<p>For a fuller step-by-step, see <a href="../panic-attack-grounding/">what to do in a panic attack</a>.</p>`,
+<p>For a fuller step-by-step, see <a href="../panic-attack-grounding/">what to do in a panic attack</a>. If attacks wake you from sleep, see <a href="../anxiety-at-night/">anxiety at night</a>.</p>`,
         },
         {
           h: 'When to see a doctor',
@@ -100,7 +100,7 @@ export const GUIDE: ExtraGuide = {
 <li><strong>استعن بحواسك.</strong> اضغط بقدميك على الأرض، وسمِّ أشياء تراها وتسمعها وتلمسها. طريقة العدّ التنازلي بالحواس الخمس تعطي ذلك ترتيبًا واضحًا، والتمرين الموجَّه أعلى الصفحة يأخذك فيه خطوة بخطوة. وتجد أفكارًا أخرى في <a href="../grounding-techniques/">تقنيات التأريض</a>.</li>
 <li><strong>دع الموجة تعلو ثم تهبط.</strong> ابقَ في مكانك إن كان آمنًا. مقاومة المشاعر كثيرًا ما تزيد الخوف؛ ويجد كثيرون أن ترك الموجة تمرّ أنفع.</li>
 </ol>
-<p>لخطوات أكثر تفصيلًا، اقرأ <a href="../panic-attack-grounding/">ماذا تفعل في نوبة الهلع</a>.</p>`,
+<p>لخطوات أكثر تفصيلًا، اقرأ <a href="../panic-attack-grounding/">ماذا تفعل في نوبة الهلع</a>. وإن كانت النوبات توقظك من النوم فانظر <a href="../anxiety-at-night/">القلق في الليل</a>.</p>`,
         },
         {
           h: 'متى تراجع الطبيب',
@@ -153,7 +153,7 @@ export const GUIDE: ExtraGuide = {
 <li><strong>Usa tus sentidos.</strong> Presiona los pies contra el suelo y nombra cosas que puedes ver, oír y tocar. El método 5-4-3-2-1 le da una estructura, y el ejercicio guiado de arriba te acompaña paso a paso. Encontrarás más ideas en <a href="../grounding-techniques/">técnicas de anclaje al presente</a>.</li>
 <li><strong>Deja que suba y baje.</strong> Quédate donde estás si es seguro. Luchar contra las sensaciones suele aumentar el miedo; a muchas personas les funciona mejor dejar pasar la ola.</li>
 </ol>
-<p>Para una guía más completa, consulta <a href="../panic-attack-grounding/">qué hacer en un ataque de pánico</a>.</p>`,
+<p>Para una guía más completa, consulta <a href="../panic-attack-grounding/">qué hacer en un ataque de pánico</a>. Si los ataques te despiertan, consulta <a href="../anxiety-at-night/">ansiedad por la noche</a>.</p>`,
         },
         {
           h: 'Cuándo acudir al médico',
@@ -206,7 +206,7 @@ export const GUIDE: ExtraGuide = {
 <li><strong>Servez-vous de vos sens.</strong> Appuyez vos pieds contre le sol et nommez des choses que vous voyez, entendez et touchez. La méthode 5-4-3-2-1 donne une structure, et l'exercice guidé ci-dessus vous accompagne pas à pas. D'autres idées dans <a href="../grounding-techniques/">techniques d'ancrage dans le présent</a>.</li>
 <li><strong>Laissez la vague monter et redescendre.</strong> Restez où vous êtes si c'est sans danger. Lutter contre les sensations augmente souvent la peur ; beaucoup de personnes trouvent plus utile de laisser passer la vague.</li>
 </ol>
-<p>Pour un pas-à-pas plus complet, voir <a href="../panic-attack-grounding/">que faire pendant une crise de panique</a>.</p>`,
+<p>Pour un pas-à-pas plus complet, voir <a href="../panic-attack-grounding/">que faire pendant une crise de panique</a>. Si les crises vous réveillent, voir <a href="../anxiety-at-night/">l'anxiété la nuit</a>.</p>`,
         },
         {
           h: 'Quand consulter un médecin',

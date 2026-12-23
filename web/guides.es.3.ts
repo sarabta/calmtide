@@ -23,7 +23,7 @@ export const GUIDE_PAGES_ES_3: Record<string, GuidePage> = {
 <li><strong>Ansiedad en este momento:</strong> exhalación más larga o suspiro cíclico. Sin retener el aire y rápidos de aprender.</li>
 <li><strong>Antes de algo estresante:</strong> respiración cuadrada, por el efecto estabilizador de contar.</li>
 <li><strong>Un hábito diario:</strong> respiración coherente durante cinco a diez minutos.</li>
-<li><strong>No puedes dormir:</strong> 4-7-8 o exhalación más larga.</li>
+<li><strong>No puedes dormir:</strong> 4-7-8 o exhalación más larga. Consulta <a href="../anxiety-at-night/">ansiedad por la noche</a>.</li>
 </ul>
 <p>El mejor es el que de verdad vas a hacer. Prueba cada uno durante dos minutos y quédate con el que te resulte más fácil.</p>` },
       { h: "Cómo hacerlo bien", html: `<ul>
@@ -119,6 +119,21 @@ export const GUIDE_PAGES_ES_3: Record<string, GuidePage> = {
 <li><strong>Si pasan veinte minutos, levántate.</strong> Siéntate en un lugar con poca luz y haz algo tranquilo hasta que tengas sueño, y entonces vuelve. Así tu cama sigue asociada al sueño y no a la lucha.</li>
 <li><strong>No intentes forzar el sueño.</strong> Proponte descansar con comodidad. El sueño llega con más facilidad cuando dejas de perseguirlo.</li>
 </ol>` },
+      { h: "Cómo parar los pensamientos acelerados por la noche", html: `<p>No puedes apagar una mente ocupada, y apartar un pensamiento a la fuerza suele hacer que vuelva. Funciona mejor darle a tu mente otra cosa que hacer. Elige una de estas:</p>
+<ul>
+<li><strong>Escribe la lista de mañana.</strong> Antes de acostarte, dedica cinco minutos a anotar lo que tienes que hacer en los próximos días. En un estudio de una sola noche en un laboratorio del sueño, con 57 adultos jóvenes y sanos, quienes lo hicieron se durmieron unos nueve minutos antes que quienes escribieron sobre tareas ya terminadas. Fue un estudio pequeño, pero el método no cuesta nada.</li>
+<li><strong>Guarda la preocupación hasta la mañana.</strong> En el <a href="../container-exercise/">ejercicio del contenedor</a> imaginas una caja resistente, metes dentro la preocupación y la cierras.</li>
+<li><strong>Usa tus sentidos a oscuras.</strong> Nota el peso de la manta, la almohada bajo la cabeza, el sonido más lejano que puedas oír. Es el <a href="../5-4-3-2-1-grounding/">anclaje 5-4-3-2-1</a>, hecho en la cama.</li>
+<li><strong>Cuenta tus exhalaciones.</strong> Cuenta de uno a diez y vuelve a empezar. Cuando un pensamiento te distraiga, vuelve al uno. Perder la cuenta es normal.</li>
+</ul>` },
+      { h: "Si un ataque de pánico te despierta por la noche", html: `<p>El pánico puede despertarte con el corazón desbocado, sudor y falta de aire, incluso sin haber tenido una pesadilla. Asusta, pero suele llegar a su punto máximo en menos de diez minutos y luego se va apagando.</p>
+<ol>
+<li><strong>Siéntate y enciende una luz suave.</strong> Pon los pies en el suelo y mira a tu alrededor.</li>
+<li><strong>Haz cada exhalación larga y lenta.</strong> Deja por ahora la retención larga de la respiración 4-7-8; durante el pánico puede resultar demasiado.</li>
+<li><strong>Dite lo que es.</strong> Esto es pánico. Sube y pasa.</li>
+<li><strong>Espera a que tu cuerpo se calme</strong> antes de volver a acostarte. Puede tardar un rato.</li>
+</ol>
+<p><strong>Llama al número de emergencias de tu zona</strong> si tienes dolor o presión en el pecho, desmayo o una dificultad para respirar que no cede, o si es algo nuevo y no sabes qué es. Si se repite, acude a un médico: la apnea del sueño, el asma y los problemas de tiroides pueden sentirse de forma parecida. Tienes más pasos en <a href="../panic-attack-grounding/">qué hacer en un ataque de pánico</a>.</p>` },
       { h: "Por qué es peor de noche", html: `<p>Durante el día tu atención está ocupada. En la cama nada compite con las preocupaciones, así que llenan el espacio. El cansancio también hace que los problemas parezcan más grandes y más difíciles de resolver de lo que parecerán por la mañana.</p>
 <p>Entonces empieza un bucle: preocuparte te mantiene alerta, estar alerta te mantiene sin dormir, y no dormir se convierte en una cosa más de la que preocuparte. Los pasos de arriba están pensados para romper ese bucle.</p>` },
       { h: "Más temprano, por la tarde", html: `<ul>
@@ -128,14 +143,17 @@ export const GUIDE_PAGES_ES_3: Record<string, GuidePage> = {
 <li><strong>Mantén la misma hora de levantarte,</strong> incluso después de una mala noche.</li>
 <li><strong>Relaja el cuerpo.</strong> <a href="../progressive-muscle-relaxation/">Relajación muscular progresiva</a> o el <a href="../light-stream-exercise/">chorro de luz</a> en la cama.</li>
 </ul>` },
-      { h: "Cuándo acudir al médico", html: `<p>Acude a un médico si duermes mal durante más de unas semanas y eso afecta a tus días, si te despiertas con pánico a menudo o si se acompaña de ánimo bajo. Tanto el insomnio como la ansiedad responden bien al tratamiento.</p>` },
+      { h: "Cuándo acudir al médico", html: `<p>Acude a un médico si duermes mal durante más de unas semanas y eso afecta a tus días, si te despiertas con pánico a menudo o si se acompaña de ánimo bajo. Tanto el insomnio como la ansiedad responden bien al tratamiento.</p>
+<p>Si la noche trae pensamientos de hacerte daño o de acabar con tu vida, no esperes a la mañana. Llama al número de emergencias de tu zona o a una línea de crisis, o despierta a alguien de confianza.</p>` },
     ],
     faq: [
+      { q: "¿Cómo dejo de darle vueltas a la cabeza por la noche?", a: "Dale a tu mente una tarea pequeña en lugar de luchar contra ella: anota las tareas de mañana, cuenta tus exhalaciones o fíjate en lo que sientes y oyes. Si sigues sin dormir tras unos veinte minutos, levántate un rato." },
+      { q: "¿Cómo calmo la ansiedad en mitad de la noche?", a: "Exhala despacio, durante más tiempo del que inhalas, dale la vuelta al reloj y anota la preocupación en una línea. Si notas tensión y no tienes nada de sueño, siéntate en un lugar con poca luz hasta que te entre." },
       { q: "¿Por qué me da ansiedad cuando intento dormir?", a: "Sin otra cosa a la que atender, la mente se va a las preocupaciones pendientes, y el cansancio hace que parezcan más grandes. Preocuparte por no dormir se suma después." },
       { q: "¿Es mejor quedarme en la cama o levantarme?", a: "Si llevas unos veinte minutos sin dormir y sientes tensión, levantarte un rato suele ayudar más que quedarte ahí intentándolo." },
       { q: "¿La respiración 4-7-8 ayuda a dormir?", a: "A muchas personas les resulta relajante, y la respiración lenta en general reduce la activación. El patrón 4-7-8 en sí se ha puesto poco a prueba en estudios sobre el sueño." },
     ],
-    sources: ["harvey", "bootzin", "borkovec", "fincham"],
+    sources: ["harvey", "bootzin", "borkovec", "fincham", "scullin", "clevelandNight", "mayoNight"],
   },
   "test-anxiety": {
     metaTitle: "Ansiedad ante los exámenes: cómo calmar los nervios",
@@ -202,7 +220,7 @@ export const GUIDE_PAGES_ES_3: Record<string, GuidePage> = {
 <p>Termina recorriendo el cuerpo de la cabeza a los pies. Donde quede tensión, exhala y deja que ese lugar se afloje. La secuencia completa lleva de diez a quince minutos.</p>` },
       { h: "Una versión de cinco minutos", html: `<p>Trabaja en cuatro bloques: los dos brazos y las manos a la vez; cara y cuello; pecho, hombros y abdomen; las dos piernas y los pies. Tensa cada bloque durante cinco segundos y suelta durante quince. Cuando ya conozcas la sensación, puedes saltarte la tensión y simplemente soltar cada zona por turno.</p>` },
       { h: "Para qué sirve", html: `<p>Los estudios encuentran que la relajación muscular progresiva aumenta la relajación y reduce el estrés, y es una parte habitual del tratamiento de la ansiedad y de los problemas para dormir. Les va bien a las personas que llevan la ansiedad en el cuerpo: hombros tensos, mandíbula apretada, piernas inquietas.</p>
-<p>Funciona mejor con la práctica. Una vez al día durante una o dos semanas es una prueba razonable. En la cama combina bien con un <a href="../breathing-exercises-for-anxiety/">ejercicio de respiración</a> lento o con el <a href="../light-stream-exercise/">chorro de luz</a>.</p>` },
+<p>Funciona mejor con la práctica. Una vez al día durante una o dos semanas es una prueba razonable. En la cama combina bien con un <a href="../breathing-exercises-for-anxiety/">ejercicio de respiración</a> lento o con el <a href="../light-stream-exercise/">chorro de luz</a>. Si lo que no se calma es la mente, consulta <a href="../anxiety-at-night/">cómo parar los pensamientos acelerados por la noche</a>.</p>` },
     ],
     faq: [
       { q: "¿Cuánto dura la relajación muscular progresiva?", a: "La versión completa lleva de diez a quince minutos. La versión corta de cuatro bloques lleva unos cinco." },
