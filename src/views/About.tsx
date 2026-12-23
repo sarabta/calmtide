@@ -9,6 +9,7 @@ import { Scene } from '../components/Scene';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Rich } from '../components/Rich';
 import { bridge } from '../lib/bridge';
+import { CONTACT_EMAIL } from '../lib/contact';
 import { getLang, guideNames, t } from '../lib/i18n';
 
 const SOURCE = 'https://github.com/sarabta/calmtide';
@@ -278,6 +279,27 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
           </div>
         </section>
       )}
+
+      <section className="about-split">
+        <h2>{t('Contact')}</h2>
+        <div>
+          <p>
+            {t('Questions, corrections or ideas about Calmtide? Write to us:')}{' '}
+            {bridge.isDesktop ? (
+              <span className="mono selectable">{CONTACT_EMAIL}</span>
+            ) : (
+              <a className="link" href={`mailto:${CONTACT_EMAIL}`}>
+                <bdi>{CONTACT_EMAIL}</bdi>
+              </a>
+            )}
+          </p>
+          <p>
+            {t(
+              'We cannot give therapy, medical advice or urgent help by email, and a reply may take some time. If you are in danger, call your local emergency number now.',
+            )}
+          </p>
+        </div>
+      </section>
 
       {landing && (
         <section className="about-cta">

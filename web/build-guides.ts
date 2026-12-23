@@ -13,6 +13,7 @@ import { PAGE_DATES } from './page-dates';
 import { SOURCE_LINKS } from './source-links';
 import logo from '../src/lib/logo.json';
 import { BREATH_PATTERNS } from '../src/lib/breath';
+import { CONTACT_EMAIL } from '../src/lib/contact';
 import type { ToolSpec } from './tool';
 
 /**
@@ -260,6 +261,7 @@ ${g.sources.map((k) => `            <li><a href="${esc(SOURCE_LINKS[k]!)}" rel="
     <footer>
       <p>${t.disclaimer}</p>
       <p><a href="${home}">Calmtide</a> · <a href="${root}${L.privacy}">${t.privacy}</a> · <a href="https://github.com/sarabta/calmtide">${t.source}</a></p>
+      <p>${t.contact} <a href="mailto:${CONTACT_EMAIL}"><bdi>${CONTACT_EMAIL}</bdi></a></p>
     </footer>
   </body>
 </html>
