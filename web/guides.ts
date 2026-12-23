@@ -27,6 +27,10 @@ export const SOURCES: Record<string, string> = {
     'Antuña-Camblor C. et al. (2026). Efficacy of EMDR for anxiety: an umbrella review and meta-meta-analysis. Journal of Anxiety Disorders, 124.',
   waterman:
     'Waterman L., Cooper M. (2020). Self-administered EMDR therapy: potential solution or unregulated recipe for disaster? BJPsych Open, 6(6).',
+  kaptan:
+    'Kaptan S., Kaya Z., Akan A. (2024). Addressing mental health need after COVID-19: a systematic review of remote EMDR therapy studies as an emerging option. Frontiers in Psychiatry, 14.',
+  moench:
+    'Moench J., Billsten O. (2021). Randomized controlled trial: Self-Care Traumatic Episode Protocol, computerized EMDR treatment of COVID-19-related stress. Journal of EMDR Practice and Research, 15(2).',
   dejongh:
     'de Jongh A. et al. (2013). The impact of eye movements and tones on disturbing memories involving PTSD and other mental disorders. Journal of Behavior Therapy and Experimental Psychiatry, 44(4).',
   hornsveld:
@@ -219,7 +223,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       },
       {
         h: 'Why some people prefer it',
-        html: `<p>Tapping needs no screen and can be done with your eyes closed, which suits people who find eye movements tiring or who get headaches from following a moving light. In therapy the choice between eyes, sounds and taps is usually made on comfort.</p>`,
+        html: `<p>Tapping needs no screen and can be done with your eyes closed, which suits people who find eye movements tiring or who get headaches from following a moving light. In therapy the choice between eyes, sounds and taps is usually made on comfort. Tapping at home is for calming only; see <a href="../self-emdr-at-home/">what is safe to do on yourself</a>.</p>`,
       },
     ],
     faq: [
@@ -263,7 +267,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       },
       {
         h: 'Can I do it myself?',
-        html: `<p>The memory-processing part should be done with a trained EMDR therapist. The preparation skills are different: they are taught precisely so that people can use them on their own. Calmtide offers those skills free, and never asks you to bring up a distressing memory.</p>`,
+        html: `<p>The memory-processing part should be done with a trained EMDR therapist. The preparation skills are different: they are taught precisely so that people can use them on their own. Calmtide offers those skills free, and never asks you to bring up a distressing memory. More on this: <a href="../self-emdr-at-home/">can you do EMDR on yourself?</a></p>`,
       },
     ],
     faq: [
@@ -305,7 +309,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <li><strong>Slow breathing.</strong> The best-evidenced self-help step. In a 2023 trial, five minutes a day of long-exhale breathing improved mood, with anxiety falling too.</li>
 <li><strong>Grounding.</strong> Naming what you can see, feel and hear to come back to the present.</li>
 </ul>
-<p>Calmtide offers all of these free, with a check-in before and after so you can see what helps you.</p>` + STOP_RULE,
+<p>Calmtide offers all of these free, with a check-in before and after so you can see what helps you. Read more about <a href="../self-emdr-at-home/">doing EMDR on yourself</a>, and where to stop.</p>` + STOP_RULE,
       },
       {
         h: 'When to get help',
@@ -409,36 +413,63 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   },
 
   'self-emdr-at-home': {
-    metaTitle: 'Can you do EMDR on yourself? Self-EMDR at home, honestly',
+    metaTitle: 'Can you do EMDR on yourself? What is safe at home',
     description:
-      'Self-administered EMDR is barely researched and not advised for trauma. Learn what is safe to do at home, what is not, and try the calming exercises free.',
+      'You can do the calming parts of EMDR on yourself, but not the trauma processing. What the research says, simple steps to try at home, and when to stop.',
     h1: 'Can you do EMDR on yourself?',
-    lead: 'Partly. The calming skills from EMDR are safe and useful to practise alone. Processing traumatic memories on your own is a different matter, and it is not advised.',
+    lead: 'Partly. You can do the calming parts of EMDR on yourself, such as slow left-right tapping with a calm image. Working through a traumatic memory is different: that part belongs with a trained therapist.',
     start: 'calm-place',
-    startLabel: 'Start with a safe exercise, free',
+    startLabel: 'Start with a calming exercise, free',
     sections: [
       {
-        h: 'What the research says',
-        html: `<p>Very little. A 2020 review in BJPsych Open found only one small study of self-administered EMDR and concluded that its risks and benefits are unknown. The evidence that EMDR works comes from therapy delivered by trained clinicians.</p>`,
+        h: 'What you can do alone, and what to leave for a therapist',
+        html: `<p>EMDR therapy has eight phases. The skills from the preparation phase are taught so that people can use them between sessions:</p>
+<ul>
+<li>A <a href="../calm-place-exercise/">calm place</a> image, strengthened with slow left-right stimulation.</li>
+<li>The <a href="../butterfly-hug/">butterfly hug</a>, a way of tapping your own shoulders or upper chest.</li>
+<li>A <a href="../container-exercise/">container</a> image for setting worries aside.</li>
+<li><a href="../breathing-exercises-for-anxiety/">Slow breathing</a> and <a href="../grounding-techniques/">grounding</a>.</li>
+</ul>
+<p><strong>Leave for a therapist:</strong> choosing a painful memory, holding it in mind during eye movements or taps, and following what comes up. That is the processing part of EMDR, and copying the eye movements from a video does not make it safe to do alone.</p>`,
       },
       {
-        h: 'Why therapists advise against doing it alone',
+        h: 'How to do the calming part at home',
+        html: `<ol>
+<li>Sit comfortably with both feet on the floor. Check that you feel reasonably steady before you begin.</li>
+<li>Bring to mind something calm or neutral: a place you like, or simply your breath. Do not choose a bad memory.</li>
+<li>Cross your arms over your chest and tap left, right, left, right, about one tap a second, for about eight pairs.</li>
+<li>Stop, take one slow breath, and notice how your body feels.</li>
+<li>If it feels pleasant or neutral, repeat for two or three more sets. Then look around the room before you get up.</li>
+</ol>
+<p>This is a way to settle yourself. It is not EMDR therapy, and it does not treat trauma or an anxiety disorder. Calmtide guides you through it free, keeps the stimulation slow and short, and has a Stop &amp; ground button on every screen.</p>` + STOP_RULE,
+      },
+      {
+        h: 'Why not to process trauma on your own',
         html: `<ul>
 <li><strong>It can stir things up and leave them unfinished.</strong> A session with a therapist ends with steps to settle you. Alone, there is nobody to do that.</li>
-<li><strong>Dissociation is easy to miss.</strong> Feeling far away, numb or unreal during processing is a sign to stop, and it is hard to notice in yourself.</li>
-<li><strong>The structure matters.</strong> EMDR is eight phases, not only eye movements. Skipping the preparation and closing phases removes the parts that make it safe.</li>
+<li><strong>Dissociation is easy to miss.</strong> Feeling far away, numb or unreal is a sign to stop, and it is hard to notice in yourself.</li>
+<li><strong>The structure matters.</strong> EMDR is more than eye movements. Skipping the preparation and closing phases removes the parts that help keep it safe.</li>
 </ul>`,
       },
       {
-        h: 'What is safe to do at home',
-        html: `<p>The preparation skills are taught so that clients can use them between sessions:</p>
+        h: 'When to speak to a professional first',
+        html: `<p>Talk to a doctor or therapist before trying even the calming exercises if you:</p>
 <ul>
-<li>A <strong>calm place</strong> image, strengthened with slow left-right stimulation.</li>
-<li>The <strong>butterfly hug</strong>.</li>
-<li>A <strong>container</strong> image for setting worries aside.</li>
-<li><strong>Slow breathing</strong> and <strong>grounding</strong>.</li>
+<li>have flashbacks, PTSD or a history of repeated trauma;</li>
+<li>often feel unreal, numb or cut off from yourself;</li>
+<li>are in crisis, or feel worse after exercises like these;</li>
+<li>have epilepsy or a history of seizures, or get migraines or dizziness from moving lights. Leave out anything that moves on a screen.</li>
 </ul>
-<p>Calmtide offers these free. It keeps self-guided stimulation slow and short, pairs it only with calm material, and has a Stop &amp; ground button on every screen.</p>` + STOP_RULE,
+<p><strong>If you are in danger or thinking of harming yourself, call your local emergency number now.</strong></p>`,
+      },
+      {
+        h: 'What the research says about self-administered EMDR',
+        html: `<p>There is very little. A 2020 review in BJPsych Open found one small trial of self-help EMDR for post-traumatic stress. It had 15 participants, no comparison group, and weekly contact with a psychologist. On average symptoms fell, but some people had more flashback-type symptoms along the way. The authors concluded that the risks and benefits of doing it unsupervised are not known.</p>
+<p>Newer studies have tested recorded or computer-led sessions. In one small trial, 34 mental health clinicians who used a computer-led session, adapted from EMDR, reported less stress, anxiety and low mood a week later. They were professionals themselves, so it says little about people using it alone for trauma. This is not the same as following a video by yourself.</p>`,
+      },
+      {
+        h: 'EMDR at home with a therapist online',
+        html: `<p>If you want real EMDR without travelling, many therapists offer it by video call. A 2024 review of 16 studies of remote EMDR, most of them led by a therapist, found it feasible and promising, though many of the studies were small. Here is <a href="../find-emdr-therapist/">how to find an EMDR therapist</a> and check their training.</p>`,
       },
       {
         h: 'If you cannot afford therapy',
@@ -446,11 +477,11 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       },
     ],
     faq: [
-      { q: 'Is self-EMDR dangerous?', a: 'For everyday stress paired with calm imagery, the risk is low. For traumatic memories it can bring up strong emotion with no one to help you settle, which is why professional bodies advise against it.' },
+      { q: 'Is it safe to do EMDR by yourself?', a: 'Slow tapping paired with a calm image is low-risk for most people with everyday stress. Processing a traumatic memory alone is not advised: it can bring up strong emotion with no one to help you settle. Francine Shapiro, who developed EMDR, said memories should be processed only with a trained therapist.' },
+      { q: 'Can I do EMDR on myself with YouTube videos or an app?', a: 'A video or an app can give you the left-right movement, sounds or taps. It cannot assess you, notice when you are overwhelmed or help you settle. Use them only with something calm in mind, never to work on a painful memory.' },
       { q: 'What should I do if I get overwhelmed?', a: 'Stop at once. Open your eyes, press your feet into the floor, name five things you can see, and breathe out slowly. If you stay distressed, contact someone you trust or a crisis line.' },
-      { q: 'Are EMDR apps a replacement for therapy?', a: 'No. They can provide the left-right stimulation and calming exercises, but not the assessment, guidance and safety that a therapist provides.' },
     ],
-    sources: ['waterman', 'shapiro', 'yunitri'],
+    sources: ['waterman', 'kaptan', 'moench', 'shapiro'],
   },
 
   'box-breathing': {

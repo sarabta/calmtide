@@ -171,7 +171,7 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
       },
       {
         h: 'Por qué algunas personas lo prefieren',
-        html: `<p>Los toques no necesitan pantalla y se pueden hacer con los ojos cerrados, algo que viene bien a quienes se cansan con los movimientos oculares o a quienes les duele la cabeza al seguir una luz en movimiento. En terapia, la elección entre ojos, sonidos y toques suele hacerse según lo que resulte más cómodo.</p>`,
+        html: `<p>Los toques no necesitan pantalla y se pueden hacer con los ojos cerrados, algo que viene bien a quienes se cansan con los movimientos oculares o a quienes les duele la cabeza al seguir una luz en movimiento. En terapia, la elección entre ojos, sonidos y toques suele hacerse según lo que resulte más cómodo. En casa, los toques son solo para calmarte; consulta <a href="../self-emdr-at-home/">qué es seguro hacer por tu cuenta</a>.</p>`,
       },
     ],
     faq: [
@@ -215,7 +215,7 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
       },
       {
         h: '¿Puedo hacerlo por mi cuenta?',
-        html: `<p>La parte de procesar recuerdos debe hacerse con un terapeuta con formación en EMDR. Las habilidades de preparación son distintas: se enseñan precisamente para que las personas puedan usarlas por su cuenta. Calmtide ofrece esas habilidades gratis y nunca te pide que evoques un recuerdo que te cause malestar.</p>`,
+        html: `<p>La parte de procesar recuerdos debe hacerse con un terapeuta con formación en EMDR. Las habilidades de preparación son distintas: se enseñan precisamente para que las personas puedan usarlas por su cuenta. Calmtide ofrece esas habilidades gratis y nunca te pide que evoques un recuerdo que te cause malestar. Más información: <a href="../self-emdr-at-home/">¿se puede hacer EMDR por cuenta propia?</a></p>`,
       },
     ],
     faq: [
@@ -257,7 +257,7 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
 <li><strong>Respiración lenta.</strong> El paso de autoayuda con mejor evidencia. En un ensayo de 2023, cinco minutos al día de respiración con exhalación larga mejoraron el estado de ánimo, y la ansiedad también bajó.</li>
 <li><strong>Anclaje al presente.</strong> Nombrar lo que puedes ver, sentir y oír para volver al presente.</li>
 </ul>
-<p>Calmtide ofrece todo esto gratis, con un registro de cómo te sientes antes y después para que veas qué te ayuda.</p>` + STOP_RULE,
+<p>Calmtide ofrece todo esto gratis, con un registro de cómo te sientes antes y después para que veas qué te ayuda. Lee más sobre <a href="../self-emdr-at-home/">hacer EMDR por cuenta propia</a> y dónde parar.</p>` + STOP_RULE,
       },
       {
         h: 'Cuándo buscar ayuda',
@@ -361,36 +361,63 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
   },
 
   'self-emdr-at-home': {
-    metaTitle: 'Auto-EMDR: ¿se puede hacer EMDR en casa? Una respuesta honesta',
+    metaTitle: '¿Se puede hacer EMDR en casa por cuenta propia?',
     description:
-      'El EMDR autoadministrado apenas se ha investigado y no se aconseja para el trauma. Qué es seguro hacer en casa, qué no, y ejercicios calmantes gratis.',
+      'Puedes hacer por tu cuenta la parte calmante del EMDR, pero no procesar un trauma. Qué dice la investigación, pasos sencillos para casa y cuándo parar.',
     h1: '¿Se puede hacer EMDR por cuenta propia?',
-    lead: 'En parte. Las habilidades calmantes del EMDR son seguras y útiles para practicarlas a solas. Procesar recuerdos traumáticos por tu cuenta es otra cosa, y no se aconseja.',
+    lead: 'En parte. Puedes hacer por tu cuenta la parte calmante del EMDR, como los toques lentos a izquierda y derecha con una imagen tranquila. Trabajar un recuerdo traumático es distinto: esa parte corresponde hacerla con un terapeuta con formación.',
     start: 'calm-place',
-    startLabel: 'Empieza con un ejercicio seguro, gratis',
+    startLabel: 'Empieza con un ejercicio calmante, gratis',
     sections: [
       {
-        h: 'Qué dice la investigación',
-        html: `<p>Muy poco. Una revisión de 2020 publicada en BJPsych Open encontró un solo estudio pequeño sobre EMDR autoadministrado y concluyó que sus riesgos y beneficios se desconocen. La evidencia de que el EMDR funciona procede de terapia aplicada por profesionales clínicos con formación.</p>`,
+        h: 'Qué puedes hacer a solas y qué dejar para un terapeuta',
+        html: `<p>La terapia EMDR tiene ocho fases. Las habilidades de la fase de preparación se enseñan para poder usarlas entre sesiones:</p>
+<ul>
+<li>La imagen de un <a href="../calm-place-exercise/">lugar tranquilo</a>, reforzada con estimulación lenta de izquierda a derecha.</li>
+<li>El <a href="../butterfly-hug/">abrazo de la mariposa</a>, una forma de darte toques en los hombros o en la parte alta del pecho.</li>
+<li>La imagen de un <a href="../container-exercise/">contenedor</a> para dejar a un lado las preocupaciones.</li>
+<li>La <a href="../breathing-exercises-for-anxiety/">respiración lenta</a> y el <a href="../grounding-techniques/">anclaje al presente</a>.</li>
+</ul>
+<p><strong>Deja para un terapeuta:</strong> elegir un recuerdo doloroso, mantenerlo en mente durante los movimientos oculares o los toques y seguir lo que surja. Esa es la parte de procesamiento del EMDR, y copiar los movimientos oculares de un vídeo no hace que sea seguro hacerla a solas.</p>`,
       },
       {
-        h: 'Por qué los terapeutas desaconsejan hacerlo a solas',
+        h: 'Cómo hacer la parte calmante en casa',
+        html: `<ol>
+<li>Siéntate con comodidad, con los dos pies apoyados en el suelo. Comprueba que te sientes razonablemente estable antes de empezar.</li>
+<li>Piensa en algo tranquilo o neutro: un lugar que te guste o simplemente tu respiración. No elijas un mal recuerdo.</li>
+<li>Cruza los brazos sobre el pecho y da toques a izquierda, derecha, izquierda, derecha, más o menos uno por segundo, durante unos ocho pares.</li>
+<li>Para, haz una respiración lenta y observa cómo se siente tu cuerpo.</li>
+<li>Si la sensación es agradable o neutra, repite dos o tres series más. Después mira a tu alrededor antes de levantarte.</li>
+</ol>
+<p>Es una forma de calmarte. No es terapia EMDR y no trata el trauma ni un trastorno de ansiedad. Calmtide te guía gratis, mantiene la estimulación lenta y corta y tiene en todas las pantallas un botón para parar y anclarte al presente.</p>` + STOP_RULE,
+      },
+      {
+        h: 'Por qué no procesar un trauma a solas',
         html: `<ul>
 <li><strong>Puede remover cosas y dejarlas a medias.</strong> Una sesión con un terapeuta termina con pasos para ayudarte a recuperar la calma. A solas, no hay nadie que lo haga.</li>
-<li><strong>La disociación pasa desapercibida con facilidad.</strong> Sentir que estás lejos, que no sientes nada o que nada es real durante el procesamiento es una señal para parar, y es difícil notarlo en uno mismo.</li>
-<li><strong>La estructura importa.</strong> El EMDR son ocho fases, no solo movimientos oculares. Saltarse las fases de preparación y de cierre elimina las partes que lo hacen seguro.</li>
+<li><strong>La disociación pasa desapercibida con facilidad.</strong> Sentir que estás lejos, que no sientes nada o que nada es real es una señal para parar, y es difícil notarlo en uno mismo.</li>
+<li><strong>La estructura importa.</strong> El EMDR es más que movimientos oculares. Saltarse las fases de preparación y de cierre elimina las partes que ayudan a que sea seguro.</li>
 </ul>`,
       },
       {
-        h: 'Qué es seguro hacer en casa',
-        html: `<p>Las habilidades de preparación se enseñan para que los pacientes puedan usarlas entre sesiones:</p>
+        h: 'Cuándo hablar antes con un profesional',
+        html: `<p>Habla con un médico o un terapeuta antes de probar incluso los ejercicios calmantes si:</p>
 <ul>
-<li>Una imagen de un <strong>lugar tranquilo</strong>, reforzada con estimulación lenta de izquierda a derecha.</li>
-<li>El <strong>abrazo de la mariposa</strong>.</li>
-<li>Una imagen de un <strong>contenedor</strong> para dejar a un lado las preocupaciones.</li>
-<li>La <strong>respiración lenta</strong> y el <strong>anclaje al presente</strong>.</li>
+<li>tienes flashbacks, estrés postraumático o un historial de traumas repetidos;</li>
+<li>sientes a menudo que nada es real, que no sientes nada o que estás desconectado de ti;</li>
+<li>estás en crisis, o te sientes peor después de ejercicios como estos;</li>
+<li>tienes epilepsia o antecedentes de convulsiones, o las luces en movimiento te provocan migrañas o mareos. Evita todo lo que se mueva en una pantalla.</li>
 </ul>
-<p>Calmtide las ofrece gratis. Mantiene lenta y corta la estimulación que haces por tu cuenta, la acompaña solo de material tranquilo y tiene en todas las pantallas un botón para parar y anclarte al presente.</p>` + STOP_RULE,
+<p><strong>Si estás en peligro o piensas en hacerte daño, llama ahora al número de emergencias de tu zona.</strong></p>`,
+      },
+      {
+        h: 'Qué dice la investigación sobre el EMDR autoadministrado',
+        html: `<p>Hay muy poca. Una revisión de 2020 publicada en BJPsych Open encontró un solo ensayo pequeño de EMDR de autoayuda para el estrés postraumático. Tuvo 15 participantes, ningún grupo de comparación y contacto semanal con un psicólogo. Los síntomas bajaron de media, pero algunas personas tuvieron más síntomas de reexperimentación durante el proceso. Los autores concluyeron que no se conocen los riesgos ni los beneficios de hacerlo sin supervisión.</p>
+<p>Estudios más recientes han probado sesiones grabadas o dirigidas por ordenador. En un ensayo pequeño, 34 profesionales de la salud mental que usaron una sesión dirigida por ordenador, adaptada del EMDR, dijeron tener menos estrés, ansiedad y desánimo una semana después. Eran profesionales, así que dice poco sobre quienes la usen a solas para un trauma. No es lo mismo que seguir un vídeo por tu cuenta.</p>`,
+      },
+      {
+        h: 'EMDR en casa con un terapeuta en línea',
+        html: `<p>Si quieres hacer EMDR de verdad sin desplazarte, muchos terapeutas lo ofrecen por videollamada. Una revisión de 2024 de 16 estudios sobre EMDR a distancia, la mayoría dirigidos por un terapeuta, lo consideró viable y prometedor, aunque muchos de los estudios eran pequeños. Aquí explicamos <a href="../find-emdr-therapist/">cómo encontrar un terapeuta EMDR</a> y comprobar su formación.</p>`,
       },
       {
         h: 'Si no puedes pagar una terapia',
@@ -398,11 +425,11 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
       },
     ],
     faq: [
-      { q: '¿Es peligroso el auto-EMDR?', a: 'Para el estrés cotidiano, acompañado de imágenes tranquilas, el riesgo es bajo. Con recuerdos traumáticos puede despertar emociones intensas sin nadie que te ayude a recuperar la calma, y por eso los organismos profesionales lo desaconsejan.' },
+      { q: '¿Es seguro hacer EMDR por mi cuenta?', a: 'Los toques lentos acompañados de una imagen tranquila tienen poco riesgo para la mayoría de las personas con estrés cotidiano. Procesar un recuerdo traumático a solas no se aconseja: puede despertar emociones intensas sin nadie que te ayude a recuperar la calma. Francine Shapiro, creadora del EMDR, decía que los recuerdos solo deben procesarse con un terapeuta con formación.' },
+      { q: '¿Puedo hacer EMDR con vídeos de YouTube o una aplicación?', a: 'Un vídeo o una aplicación pueden darte el movimiento, los sonidos o los toques de izquierda a derecha. No pueden evaluarte, notar que algo te desborda ni ayudarte a recuperar la calma. Úsalos solo con algo tranquilo en mente, nunca para trabajar un recuerdo doloroso.' },
       { q: '¿Qué hago si algo me desborda?', a: 'Para de inmediato. Abre los ojos, presiona los pies contra el suelo, nombra cinco cosas que puedas ver y suelta el aire despacio. Si el malestar continúa, contacta con alguien de tu confianza o con una línea de ayuda en crisis.' },
-      { q: '¿Las aplicaciones de EMDR sustituyen a la terapia?', a: 'No. Pueden ofrecer la estimulación de izquierda a derecha y ejercicios calmantes, pero no la evaluación, la orientación y la seguridad que aporta un terapeuta.' },
     ],
-    sources: ['waterman', 'shapiro', 'yunitri'],
+    sources: ['waterman', 'kaptan', 'moench', 'shapiro'],
   },
 
   'box-breathing': {
