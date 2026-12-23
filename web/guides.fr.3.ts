@@ -303,7 +303,7 @@ export const GUIDE_PAGES_FR_3: Record<string, GuidePage> = {
 <li><strong>Vos progrès.</strong> Un relevé privé de ce que vous avez pratiqué et de ce que vous ressentiez avant et après.</li>
 </ol>` },
       { h: "Ce dont vous avez besoin", html: `<p>Un téléphone, une tablette ou un ordinateur avec un navigateur. Rien à installer, aucun compte à créer. Les écouteurs ne servent que pour les sons qui passent d’une oreille à l’autre. Après la première visite, l’outil fonctionne aussi sans connexion internet.</p>
-<p>Tout ce que vous saisissez reste sur votre appareil. Calmtide n’a pas de publicité et ne vous suit pas.</p>` },
+<p>Tout ce que vous saisissez reste sur votre appareil. Calmtide n’a pas de publicité, et les visites ne sont comptées avec Google Analytics que si vous l’acceptez.</p>` },
       { h: "Ce que c’est, et ce que ce n’est pas", html: `<p>Calmtide est un outil d’auto-soin : des exercices apaisants issus de la phase de préparation de la thérapie EMDR, ainsi que la respiration guidée et l’ancrage dans le présent. Il est gratuit pour tout le monde.</p>
 <p>Ce n’est pas une thérapie, et il ne vous demande jamais de faire remonter un souvenir pénible. Le travail sur les souvenirs douloureux doit se faire avec un thérapeute formé. Si vous êtes en danger ou si vous pensez à mettre fin à vos jours, appelez maintenant le numéro d’urgence de votre pays.</p>` },
     ],

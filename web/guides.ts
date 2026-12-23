@@ -1276,7 +1276,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <li><strong>Your progress.</strong> A private record of what you practised and how you felt before and after.</li>
 </ol>` },
       { h: "What you need", html: `<p>A phone, tablet or computer with a web browser. There is nothing to install and no account to create. Headphones are needed only for the left-right sounds. After the first visit it also works with no internet connection.</p>
-<p>Everything you enter stays on your own device. Calmtide has no adverts and does not track you.</p>` },
+<p>Everything you enter stays on your own device. Calmtide has no adverts, and visits are counted with Google Analytics only if you agree.</p>` },
       { h: "What it is, and what it is not", html: `<p>Calmtide is a self-care tool: calming exercises taken from the preparation stage of EMDR therapy, plus paced breathing and grounding. It is free for everyone.</p>
 <p>It is not therapy, and it never asks you to bring up a distressing memory. Working through painful memories should be done with a trained therapist. If you are in danger or thinking about ending your life, call your local emergency number now.</p>` },
     ],

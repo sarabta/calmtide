@@ -53,8 +53,8 @@ Calmtide ranks best in Arabic, and there are few free Arabic tools like it.
 > I came across your page on [their topic, for example "coping with panic attacks"] and found it really helpful.
 >
 > I run Calmtide (calmtide.org), a free tool for easing anxiety. It offers guided calming exercises from the
-> preparation stage of EMDR therapy, paced breathing and grounding. There is no sign-up, no adverts and no
-> tracking: everything stays on the person's own device. It works in English, Arabic, Spanish and French, on any
+> preparation stage of EMDR therapy, paced breathing and grounding. There is no sign-up and no adverts, and
+> nothing a person types ever leaves their own device (visits are counted only with consent). It works in English, Arabic, Spanish and French, on any
 > phone or computer, and is clear that it is a self-care tool, not therapy.
 >
 > If you think it would help your readers, I would be grateful if you considered adding it to your list of
@@ -94,8 +94,8 @@ Calmtide ranks best in Arabic, and there are few free Arabic tools like it.
 > اطّلعتُ على [صفحتكم/مقالكم عن …] ووجدته مفيدًا جدًا.
 >
 > أعمل على موقع Calmtide (calmtide.org)، وهو أداة مجانية بالعربية لتخفيف القلق، فيها تمارين تهدئة موجَّهة مأخوذة من
-> مرحلة التحضير في علاج EMDR، وتمارين التنفّس والتأريض. لا يحتاج إلى تسجيل، ولا إعلانات فيه، ولا يجمع أي بيانات:
-> كل شيء يبقى على جهاز المستخدم. ويعمل على الهاتف والحاسوب، ويوضّح أنه أداة للعناية الذاتية وليس علاجًا.
+> مرحلة التحضير في علاج EMDR، وتمارين التنفّس والتأريض. لا يحتاج إلى تسجيل، ولا إعلانات فيه، ولا يُرسل شيئًا مما يكتبه المستخدم:
+> كل ما يدخله يبقى على جهازه (وتُعدّ الزيارات فقط بموافقته). ويعمل على الهاتف والحاسوب، ويوضّح أنه أداة للعناية الذاتية وليس علاجًا.
 >
 > إن رأيتم أنه قد يفيد [طلابكم/جمهوركم/المستفيدين من خدماتكم]، يسعدني أن تضيفوه إلى قائمة المصادر لديكم. أقرب صفحة
 > لموضوعكم هي على الأرجح: [مثلًا calmtide.org/ar/panic-attack-grounding/]
@@ -107,11 +107,11 @@ Calmtide ranks best in Arabic, and there are few free Arabic tools like it.
 ### D. A short post for a group or community (where promotion is allowed)
 
 > I made a free tool for anxiety and panic attacks, with slow breathing, grounding and the butterfly hug. No
-> sign-up, no adverts, nothing leaves your phone, and it works in Arabic too: calmtide.org. It isn't therapy, but
+> sign-up, no adverts, nothing you type leaves your phone, and it works in Arabic too: calmtide.org. It isn't therapy, but
 > it can help in a hard moment. Feedback welcome.
 
-> صنعتُ أداة مجانية لتخفيف القلق ونوبات الهلع: تنفّس بطيء وتأريض وعناق الفراشة. بلا تسجيل ولا إعلانات، ولا شيء
-> يغادر هاتفك، وهي بالعربية: calmtide.org. ليست علاجًا، لكنها قد تساعد في اللحظة الصعبة. يسعدني سماع رأيكم.
+> صنعتُ أداة مجانية لتخفيف القلق ونوبات الهلع: تنفّس بطيء وتأريض وعناق الفراشة. بلا تسجيل ولا إعلانات، ولا شيء مما
+> تكتبه يغادر هاتفك، وهي بالعربية: calmtide.org. ليست علاجًا، لكنها قد تساعد في اللحظة الصعبة. يسعدني سماع رأيكم.
 
 ---
 

@@ -1,6 +1,6 @@
 # Calmtide
 
-> Calmtide (https://calmtide.org) is a free, private web and desktop tool for easing anxiety. It offers slow left-right (bilateral) stimulation paired with calming imagery, drawn from the preparation phase of EMDR therapy, plus paced breathing and grounding exercises. There is no subscription, account, advert or tracking. It is available in English and Arabic and works offline.
+> Calmtide (https://calmtide.org) is a free, private web and desktop tool for easing anxiety. It offers slow left-right (bilateral) stimulation paired with calming imagery, drawn from the preparation phase of EMDR therapy, plus paced breathing and grounding exercises. There is no subscription, account or advert, and nothing a person enters leaves their device; visits are counted with Google Analytics only when the visitor agrees. It is available in English, Arabic, Spanish and French, works offline, and has a version for TVs at https://calmtide.org/tv/.
 
 Calmtide is a self-care tool. It is not EMDR therapy, not a medical device, and does not diagnose, treat or cure any condition. It never asks the user to bring up a distressing memory; reprocessing traumatic memories should be done with a trained EMDR clinician. Self-guided stimulation is deliberately limited to slow, short sets.
 
