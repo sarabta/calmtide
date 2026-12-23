@@ -50,6 +50,9 @@ export const SOURCES: Record<string, string> = {
   niceSocial: "National Institute for Health and Care Excellence (2013). Social anxiety disorder: recognition, assessment and treatment. Clinical guideline CG159.",
   whoStress: "World Health Organization (2020). Doing What Matters in Times of Stress: an illustrated guide. Geneva: WHO.",
   bootzin: "Bootzin R. (1972). Stimulus control treatment for insomnia. Proceedings of the American Psychological Association, 7.",
+  scullin: "Scullin M. et al. (2018). The effects of bedtime writing on difficulty falling asleep: a polysomnographic study comparing to-do lists and completed activity lists. Journal of Experimental Psychology: General, 147(1).",
+  clevelandNight: "Cleveland Clinic. Nocturnal panic attacks. my.clevelandclinic.org.",
+  mayoNight: "Mayo Clinic. Nighttime panic attacks: what causes them? mayoclinic.org.",
   harvey: "Harvey A. (2002). A cognitive model of insomnia. Behaviour Research and Therapy, 40(8).",
 };
 
@@ -502,9 +505,9 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
   },
 
   '5-4-3-2-1-grounding': {
-    metaTitle: '5-4-3-2-1 grounding technique: steps and a free guide',
+    metaTitle: '5-4-3-2-1 grounding technique for anxiety: the 5 steps',
     description:
-      '5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste: the grounding technique for anxiety and panic, guided free.',
+      'Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste. Follow the steps, or tap through a free guided version.',
     h1: 'The 5-4-3-2-1 grounding technique',
     lead: 'When anxiety pulls you into your head, your senses can bring you back to the room. The 5-4-3-2-1 technique gives you a simple order to follow.',
     start: 'grounding',
@@ -522,6 +525,12 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 </ol>
 <p>Finish with three slow breaths, letting each out-breath run long.</p>`,
       },
+      { h: "An example, and when to use it", html: `<p>You may also see this called the 54321 technique or the five senses exercise. On a bus, it might sound like this: “I can see a red coat, a window, a phone, a shoe, a tree. I can feel the seat, my bag, my sleeve, the floor. I can hear the engine, a voice, a door. I can smell coffee and rain. I can taste mint.”</p>
+<ul>
+<li><strong>During panic:</strong> start with one long out-breath, then the five things you can see. See <a href="../panic-attack-grounding/">what to do in a panic attack</a>.</li>
+<li><strong>In bed:</strong> use touch and sound more than sight. See <a href="../anxiety-at-night/">anxiety at night</a>.</li>
+<li><strong>At work or in class:</strong> do it silently. Nobody needs to know.</li>
+</ul>` },
       {
         h: 'Why it helps',
         html: `<p>Anxiety and panic drag attention towards what might happen next. Naming what is in front of you gives your attention a different job, in the present, where things are usually more manageable than they feel. The counting adds just enough structure to follow when thinking is hard.</p>`,
@@ -733,7 +742,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       },
       {
         h: 'When to use it',
-        html: `<p>At bedtime, after waking in the night, or when you have a minute to slow down. It is not well suited to the first moments of a panic attack, when a long hold can feel like too much; start with slow exhales and grounding instead.</p>`,
+        html: `<p>At bedtime, after waking in the night, or when you have a minute to slow down. It is not well suited to the first moments of a panic attack, when a long hold can feel like too much; start with slow exhales and grounding instead. If worry is what keeps you awake, see <a href="../anxiety-at-night/">how to calm anxiety at night</a>.</p>`,
       },
     ],
     faq: [
@@ -761,7 +770,8 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <li><strong>Name what you can see.</strong> Five things in front of you, out loud if you can.</li>
 <li><strong>Remind yourself:</strong> this is panic, it peaks and it passes, usually within minutes.</li>
 <li><strong>Stay where you are if it is safe.</strong> Let the wave pass before you move on.</li>
-</ol>`,
+</ol>
+<p>If panic woke you from sleep, see also <a href="../anxiety-at-night/">anxiety at night</a>.</p>`,
       },
       {
         h: 'When to get medical help',
@@ -914,6 +924,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       {
         h: 'For worry and trouble sleeping',
         html: `<ul>
+<li><strong><a href="../anxiety-at-night/">Anxiety at night</a>.</strong> What to do when racing thoughts keep you awake.</li>
 <li><strong><a href="../container-exercise/">The container</a>.</strong> Set worries aside until a better time.</li>
 <li><strong><a href="../4-7-8-breathing/">4-7-8 breathing</a>.</strong> A slow pattern for winding down at bedtime.</li>
 <li><strong><a href="../calm-place-exercise/">The calm place</a>.</strong> A mental place to return to.</li>
@@ -1000,7 +1011,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <li><strong>Anxious right now:</strong> longer exhale or cyclic sighing. No breath-holding, quick to learn.</li>
 <li><strong>Before something stressful:</strong> box breathing, for the steadying effect of counting.</li>
 <li><strong>A daily habit:</strong> coherent breathing for five to ten minutes.</li>
-<li><strong>Cannot sleep:</strong> 4-7-8 or longer exhale.</li>
+<li><strong>Cannot sleep:</strong> 4-7-8 or longer exhale. See <a href="../anxiety-at-night/">anxiety at night</a>.</li>
 </ul>
 <p>The best one is the one you will actually do. Try each for two minutes and keep the one that feels easiest.</p>` },
       { h: "How to do it well", html: `<ul>
@@ -1096,6 +1107,21 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <li><strong>If twenty minutes pass, get up.</strong> Sit somewhere dim and do something quiet until you feel sleepy, then go back. This keeps your bed linked with sleep, not with struggling.</li>
 <li><strong>Do not try to force sleep.</strong> Aim to rest comfortably. Sleep comes more easily when you stop chasing it.</li>
 </ol>` },
+      { h: "How to stop racing thoughts at night", html: `<p>You cannot switch a busy brain off, and pushing a thought away tends to bring it back. It works better to give your mind something else to do. Pick one of these:</p>
+<ul>
+<li><strong>Write tomorrow's list.</strong> Before bed, spend five minutes writing down what you need to do in the next few days. In a one-night sleep-lab study of 57 healthy young adults, people who did this fell asleep about nine minutes sooner than people who wrote about tasks they had finished. It was a small study, but the method costs nothing.</li>
+<li><strong>Put the worry away until morning.</strong> The <a href="../container-exercise/">container exercise</a> has you picture a strong box, place the worry inside and close it.</li>
+<li><strong>Use your senses in the dark.</strong> Notice the weight of the blanket, the pillow under your head, the furthest sound you can hear. This is <a href="../5-4-3-2-1-grounding/">5-4-3-2-1 grounding</a>, done lying down.</li>
+<li><strong>Count your out-breaths.</strong> Count from one to ten, then start again. When a thought pulls you away, go back to one. Losing count is normal.</li>
+</ul>` },
+      { h: "If a panic attack wakes you at night", html: `<p>Panic can wake you from sleep with a pounding heart, sweating and short breath, even without a bad dream. It is frightening, but it usually peaks in less than ten minutes and then fades.</p>
+<ol>
+<li><strong>Sit up and turn on a soft light.</strong> Put your feet on the floor and look around the room.</li>
+<li><strong>Make each out-breath long and slow.</strong> Leave out the long hold in 4-7-8 breathing for now; it can feel like too much during panic.</li>
+<li><strong>Tell yourself what it is.</strong> This is panic. It rises, and it passes.</li>
+<li><strong>Wait until your body settles</strong> before you lie down again. That can take a while.</li>
+</ol>
+<p><strong>Call your local emergency number</strong> if you have chest pain or pressure, fainting, or trouble breathing that does not ease, or if this is new and you are not sure what it is. If it keeps happening, see a doctor: sleep apnoea, asthma and thyroid problems can feel similar. More steps are in <a href="../panic-attack-grounding/">what to do in a panic attack</a>.</p>` },
       { h: "Why it is worse at night", html: `<p>During the day your attention is taken up. In bed there is nothing to compete with worries, so they fill the space. Tiredness also makes problems look larger and harder to solve than they will in the morning.</p>
 <p>Then a loop starts: worrying keeps you alert, being alert keeps you awake, and being awake becomes one more thing to worry about. The steps above are aimed at breaking that loop.</p>` },
       { h: "Earlier in the evening", html: `<ul>
@@ -1105,14 +1131,17 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <li><strong>Keep the same getting-up time,</strong> even after a bad night.</li>
 <li><strong>Relax the body.</strong> <a href="../progressive-muscle-relaxation/">Progressive muscle relaxation</a> or the <a href="../light-stream-exercise/">light stream</a> in bed.</li>
 </ul>` },
-      { h: "When to see a doctor", html: `<p>See a doctor if poor sleep lasts more than a few weeks and affects your days, if you wake in panic often, or if low mood comes with it. Insomnia and anxiety both respond well to treatment.</p>` },
+      { h: "When to see a doctor", html: `<p>See a doctor if poor sleep lasts more than a few weeks and affects your days, if you wake in panic often, or if low mood comes with it. Insomnia and anxiety both respond well to treatment.</p>
+<p>If the night brings thoughts of hurting yourself or ending your life, do not wait for morning. Call your local emergency number or a crisis line, or wake someone you trust.</p>` },
     ],
     faq: [
+      { q: "How do I stop my mind racing at night?", a: "Give it a small job instead of fighting it: write down tomorrow's tasks, count your out-breaths, or notice what you can feel and hear. If you are still awake after about twenty minutes, get up for a while." },
+      { q: "How can I calm anxiety in the middle of the night?", a: "Breathe out slowly for longer than you breathe in, turn the clock away, and write the worry down in one line. If you feel tense and wide awake, sit somewhere dim until you are sleepy." },
       { q: "Why do I get anxiety when I try to sleep?", a: "With nothing else to attend to, the mind turns to unfinished worries, and tiredness makes them feel bigger. Worrying about not sleeping then adds to it." },
       { q: "Is it better to stay in bed or get up?", a: "If you have been awake for about twenty minutes and feel tense, getting up for a short while usually helps more than lying there trying." },
       { q: "Does 4-7-8 breathing help you sleep?", a: "Many people find it relaxing, and slow breathing in general lowers arousal. The 4-7-8 pattern itself has not been tested much in sleep studies." },
     ],
-    sources: ["harvey", "bootzin", "borkovec", "fincham"],
+    sources: ["harvey", "bootzin", "borkovec", "fincham", "scullin", "clevelandNight", "mayoNight"],
   },
   "test-anxiety": {
     metaTitle: "How to calm nerves before an exam: test anxiety tips",
@@ -1179,7 +1208,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <p>Finish by scanning from head to feet. Where tension is left, breathe out and let that place soften. The whole sequence takes ten to fifteen minutes.</p>` },
       { h: "A five-minute version", html: `<p>Work in four blocks: both arms and hands together; face and neck; chest, shoulders and stomach; both legs and feet. Tense each block for five seconds and release for fifteen. Once you know the feeling, you can skip the tensing and simply release each area in turn.</p>` },
       { h: "What it is good for", html: `<p>Studies find that progressive muscle relaxation increases relaxation and reduces stress, and it is a standard part of treatment for anxiety and for trouble sleeping. It suits people who carry anxiety in the body: tight shoulders, clenched jaw, restless legs.</p>
-<p>It works better with practice. Once a day for a week or two is a fair trial. In bed it pairs well with a slow <a href="../breathing-exercises-for-anxiety/">breathing exercise</a> or the <a href="../light-stream-exercise/">light stream</a>.</p>` },
+<p>It works better with practice. Once a day for a week or two is a fair trial. In bed it pairs well with a slow <a href="../breathing-exercises-for-anxiety/">breathing exercise</a> or the <a href="../light-stream-exercise/">light stream</a>. If your mind is the part that will not settle, see <a href="../anxiety-at-night/">how to stop racing thoughts at night</a>.</p>` },
     ],
     faq: [
       { q: "How long does progressive muscle relaxation take?", a: "The full version takes ten to fifteen minutes. The short four-block version takes about five." },

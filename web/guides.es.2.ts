@@ -75,6 +75,12 @@ export const GUIDE_PAGES_ES_2: Record<string, GuidePage> = {
 </ol>
 <p>Termina con tres respiraciones lentas, dejando que cada exhalación se alargue.</p>`,
       },
+      { h: "Un ejemplo y cuándo usarla", html: `<p>También la verás como técnica 54321 o ejercicio de los cinco sentidos. En un autobús podría sonar así: «Veo un abrigo rojo, una ventana, un teléfono, un zapato, un árbol. Siento el asiento, mi bolso, la manga, el suelo. Oigo el motor, una voz, una puerta. Huelo café y lluvia. Noto sabor a menta».</p>
+<ul>
+<li><strong>Durante el pánico:</strong> empieza con una exhalación larga y sigue con las cinco cosas que ves. Consulta <a href="../panic-attack-grounding/">qué hacer en un ataque de pánico</a>.</li>
+<li><strong>En la cama:</strong> usa el tacto y el oído más que la vista. Consulta <a href="../anxiety-at-night/">ansiedad por la noche</a>.</li>
+<li><strong>En el trabajo o en clase:</strong> hazla en silencio. Nadie tiene por qué enterarse.</li>
+</ul>` },
       {
         h: 'Por qué ayuda',
         html: `<p>La ansiedad y el pánico arrastran la atención hacia lo que podría pasar después. Nombrar lo que tienes delante le da a tu atención otra tarea, en el presente, donde las cosas suelen ser más manejables de lo que parecen. Contar añade la estructura justa para poder seguirla cuando cuesta pensar.</p>`,
@@ -228,6 +234,7 @@ export const GUIDE_PAGES_ES_2: Record<string, GuidePage> = {
       {
         h: 'Para las preocupaciones y los problemas de sueño',
         html: `<ul>
+<li><strong><a href="../anxiety-at-night/">Ansiedad por la noche</a>.</strong> Qué hacer cuando los pensamientos acelerados no te dejan dormir.</li>
 <li><strong><a href="../container-exercise/">El contenedor</a>.</strong> Aparta las preocupaciones hasta un momento mejor.</li>
 <li><strong><a href="../4-7-8-breathing/">Respiración 4-7-8</a>.</strong> Un patrón lento para ir bajando el ritmo a la hora de acostarte.</li>
 <li><strong><a href="../calm-place-exercise/">El lugar tranquilo</a>.</strong> Un lugar mental al que volver.</li>
@@ -267,7 +274,8 @@ export const GUIDE_PAGES_ES_2: Record<string, GuidePage> = {
 <li><strong>Nombra lo que ves.</strong> Cinco cosas que tengas delante, en voz alta si puedes.</li>
 <li><strong>Recuérdate:</strong> esto es pánico, llega a un máximo y pasa, normalmente en cuestión de minutos.</li>
 <li><strong>Quédate donde estás si es seguro.</strong> Deja que la oleada pase antes de seguir con lo que estabas haciendo.</li>
-</ol>`,
+</ol>
+<p>Si el pánico te ha despertado, consulta también <a href="../anxiety-at-night/">ansiedad por la noche</a>.</p>`,
       },
       {
         h: 'Cuándo pedir ayuda médica',
@@ -335,7 +343,7 @@ export const GUIDE_PAGES_ES_2: Record<string, GuidePage> = {
       },
       {
         h: 'Cuándo usarla',
-        html: `<p>A la hora de acostarte, tras despertarte por la noche o cuando tengas un minuto para bajar el ritmo. No es muy adecuada para los primeros momentos de un ataque de pánico, cuando una retención larga puede resultar demasiado; empieza mejor con exhalaciones lentas y anclaje al presente.</p>`,
+        html: `<p>A la hora de acostarte, tras despertarte por la noche o cuando tengas un minuto para bajar el ritmo. No es muy adecuada para los primeros momentos de un ataque de pánico, cuando una retención larga puede resultar demasiado; empieza mejor con exhalaciones lentas y anclaje al presente. Si lo que no te deja dormir es la preocupación, consulta <a href="../anxiety-at-night/">cómo calmar la ansiedad por la noche</a>.</p>`,
       },
     ],
     faq: [
