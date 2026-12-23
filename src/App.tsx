@@ -90,7 +90,13 @@ export function App() {
 
   if (!data.onboardedAt) {
     // Website visitors first see what Calmtide is and that it is free; the desktop app goes straight to setup.
-    if (!bridge.isDesktop && !entered) return <About onStart={() => setEntered(true)} />;
+    if (!bridge.isDesktop && !entered) {
+      const start = (exercise?: string) => {
+        if (exercise) setView({ name: 'run', id: exercise });
+        setEntered(true);
+      };
+      return <About onStart={start} />;
+    }
     return <Onboarding startPage={bridge.isDesktop ? 0 : 1} />;
   }
 

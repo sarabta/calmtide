@@ -5,10 +5,14 @@ import { detectLang, getLang, missing, setLang } from './lib/i18n';
 import { flush, getData, loadStore, update } from './lib/store';
 import { themeChosenElsewhere } from './lib/theme';
 import { startOfflineSupport } from './lib/update';
+import { motionOff, setMotion } from './lib/motion';
 import './styles.css';
+import './scene.css';
 
 // Lets tests confirm that nothing on screen fell back to English while Arabic is selected.
 (window as unknown as { calmtideMissingText: Set<string> }).calmtideMissingText = missing;
+
+setMotion(!motionOff());
 
 void loadStore().then(async () => {
   // Day or night view switched on a guide page carries over into the app.

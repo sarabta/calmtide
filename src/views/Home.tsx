@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { Go } from '../App';
+import { Glyph, type GlyphName } from '../components/Glyph';
 import { Icon } from '../components/Icon';
+import { Scene } from '../components/Scene';
 import { Sud } from '../components/Sud';
 import { allExercises, exerciseById, suggestFor, type Category, type Exercise } from '../content/exercises';
 import { computeStats, useData } from '../lib/store';
@@ -8,10 +10,18 @@ import { t } from '../lib/i18n';
 
 const CATEGORY_LABEL: Record<Category, string> = { resource: 'Resource', breath: 'Breathing', ground: 'Grounding' };
 
+const CATEGORY_GLYPH: Record<Category, GlyphName> = { resource: 'place', breath: 'breath', ground: 'ground' };
+/** Exercises whose movement says more than their category does. */
+const OWN_GLYPH: Record<string, GlyphName> = { 'butterfly-hug': 'sway', 'breath-478': 'night' };
+
 export function ExerciseCard({ ex, go, featured }: { ex: Exercise; go: Go; featured?: boolean }) {
+  const glyph = OWN_GLYPH[ex.id] ?? CATEGORY_GLYPH[ex.category];
   return (
-    <button className={`card exercise ${featured ? 'featured' : ''}`} onClick={() => go({ name: 'run', id: ex.id })}>
-      <span className={`tag tag-${ex.category}`}>{t(CATEGORY_LABEL[ex.category])}</span>
+    <button className={`card exercise tone-${glyph} ${featured ? 'featured' : ''}`} onClick={() => go({ name: 'run', id: ex.id })}>
+      <span className="card-top">
+        <span className={`tag tag-${ex.category}`}>{t(CATEGORY_LABEL[ex.category])}</span>
+        <Glyph name={glyph} />
+      </span>
       <strong>{ex.title}</strong>
       <span className="card-text">{featured ? ex.goodFor : ex.tagline}</span>
       <span className="card-foot">
@@ -35,7 +45,8 @@ export function Home({ go }: { go: Go }) {
 
   return (
     <div className="page">
-      <header className="page-head">
+      <header className="page-head home-head">
+        <Scene />
         <h1>{t(greeting())}</h1>
         <p className="lead">{t('A few quiet minutes, free for everyone. Check in first, and Calmtide will suggest where to start.')}</p>
       </header>

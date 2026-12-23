@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 
-const DATA_ARRAYS = new Set(['NAV', 'CATEGORY_LABEL', 'SENSES', 'PATHS', 'SHAPES', 'TONES', 'SUPPORT_LINES', 'GROUND_STEPS', 'EVIDENCE', 'SAFETY', 'INSIDE', 'FREE_MEANS', 'WHO', 'FALLBACK', 'BREATH_PATTERNS', 'groups']);
+const DATA_ARRAYS = new Set(['NAV', 'CATEGORY_LABEL', 'SENSES', 'PATHS', 'SHAPES', 'TONES', 'SUPPORT_LINES', 'GROUND_STEPS', 'EVIDENCE', 'SAFETY', 'INSIDE', 'FEELINGS', 'FREE_MEANS', 'WHO', 'FALLBACK', 'BREATH_PATTERNS', 'groups']);
 const DATA_FUNCS = new Set(['greeting', 'suggestFor']);
 const SKIP_PROPS = new Set(['name', 'icon', 'id', 'kind', 'slug', 'ids', 'sense_id']);
 

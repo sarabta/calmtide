@@ -1,0 +1,704 @@
+/* Colour and gentle movement: the tide scene, the breathing moon, and the small moving pictures on cards.
+ * Everything here moves slowly, never flashes, and stops when the device asks for less motion. */
+:root {
+  --sky: linear-gradient(180deg, #14183c 0%, #2b2560 46%, #573a7c 100%);
+  --sky-glow: rgba(255, 146, 116, 0.75);
+  --sky-text: #fbf6ff;
+  --sky-muted: #dcd5f0;
+  --sky-accent: #ffcf8f;
+  --sky-accent-ink: #2b1a3a;
+  --orb: radial-gradient(circle at 36% 30%, #fffdf3, #ffe9bd 58%, #ffcf96);
+  --orb-halo: rgba(255, 214, 160, 0.3);
+  --wave-1: #6a5bb0;
+  --wave-2: #3d7fae;
+  --wave-3: #1f8f93;
+  --teal: #5fd3c4;
+  --sky-blue: #7fb6ff;
+  --lilac: #c4a2ff;
+  --coral: #ff9a86;
+  --gold: #ffc861;
+  --rose: #ff9cc2;
+  --tint: 26%;
+  --band: #241f47;
+}
+:root[data-theme='light'] {
+  --sky: linear-gradient(180deg, #a9def2 0%, #d3eff0 48%, #ffe6c4 100%);
+  --sky-glow: rgba(255, 190, 120, 0.85);
+  --sky-text: #14303b;
+  --sky-muted: #35525d;
+  --sky-accent: #17695f;
+  --sky-accent-ink: #ffffff;
+  --orb: radial-gradient(circle at 36% 30%, #fffbe0, #ffe08a 55%, #ffc35c);
+  --orb-halo: rgba(255, 205, 110, 0.38);
+  --wave-1: #9fdcdc;
+  --wave-2: #62bfc6;
+  --wave-3: #2f9aa3;
+  --teal: #12897b;
+  --sky-blue: #2f74d0;
+  --lilac: #7a50c7;
+  --coral: #d9573f;
+  --gold: #b87a00;
+  --rose: #c43d78;
+  --tint: 15%;
+  --band: #ffe9c4;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the scene ---------- */
+.scene {
+  --glow-x: 76%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(60% 62% at var(--glow-x) 78%, var(--sky-glow), transparent 72%), var(--sky);
+}
+[dir='rtl'] .scene {
+  --glow-x: 24%;
+}
+.scene-stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.75;
+  animation: twinkle 7s ease-in-out infinite;
+}
+.scene-cloud {
+  display: none;
+  position: absolute;
+  width: 190px;
+  height: 46px;
+  border-radius: 46px;
+  background: #fff;
+  opacity: 0.7;
+  animation: drift 60s ease-in-out infinite alternate;
+}
+.scene-cloud::before {
+  content: '';
+  position: absolute;
+  left: 44px;
+  bottom: 12px;
+  width: 84px;
+  height: 66px;
+  border-radius: 50%;
+  background: inherit;
+}
+.scene-cloud.one {
+  top: 13%;
+  left: 47%;
+}
+.scene-cloud.two {
+  top: 27%;
+  left: 84%;
+  scale: 0.7;
+  animation-duration: 85s;
+}
+[data-theme='light'] .scene-stars {
+  display: none;
+}
+[data-theme='light'] .scene-cloud {
+  display: block;
+}
+.scene-tide {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.wave {
+  position: absolute;
+  left: 0;
+  width: max(200%, 1800px);
+  height: 300px;
+  animation: flow 30s linear infinite;
+}
+.wave-1 {
+  bottom: -156px;
+  fill: var(--wave-1);
+  opacity: 0.85;
+  animation-duration: 46s;
+}
+.wave-2 {
+  bottom: -190px;
+  fill: var(--wave-2);
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+.wave-3 {
+  bottom: -222px;
+  fill: var(--wave-3);
+  animation-duration: 25s;
+}
+.wave-4 {
+  bottom: -262px;
+  fill: var(--bg);
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+.scene-boat {
+  position: absolute;
+  bottom: 106px;
+  left: 58%;
+  width: 54px;
+  transform-origin: 50% 90%;
+  animation: bob 7s ease-in-out infinite;
+}
+[dir='rtl'] .scene-boat {
+  left: 38%;
+}
+.scene-boat .sail {
+  fill: #fff6e6;
+}
+.scene-boat .small {
+  fill: #ffb59c;
+}
+.scene-boat .hull {
+  fill: #7b3350;
+}
+
+@keyframes flow {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-120px);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(4deg);
+  }
+}
+
+/* ---------- front page: opening ---------- */
+.about-top {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--sky-text);
+  --text: var(--sky-text);
+  --muted: var(--sky-muted);
+  --accent: var(--sky-accent);
+  --accent-ink: var(--sky-accent-ink);
+}
+.about:not(.is-landing) .about-top {
+  border-radius: 22px;
+  padding: 36px 32px 0;
+}
+.about.is-landing > .about-top {
+  max-width: none;
+  padding: 0;
+}
+.about-top .about-nav,
+.about.is-landing .about-top .about-hero {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding-inline: 28px;
+}
+.about-top .about-hero {
+  padding-top: 20px;
+  padding-bottom: 210px;
+}
+.about.is-landing .about-top .about-hero {
+  min-height: calc(100dvh - 70px);
+}
+.about-top .btn.ghost:hover:not(:disabled),
+.about-top select.lang-select:hover {
+  background: color-mix(in srgb, var(--sky-text) 14%, transparent);
+}
+
+.orb-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+}
+.orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(190px, 21vw, 250px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #3a2440;
+}
+.orb:focus-visible {
+  outline: 3px solid var(--sky-text);
+  outline-offset: 26px;
+}
+.orb-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--orb);
+  box-shadow: 0 0 0 18px color-mix(in srgb, var(--orb-halo) 60%, transparent), 0 0 0 42px color-mix(in srgb, var(--orb-halo) 32%, transparent), 0 0 110px 20px var(--orb-halo);
+  transform: scale(0.92);
+  animation: idle-breath 10s ease-in-out infinite;
+}
+.is-breathing .orb-disc {
+  animation: none;
+}
+.orb-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 78%;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.orb-text b {
+  font-size: 38px;
+  font-weight: 350;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.orb-note {
+  min-height: 1.6em;
+  padding: 5px 16px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--sky-text);
+}
+@keyframes idle-breath {
+  40% {
+    transform: scale(1);
+  }
+  0%,
+  100% {
+    transform: scale(0.92);
+  }
+}
+.motion-toggle {
+  position: absolute;
+  inset-inline-end: 18px;
+  bottom: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 30px;
+  background: rgba(10, 22, 40, 0.62);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- colour per kind of help ---------- */
+.tone-breath {
+  --tone: var(--sky-blue);
+}
+.tone-sway {
+  --tone: var(--lilac);
+}
+.tone-ground {
+  --tone: var(--coral);
+}
+.tone-checkin {
+  --tone: var(--gold);
+}
+.tone-pair {
+  --tone: var(--teal);
+}
+.tone-night {
+  --tone: var(--rose);
+}
+.tone-place {
+  --tone: var(--teal);
+}
+
+.feelings {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.about.is-landing > .feelings {
+  padding-top: 26px;
+}
+.feelings h2,
+.about-inside h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.02em;
+}
+html[lang='ar'] .feelings h2,
+html[lang='ar'] .about-inside h2 {
+  letter-spacing: 0;
+}
+.feelings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.feeling {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--tone) var(--tint), var(--surface));
+  text-align: start;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.feeling:hover {
+  transform: translateY(-4px);
+  border-color: var(--tone);
+}
+.feeling strong {
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.feeling > span,
+.about-list dd {
+  color: color-mix(in srgb, var(--text) 78%, transparent);
+}
+
+.about-inside {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.about-inside .about-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+.about-inside .about-list > div {
+  grid-column: span 2;
+  padding: 22px;
+  border: 0;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--tone) var(--tint), var(--surface));
+}
+.about-inside .about-list > div:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.about-inside dt {
+  margin-top: 14px;
+}
+/* A band of colour across the whole window, without the text leaving its column. */
+.is-landing .about-split.band {
+  border-top: 0;
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+.band .about-ticks .icon {
+  color: var(--gold);
+}
+
+.about.is-landing > .about-cta {
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+  align-items: center;
+  text-align: center;
+  padding-top: 72px;
+  padding-bottom: 190px;
+  border: 0;
+  color: var(--sky-text);
+  --muted: var(--sky-muted);
+  --accent: var(--sky-accent);
+  --accent-ink: var(--sky-accent-ink);
+}
+.about-cta .scene,
+.home-head .scene {
+  --glow-x: 50%;
+}
+
+/* ---------- small moving pictures ---------- */
+.glyph {
+  width: 96px;
+  height: 64px;
+  overflow: visible;
+  fill: var(--tone);
+}
+.glyph .line,
+.glyph .needle {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.glyph .line {
+  opacity: 0.4;
+}
+.glyph .soft {
+  opacity: 0.5;
+}
+.glyph .ring {
+  opacity: 0.2;
+}
+.glyph .mover,
+.glyph .ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.glyph-sway .mover {
+  animation: glyph-sway 2.6s ease-in-out infinite alternate;
+}
+.glyph-breath .mover,
+.glyph-breath .ring {
+  animation: glyph-breath 10s ease-in-out infinite;
+}
+.glyph-breath .r2 {
+  animation-delay: 0.3s;
+}
+.glyph-breath .r3 {
+  animation-delay: 0.6s;
+}
+.glyph-ground .step {
+  opacity: 0.9;
+  animation: glyph-step 9s ease-in-out infinite;
+}
+.glyph-checkin .needle {
+  transform-box: view-box;
+  transform-origin: 48px 52px;
+  transform: rotate(-30deg);
+  animation: glyph-needle 9s ease-in-out infinite;
+}
+.glyph-pair .mover {
+  animation: glyph-pair 3s ease-in-out infinite alternate;
+}
+.glyph-night .mover {
+  animation: glyph-rock 9s ease-in-out infinite alternate;
+}
+.glyph-night .star {
+  animation: twinkle 6s ease-in-out infinite;
+}
+.glyph-night .late {
+  animation-delay: -2s;
+}
+.glyph-night .later {
+  animation-delay: -4s;
+}
+.glyph-place .mover {
+  fill: var(--gold);
+  animation: glyph-rise 12s ease-in-out infinite alternate;
+}
+.glyph-place .back {
+  opacity: 0.5;
+}
+@keyframes glyph-sway {
+  from {
+    transform: translateX(-32px);
+  }
+  to {
+    transform: translateX(32px);
+  }
+}
+@keyframes glyph-breath {
+  0%,
+  100% {
+    transform: scale(0.72);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+@keyframes glyph-step {
+  0%,
+  30%,
+  100% {
+    opacity: 0.9;
+  }
+  12% {
+    opacity: 0.3;
+  }
+}
+@keyframes glyph-needle {
+  0%,
+  10%,
+  100% {
+    transform: rotate(48deg);
+  }
+  60%,
+  80% {
+    transform: rotate(-48deg);
+  }
+}
+@keyframes glyph-pair {
+  from {
+    transform: translateX(-9px);
+  }
+  to {
+    transform: translateX(9px);
+  }
+}
+@keyframes glyph-rock {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes glyph-rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- inside the app: home and exercise cards ---------- */
+.home-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 28px 28px 104px;
+  border-radius: 20px;
+  color: var(--sky-text);
+  --muted: var(--sky-muted);
+}
+.home-head .scene {
+  --bg: var(--wave-3);
+  --glow-x: 80%;
+}
+[dir='rtl'] .home-head .scene {
+  --glow-x: 20%;
+}
+.home-head .scene-tide {
+  top: 54px;
+  bottom: -54px;
+}
+.card.exercise {
+  background: color-mix(in srgb, var(--tone) calc(var(--tint) * 0.75), var(--surface));
+  border-color: transparent;
+}
+button.card.exercise:hover {
+  border-color: var(--tone);
+}
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+.card-top .glyph {
+  width: 72px;
+  height: 48px;
+}
+.stats .stat:nth-child(1) strong {
+  color: var(--sky-blue);
+}
+.stats .stat:nth-child(2) strong {
+  color: var(--lilac);
+}
+.stats .stat:nth-child(3) strong {
+  color: var(--coral);
+}
+.stats .stat:nth-child(4) strong {
+  color: var(--teal);
+}
+
+@media (max-width: 860px) {
+  .about-top .about-hero {
+    padding-bottom: 190px;
+    gap: 56px;
+  }
+  .about:not(.is-landing) .about-top {
+    padding: 24px 18px 0;
+  }
+  .about-top .about-nav,
+  .about.is-landing .about-top .about-hero {
+    padding-inline: 18px;
+  }
+  .orb {
+    width: 180px;
+  }
+  .feelings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .feeling {
+    padding: 14px;
+  }
+  .feeling .glyph {
+    width: 72px;
+    height: 48px;
+  }
+  .feeling strong {
+    font-size: 16px;
+  }
+  .feeling > span {
+    font-size: 14px;
+  }
+  .about-inside .about-list > div,
+  .about-inside .about-list > div:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+  .scene {
+    --glow-x: 50%;
+  }
+  [dir='rtl'] .scene {
+    --glow-x: 50%;
+  }
+  /* The words fill the sky on a phone, so keep it clear behind them. */
+  .about-top .scene-cloud {
+    top: 64%;
+    left: 70%;
+    scale: 0.6;
+  }
+  .about-top .scene-cloud.two {
+    top: 78%;
+    left: 2%;
+    scale: 0.45;
+  }
+  [data-theme='light'] :is(.home-head, .about-cta) .scene-cloud {
+    display: none;
+  }
+  .about-top .scene-stars,
+  .home-head .scene-stars,
+  .about-cta .scene-stars {
+    opacity: 0.45;
+  }
+  .scene-boat {
+    left: 14%;
+    width: 44px;
+  }
+  .home-head {
+    padding: 20px 18px 92px;
+  }
+}
+
+/* ---------- stillness ---------- */
+[data-motion='off'] :is(.scene, .orb, .glyph) * {
+  animation-play-state: paused !important;
+}
+[data-motion='off'] .orb-disc {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.scene, .orb, .glyph) * {
+    animation: none !important;
+  }
+}
