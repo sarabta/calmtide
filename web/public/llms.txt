@@ -50,6 +50,9 @@ Calmtide is a self-care tool. It is not EMDR therapy, not a medical device, and 
 - [Social anxiety](https://calmtide.org/social-anxiety/)
 - [How to relieve stress](https://calmtide.org/stress-relief/)
 - [PTSD symptoms and treatment: how EMDR therapy can help](https://calmtide.org/ptsd-and-emdr/)
+- [Nightmares: how to calm down after one and have fewer](https://calmtide.org/nightmares/)
+- [Heart palpitations from anxiety](https://calmtide.org/racing-heart-anxiety/)
+- [Fear of death](https://calmtide.org/fear-of-death/)
 
 Several guides carry a working tool at the top of the page (a breathing timer, a left-right moving dot, alternating tones, or a tapping pacer), so a reader can use it without opening the app.
 

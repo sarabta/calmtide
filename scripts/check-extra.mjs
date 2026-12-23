@@ -28,6 +28,8 @@ const known = new Set(GUIDES.map((x) => x.slug));
 const { EXERCISES } = await load('src/content/exercises.ts');
 if (g.slug !== slug) bad(`slug is "${g.slug}", expected "${slug}"`);
 if (known.has(slug)) bad(`"${slug}" already exists as a guide`);
+// The other guides in web/extra/ can be linked to as well.
+for (const x of (await load('web/extra/index.ts')).EXTRA_GUIDES) known.add(x.slug);
 const allSources = { ...SOURCES, ...g.sources };
 const en = g.pages.en;
 const starts = new Set(['free', 'clinician', ...EXERCISES.map((e) => e.id)]);

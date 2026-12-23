@@ -32,4 +32,8 @@ export const SOURCE_LINKS: Record<string, string> = {
   clevelandNight: 'https://my.clevelandclinic.org/health/diseases/22776-nocturnal-panic-attacks',
   mayoNight: 'https://www.mayoclinic.org/diseases-conditions/panic-attacks/expert-answers/panic-attacks/faq-20057984',
   harvey: 'https://doi.org/10.1016/s0005-7967(01)00061-4',
+  aasmNightmares: 'https://doi.org/10.5664/jcsm.7178',
+  mayoNightmares: 'https://www.mayoclinic.org/diseases-conditions/nightmare-disorder/symptoms-causes/syc-20353515',
+  nhsPalpitations: 'https://www.nhs.uk/symptoms/heart-palpitations/',
+  menziesDeath: 'https://doi.org/10.1017/S1754470X20000215',
 };
