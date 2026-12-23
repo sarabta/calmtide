@@ -13,7 +13,7 @@ const shots = process.env.CALMTIDE_SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
 /* ---- a plain static file server, like any web host ---- */
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain', '.mp3': 'audio/mpeg' };
 let release = 0; // raised by the test to imitate publishing a new version of the site
 const server = http.createServer((req, res) => {
   if (release && new URL(req.url, 'http://x').pathname === '/sw.js') {
@@ -24,6 +24,15 @@ const server = http.createServer((req, res) => {
   if (!file.startsWith(root)) return res.writeHead(403).end();
   if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!existsSync(file)) return res.writeHead(404).end('not found');
+  // Recordings are asked for in pieces, as real hosts allow.
+  const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
+  if (range) {
+    const size = statSync(file).size;
+    const from = Number(range[1]);
+    const to = range[2] ? Number(range[2]) : size - 1;
+    res.writeHead(206, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'content-range': `bytes ${from}-${to}/${size}`, 'content-length': to - from + 1, 'accept-ranges': 'bytes' });
+    return createReadStream(file, { start: from, end: to }).pipe(res);
+  }
   res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
   createReadStream(file).pipe(res);
 });
@@ -417,6 +426,89 @@ try {
   assert.equal(await l.getByRole('button', { name: 'Stop and ground' }).isVisible(), true);
   step('sideways phone: the dot has the whole screen to travel');
   await wide.close();
+
+  /* ================= recorded voice and music in box breathing ================= */
+  for (const { code, voice, music, off, skip, next, begin, inhale, device } of [
+    { code: 'en', voice: 'Voice', music: 'Music', off: 'off', skip: 'Skip the welcome', next: 'Continue', begin: 'Skip and begin', inhale: 'Breathe in', device: { viewport: { width: 1280, height: 820 } } },
+    { code: 'ar', voice: 'الصوت:', music: 'الموسيقى', off: 'متوقف', skip: 'تخطّي الترحيب', next: 'متابعة', begin: 'تخطَّ وابدأ', inhale: 'شهيق', device: devices['iPhone 13'] },
+    { code: 'es', music: 'Música', off: 'desactivada', next: 'Continuar', begin: 'Omitir y empezar', inhale: 'Inhala', device: devices['iPhone 13'] },
+  ]) {
+    const context = await browser.newContext({ ...device, locale: code, deviceScaleFactor: shots ? 2 : 1 });
+    const b = await context.newPage();
+    // Keep hold of the recordings, to see what is really playing.
+    await b.addInitScript(() => {
+      window.sounds = [];
+      const Real = window.Audio;
+      window.Audio = function (...args) {
+        const el = new Real(...args);
+        window.sounds.push(el);
+        return el;
+      };
+    });
+    const playing = () => b.evaluate(() => window.sounds.filter((el) => el.src && !el.paused).map((el) => ({ file: /box-[a-z]+(-[a-z]+)?/.exec(el.src)[0].replace(/-$/, ''), at: el.currentTime, muted: el.muted })));
+    const find = async (name) => (await playing()).find((x) => x.file.startsWith(name));
+    const button = (name) => b.getByRole('button', { name });
+    await b.goto(`${base}?start=breath-box&lang=${code}`);
+    const ui = code === 'en' ? null : JSON.parse(readFileSync(`src/i18n/${code}.json`, 'utf8'));
+    const say = (text) => (ui ? ui[text] : text);
+    const consent = 'I understand this is a self-care tool';
+    await button(say('Continue')).click();
+    await b.getByText(ui ? ui[Object.keys(ui).find((k) => k.startsWith(consent))] : consent).click();
+    await b.getByRole('button', { name: say('Begin'), exact: true }).click();
+    await button(begin).click();
+    await b.getByRole('button', { name: next, exact: true }).click();
+    const ring = b.locator('.breath-text strong');
+    if (voice) {
+      await ring.filter({ hasText: say('A quiet moment') }).waitFor();
+      await b.waitForFunction(() => window.sounds.filter((el) => !el.paused && el.currentTime > 0.3).length === 2 || null);
+      assert.match((await find('box-voice')).file, new RegExp(`^box-voice-${code}`), 'the voice speaks the language of the page');
+      await shot(b, `web-box-${code}-welcome`);
+      await button(skip).click();
+      await ring.filter({ hasText: inhale }).waitFor();
+      // Ten seconds of breathing: the picture, the voice and the music must tell the same time.
+      await b.waitForTimeout(9000);
+      assert.equal(await ring.innerText(), say('Breathe out'));
+      const lead = { en: 17.45, ar: 19.28 }[code];
+      const [v, m] = [await find('box-voice'), await find('box-music')];
+      assert.ok(Math.abs(v.at - lead - 9.4) < 1.2, `voice at ${v.at - lead}s of the exercise`);
+      assert.ok(Math.abs(v.at - lead - (m.at - 20)) < 0.35, `voice and music are ${v.at - lead - (m.at - 20)}s apart`);
+      await button(voice).click();
+      assert.deepEqual([(await find('box-voice')).muted, (await find('box-music')).muted], [true, false], 'each has its own switch');
+    } else {
+      await ring.filter({ hasText: inhale }).waitFor();
+      await b.waitForFunction(() => window.sounds.some((el) => !el.paused && el.currentTime > 0) || null);
+      assert.equal(await find('box-voice'), undefined, 'no voice in a language that has none yet');
+      assert.equal(await b.locator('.breath-guide button').count(), 1);
+    }
+    assert.ok((await overflow(b)) <= 0, `${code}: box breathing overflows sideways`);
+    await shot(b, `web-box-${code}`);
+    await button(music).click();
+    await b.locator('.breath-guide button').last().filter({ hasText: off }).waitFor();
+    assert.equal((await find('box-music')).muted, true);
+    if (voice) await button(voice).click();
+    // Stop & ground silences them at once, and nothing plays on after leaving.
+    await b.locator('.runner-top .btn.warn').click();
+    await b.waitForTimeout(200);
+    assert.deepEqual(await playing(), [], 'Stop & ground must silence the recordings');
+    await b.locator('.overlay .btn.primary').click();
+    await b.waitForTimeout(700);
+    assert.deepEqual(await b.evaluate(() => window.sounds.filter((el) => el.src).length), 0, 'recordings are let go of');
+    assert.deepEqual(await b.evaluate(() => [...window.calmtideMissingText]), [], `${code}: text left in English`);
+    if (code === 'en') {
+      // The choices are remembered. Without a connection, the exercise starts on its own instead of waiting for a voice.
+      await b.waitForTimeout(500);
+      await b.evaluate(() => navigator.serviceWorker.ready);
+      await b.goto(`${base}?start=breath-box`);
+      await context.setOffline(true);
+      await button(begin).click();
+      await b.getByRole('button', { name: next, exact: true }).click();
+      await button('Music: off').waitFor();
+      await button('Voice: on').waitFor();
+      await ring.filter({ hasText: 'Hold' }).waitFor({ timeout: 12000 });
+    }
+    await context.close();
+  }
+  step('box breathing: voice and music play in time with the picture, switch off separately, stop with Stop & ground, and are not needed offline');
 
   /* ================= Spanish and French ================= */
   for (const code of ['es', 'fr']) {

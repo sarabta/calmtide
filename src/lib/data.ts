@@ -16,6 +16,7 @@ export function migrate(raw: unknown): AppData {
       ...base.settings,
       ...(r.settings ?? {}),
       look: { ...base.settings.look, ...(r.settings?.look ?? {}) },
+      guide: { ...base.settings.guide, ...(r.settings?.guide ?? {}) },
       freePlan: { ...base.settings.freePlan, ...(r.settings?.freePlan ?? {}) },
       clinicianPlan: { ...base.settings.clinicianPlan, ...(r.settings?.clinicianPlan ?? {}) },
     },

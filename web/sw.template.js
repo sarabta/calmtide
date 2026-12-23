@@ -52,6 +52,8 @@ async function freshPage(request, cache) {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  // Recordings are streamed in pieces, which browsers handle best without a worker in between.
+  if (new URL(request.url).pathname.endsWith('.mp3')) return;
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);

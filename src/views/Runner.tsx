@@ -8,10 +8,11 @@ import { Sud } from '../components/Sud';
 import { GroundingOverlay, Modal, SupportInfo } from '../components/Support';
 import { exerciseById, fill, SENSES, type Step } from '../content/exercises';
 import { audio } from '../lib/audio';
+import { guideFor } from '../lib/guided';
 import { bridge } from '../lib/bridge';
 import { addSession, newId, update, useData } from '../lib/store';
-import { SELF_GUIDED_MAX_HZ, type BlsLook, type Resources } from '../lib/types';
-import { t } from '../lib/i18n';
+import { SELF_GUIDED_MAX_HZ, type BlsLook, type Resources, type Settings } from '../lib/types';
+import { getLang, t } from '../lib/i18n';
 
 type Phase = 'before' | 'steps' | 'after' | 'summary';
 
@@ -137,6 +138,8 @@ export function Runner({ id, go }: { id: string; go: Go }) {
           step={ex.steps[index]!}
           resources={data.resources}
           look={data.settings.look}
+          guideOn={data.settings.guide}
+          held={grounding}
           last={index === ex.steps.length - 1}
           stageRef={stage}
           onSet={() => (sets.current += 1)}
@@ -223,6 +226,9 @@ interface StepProps {
   step: Step;
   resources: Resources;
   look: BlsLook;
+  guideOn: Settings['guide'];
+  /** the grounding screen is on top */
+  held: boolean;
   last: boolean;
   stageRef: React.RefObject<BlsStageHandle | null>;
   onSet(): void;
@@ -230,7 +236,7 @@ interface StepProps {
   onStop(): void;
 }
 
-function StepView({ step, resources, look, last, stageRef, onSet, onNext, onStop }: StepProps) {
+function StepView({ step, resources, look, guideOn, held, last, stageRef, onSet, onNext, onStop }: StepProps) {
   const f = (s: string) => fill(s, resources);
   const nextLabel = last ? t('Finish') : t('Continue');
   const [done, setDone] = useState(false);
@@ -290,7 +296,19 @@ function StepView({ step, resources, look, last, stageRef, onSet, onNext, onStop
       return (
         <div className="runner-wide">
           {head}
-          <BreathPacer pattern={step.pattern} seconds={step.seconds} sound={look.audio} volume={look.volume} onDone={() => setDone(true)} />
+          <BreathPacer
+            pattern={step.pattern}
+            seconds={step.seconds}
+            sound={look.audio}
+            volume={look.volume}
+            guide={guideFor(step.pattern, step.seconds, getLang())}
+            voiceOn={guideOn.voice ?? look.audio}
+            musicOn={guideOn.music ?? look.audio}
+            onVoice={(voice) => update((d) => ({ ...d, settings: { ...d.settings, guide: { ...d.settings.guide, voice } } }))}
+            onMusic={(music) => update((d) => ({ ...d, settings: { ...d.settings, guide: { ...d.settings.guide, music } } }))}
+            held={held}
+            onDone={() => setDone(true)}
+          />
           <div className="row end">{nextBtn(done, done ? nextLabel : t('Skip'))}</div>
         </div>
       );

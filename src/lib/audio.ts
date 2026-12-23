@@ -1,7 +1,8 @@
 import type { AmbientKind, Side, ToneKind } from './types';
 
 /**
- * All sound is synthesised with the Web Audio API: no audio files, no network.
+ * These sounds are synthesised with the Web Audio API: no audio files, no network.
+ * The one exception is the recorded voice and music of box breathing (guided.ts).
  * Tones are short, soft and low in level; stereo placement carries the left/right cue,
  * so headphones are needed for audio stimulation to be bilateral.
  */
