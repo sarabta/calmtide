@@ -18,7 +18,6 @@ export interface SiteText {
   privacy: string;
   /** words before the email address in the footer */
   contact: string;
-  source: string;
   languages: string;
   day: string;
   night: string;
@@ -67,7 +66,6 @@ export const SITE_TEXT_EN: SiteText = {
     'Calmtide is a self-care tool, not therapy or medical care. It does not diagnose, treat or cure any condition. If you are in danger or thinking about ending your life, call your local emergency number now.',
   privacy: 'Privacy',
   contact: 'Contact:',
-  source: 'Source',
   languages: 'Language',
   day: 'Switch to day view',
   night: 'Switch to night view',
@@ -91,7 +89,6 @@ export const SITE_TEXT_AR: SiteText = {
     'Calmtide أداة للعناية الذاتية، وليس علاجًا ولا رعاية طبية. لا يشخّص أي حالة ولا يعالجها ولا يشفيها. إذا كنت في خطر أو تفكّر في إنهاء حياتك، اتصل برقم الطوارئ المحلي الآن.',
   privacy: 'الخصوصية',
   contact: 'تواصل معنا:',
-  source: 'المصدر',
   languages: 'اللغة',
   day: 'التبديل إلى الوضع النهاري',
   night: 'التبديل إلى الوضع الليلي',

@@ -361,7 +361,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
       { q: 'Is it really free?', a: 'Yes. No subscription, no trial that runs out, no account, no adverts, and nothing locked behind a payment.' },
       { q: 'Does it work on a phone?', a: 'Yes. Hold the phone sideways for a wider sweep and tap the full-screen button. It also installs to your home screen.' },
       { q: 'Can therapists use it with clients?', a: 'Yes, freely, in person or online. The therapist screen has reprocessing speeds and a simple ratings log.' },
-      { q: 'Do I need to install anything?', a: 'No. It runs in the browser. A desktop version is also available from the project’s source page.' },
+      { q: 'Do I need to install anything?', a: 'No. It runs in the browser.' },
     ],
     sources: ['shapiro', 'waterman', 'dejongh'],
   },
@@ -1306,10 +1306,9 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
 <p>A printable one-page handout with a QR code is available in <a href="../flyer/calmtide-flyer-en.pdf">English</a> and <a href="../flyer/calmtide-flyer-ar.pdf">Arabic</a>, for a waiting room or to give at the end of a session.</p>` },
       { h: "The in-session screen", html: `<p>Under "With my therapist" there is a second stimulation screen meant for use with you present, in the room or on a call. After a confirmation it allows faster speeds and longer sets than the self-guided screens, with visual, audio and tapping cues and your choice of path, colour and tone.</p>
 <p>It provides the stimulation only. The protocol, the judgement and the relationship are yours.</p>` },
-      { h: "Privacy", html: `<p>There are no accounts and no adverts. The website uses Google Analytics to count visits, but ratings and notes are stored only in the client's own browser or, in the desktop app, in an encrypted file on their computer. You cannot see a client's data, and neither can anyone else. Clients can show you their Progress screen, export their history as a file, or erase everything.</p>
-<p>The code is open: anyone can read exactly what it does on <a href="https://github.com/sarabta/calmtide" rel="noopener">GitHub</a>.</p>` },
+      { h: "Privacy", html: `<p>There are no accounts and no adverts. The website uses Google Analytics to count visits, but ratings and notes are stored only in the client's own browser or, in the desktop app, in an encrypted file on their computer. You cannot see a client's data, and neither can anyone else. Clients can show you their Progress screen, export their history as a file, or erase everything.</p>` },
       { h: "Evidence and limits", html: `<p>The exercises are standard stabilisation and resourcing techniques from EMDR preparation and from trauma-informed practice. The evidence behind them varies. Slow breathing has several randomised trials. The butterfly hug and calm place are widely used in the field, with less controlled research. Laboratory work suggests fast eye movements can make positive images less vivid, which is one reason Calmtide keeps resourcing sets slow and short.</p>
-<p>If you find a mistake, or something that should be safer, please open an issue on GitHub.</p>` },
+<p>If you find a mistake, or something that should be safer, please write to <a href="mailto:hello@calmtide.org">hello@calmtide.org</a>.</p>` },
     ],
     faq: [
       { q: "Is it free for clinics and services?", a: "Yes. It is free for everyone, with no licence, sign-up or limit on use. You can link to it, print the handout and use it in sessions." },

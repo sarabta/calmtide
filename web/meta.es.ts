@@ -51,7 +51,6 @@ export const SITE_TEXT_ES: SiteText = {
     'Calmtide es una herramienta de autocuidado, no es terapia ni atención médica. No diagnostica, trata ni cura ninguna afección. Si estás en peligro o piensas en quitarte la vida, llama ahora al número de emergencias de tu zona.',
   privacy: 'Privacidad',
   contact: 'Contacto:',
-  source: 'Código fuente',
   languages: 'Idioma',
   day: 'Cambiar a vista de día',
   night: 'Cambiar a vista de noche',

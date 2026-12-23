@@ -260,7 +260,7 @@ ${g.sources.map((k) => `            <li><a href="${esc(SOURCE_LINKS[k]!)}" rel="
     </main>
     <footer>
       <p>${t.disclaimer}</p>
-      <p><a href="${home}">Calmtide</a> · <a href="${root}${L.privacy}">${t.privacy}</a> · <a href="https://github.com/sarabta/calmtide">${t.source}</a></p>
+      <p><a href="${home}">Calmtide</a> · <a href="${root}${L.privacy}">${t.privacy}</a></p>
       <p>${t.contact} <a href="mailto:${CONTACT_EMAIL}"><bdi>${CONTACT_EMAIL}</bdi></a></p>
     </footer>
   </body>

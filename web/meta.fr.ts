@@ -51,7 +51,6 @@ export const SITE_TEXT_FR: SiteText = {
     "Calmtide est un outil d'auto-soin ; ce n'est ni une thérapie ni un soin médical. Il ne diagnostique, ne traite et ne guérit aucune affection. Si vous êtes en danger ou si vous pensez à mettre fin à vos jours, appelez maintenant votre numéro d'urgence local.",
   privacy: 'Confidentialité',
   contact: 'Contact :',
-  source: 'Code source',
   languages: 'Langue',
   day: 'Passer en mode jour',
   night: 'Passer en mode nuit',
