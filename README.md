@@ -77,6 +77,10 @@ exercise with `/?start=<exercise id>`. Their text lives in `web/guides.ts` and `
 `web/guide-list.ts`. The build also writes `sitemap.xml`, and fails if a guide is too thin or its
 description is too long for a search snippet. Guide pages contain no JavaScript.
 
+Each guide shows when its text last changed. After editing a guide, run `npm run dates`: it dates only the pages that
+changed, in `web/page-dates.json`, and `npm test` fails if it was forgotten. Every source needs a link in
+`web/source-links.ts`.
+
 Differences from the desktop app: data is kept in browser storage (not an encrypted file), the address and sharing details in
 `vite.config.ts` point at `https://calmtide.org/`, and on iPhone the stage fills the window instead of using true full screen.
 

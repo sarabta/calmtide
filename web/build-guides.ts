@@ -5,6 +5,8 @@ import path from 'node:path';
 import type { GuideMeta } from './guide-list';
 import type { GuidePage } from './guides';
 import { ALL_SOURCES, SITE_LANGS, type SiteLang } from './langs';
+import { PAGE_DATES } from './page-dates';
+import { SOURCE_LINKS } from './source-links';
 import logo from '../src/lib/logo.json';
 import { BREATH_PATTERNS } from '../src/lib/breath';
 import type { ToolSpec } from './tool';
@@ -59,6 +61,9 @@ const VIDEO_DATE = '2026-12-18';
 /** The tour in this language if one was recorded, otherwise the English one (it is silent, with captions). */
 const videoLang = (code: string): string => (existsSync(`web/public/video/calmtide-demo-${code}.mp4`) ? code : 'en');
 
+/** British day order in English; Western digits in Arabic, as in the rest of the site. */
+const DATE_LOCALE: Record<string, string> = { en: 'en-GB', ar: 'ar-EG-u-nu-latn' };
+
 const MARK = `<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="moon" d="${logo.moon}" /><g class="waves"><path d="${logo.wave}" /><path class="far" d="${logo.wave2}" /></g></svg>`;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -74,6 +79,8 @@ function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScri
   const startHref = `${root}?start=${encodeURIComponent(g.start)}${en ? '' : `&amp;lang=${lang}`}`;
   const home = en ? root : `${root}?lang=${lang}`;
   const others = L.guides.filter((x) => x.slug !== meta.slug);
+  const dates = PAGE_DATES[`${lang}/${meta.slug}`]!;
+  const day = new Intl.DateTimeFormat(DATE_LOCALE[lang] ?? lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${dates.updated}T00:00:00Z`));
   const video = meta.slug === VIDEO_SLUG ? videoLang(lang) : null;
   const alternates = [...SITE_LANGS.map((o) => [o.code, `${site}${o.prefix}${meta.slug}/`]), ['x-default', `${site}${meta.slug}/`]]
     .map(([code, href]) => `    <link rel="alternate" hreflang="${code}" href="${href}" />`)
@@ -91,6 +98,8 @@ function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScri
       mainEntityOfPage: url,
       inLanguage: lang,
       isAccessibleForFree: true,
+      datePublished: dates.published,
+      dateModified: dates.updated,
       publisher: { '@type': 'Organization', name: 'Calmtide', url: site },
     },
     {
@@ -163,6 +172,7 @@ ${alternates}
       <article>
         <p class="eyebrow">${t.eyebrow}</p>
         <h1>${esc(g.h1)}</h1>
+        <p class="updated">${t.updated} <time datetime="${dates.updated}">${day}</time></p>
         <p class="lead">${esc(g.lead)}</p>
 ${
   tool
@@ -199,7 +209,7 @@ ${others.map((o) => `            <li><a href="../${o.slug}/">${esc(o.title)}</a>
         <section class="sources">
           <h2>${t.sources}</h2>
           <ul dir="ltr" lang="en">
-${g.sources.map((k) => `            <li>${esc(ALL_SOURCES[k]!)}</li>`).join('\n')}
+${g.sources.map((k) => `            <li><a href="${esc(SOURCE_LINKS[k]!)}" rel="noopener">${esc(ALL_SOURCES[k]!)}</a></li>`).join('\n')}
           </ul>
         </section>
       </article>
@@ -219,7 +229,8 @@ export function buildGuides(outDir: string, site: string): void {
   const code = built.outputFiles[0]!.text;
   const toolScript = `tool-${createHash('sha256').update(code).digest('hex').slice(0, 10)}.js`;
   writeFileSync(path.join(outDir, toolScript), code);
-  const today = new Date().toISOString().slice(0, 10);
+  // Only pages with a known date say when they changed; a date that moves on every release is one search engines learn to ignore.
+  const changed = new Map<string, string>();
   const urls = [site, ...SITE_LANGS.slice(1).map((L) => `${site}?lang=${L.code}`)];
   const videos = new Map<string, string>();
   const english = SITE_LANGS[0]!;
@@ -236,10 +247,13 @@ export function buildGuides(outDir: string, site: string): void {
       if (g.start !== ref.start) throw new Error(`Guide "${id}" opens a different exercise from its English version`);
       if (g.sources.join() !== ref.sources.join()) throw new Error(`Guide "${id}" lists different sources from its English version`);
       for (const k of g.sources) if (!ALL_SOURCES[k]) throw new Error(`Guide "${id}" cites an unknown source "${k}"`);
+      for (const k of g.sources) if (!SOURCE_LINKS[k]) throw new Error(`Source "${k}" has no link in web/source-links.ts`);
+      if (!PAGE_DATES[id]) throw new Error(`Guide "${id}" has no date; run: npm run dates`);
       const dir = path.join(outDir, L.prefix, meta.slug);
       mkdirSync(dir, { recursive: true });
       writeFileSync(path.join(dir, 'index.html'), page(site, L, meta, g, toolScript));
       urls.push(`${site}${L.prefix}${meta.slug}/`);
+      changed.set(`${site}${L.prefix}${meta.slug}/`, PAGE_DATES[id]!.updated);
       if (meta.slug === VIDEO_SLUG) {
         const v = videoLang(L.code);
         const x = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -254,7 +268,7 @@ export function buildGuides(outDir: string, site: string): void {
   writeFileSync(
     path.join(outDir, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls
-      .map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod>${videos.get(u) ?? ''}</url>`)
+      .map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc>${changed.has(u) ? `<lastmod>${changed.get(u)}</lastmod>` : ''}${videos.get(u) ?? ''}</url>`)
       .join('\n')}\n</urlset>\n`,
   );
 }

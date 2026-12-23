@@ -45,7 +45,7 @@ export const SOURCES: Record<string, string> = {
   jacobson: "Jacobson E. (1938). Progressive relaxation (2nd ed.). University of Chicago Press.",
   toussaint: "Toussaint L. et al. (2021). Effectiveness of progressive muscle relaxation, deep breathing, and guided imagery in promoting psychological and physiological states of relaxation. Evidence-Based Complementary and Alternative Medicine, 2021.",
   borkovec: "Borkovec T. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3).",
-  jamieson: "Jamieson J. et al. (2010). Turning the knot in your stomach into bows: reappraising arousal improves performance on the GRE. Journal of Experimental Social Psychology, 46(1).",
+  jamieson: "Jamieson J. et al. (2010). Turning the knots in your stomach into bows: reappraising arousal improves performance on the GRE. Journal of Experimental Social Psychology, 46(1).",
   apa: "American Psychiatric Association (2013). Diagnostic and Statistical Manual of Mental Disorders (5th ed.). American Psychiatric Publishing.",
   niceSocial: "National Institute for Health and Care Excellence (2013). Social anxiety disorder: recognition, assessment and treatment. Clinical guideline CG159.",
   whoStress: "World Health Organization (2020). Doing What Matters in Times of Stress: an illustrated guide. Geneva: WHO.",

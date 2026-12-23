@@ -12,6 +12,8 @@ export interface SiteText {
   tryText: string;
   more: string;
   sources: string;
+  /** words before the date a guide was last changed */
+  updated: string;
   disclaimer: string;
   privacy: string;
   source: string;
@@ -58,6 +60,7 @@ export const SITE_TEXT_EN: SiteText = {
   tryText: 'Calmtide is free for everyone. Nothing to install, and nothing you enter leaves your device.',
   more: 'More guides',
   sources: 'Sources',
+  updated: 'Updated',
   disclaimer:
     'Calmtide is a self-care tool, not therapy or medical care. It does not diagnose, treat or cure any condition. If you are in danger or thinking about ending your life, call your local emergency number now.',
   privacy: 'Privacy',
@@ -80,6 +83,7 @@ export const SITE_TEXT_AR: SiteText = {
   tryText: 'Calmtide مجاني للجميع. لا شيء تثبّته، ولا شيء مما تدخله يغادر جهازك.',
   more: 'أدلّة أخرى',
   sources: 'المصادر',
+  updated: 'آخر تحديث:',
   disclaimer:
     'Calmtide أداة للعناية الذاتية، وليس علاجًا ولا رعاية طبية. لا يشخّص أي حالة ولا يعالجها ولا يشفيها. إذا كنت في خطر أو تفكّر في إنهاء حياتك، اتصل برقم الطوارئ المحلي الآن.',
   privacy: 'الخصوصية',

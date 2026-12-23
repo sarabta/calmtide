@@ -46,6 +46,7 @@ export const SITE_TEXT_ES: SiteText = {
   tryText: 'Calmtide es gratis para todos. No hay nada que instalar, y nada de lo que escribes sale de tu dispositivo.',
   more: 'Más guías',
   sources: 'Fuentes',
+  updated: 'Actualizado el',
   disclaimer:
     'Calmtide es una herramienta de autocuidado, no es terapia ni atención médica. No diagnostica, trata ni cura ninguna afección. Si estás en peligro o piensas en quitarte la vida, llama ahora al número de emergencias de tu zona.',
   privacy: 'Privacidad',

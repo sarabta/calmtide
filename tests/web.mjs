@@ -172,6 +172,9 @@ try {
       arabic: /[\u0600-\u06FF]/.test(document.querySelector('h1').textContent),
       h1Text: document.querySelector('h1').textContent,
       data: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).map((d) => d['@type']),
+      updated: document.querySelector('.updated time')?.dateTime ?? '',
+      modified: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)[0].dateModified,
+      unlinked: [...document.querySelectorAll('.sources li')].filter((li) => !li.querySelector('a[href^="https://"]')).length,
       start: document.querySelector('a.btn.big')?.getAttribute('href') ?? '',
       width: document.documentElement.scrollWidth,
       toggleShown: document.querySelector('[data-theme-toggle]').offsetParent !== null,
@@ -187,6 +190,10 @@ try {
     assert.ok(info.description.length >= 110 && info.description.length <= 165, `${id}: description length ${info.description.length}`);
     assert.ok(info.words >= 350, `${id}: only ${info.words} words`);
     assert.deepEqual(info.data, ['Article', 'FAQPage', 'BreadcrumbList', ...(slug === 'how-it-works' ? ['VideoObject'] : [])]);
+    assert.match(info.updated, /^\d{4}-\d\d-\d\d$/, `${id}: update date`);
+    assert.equal(info.modified, info.updated, `${id}: the date in the structured data differs from the one shown`);
+    assert.ok(sitemap.includes(`<loc>https://calmtide.org/${id}/</loc><lastmod>${info.updated}</lastmod>`), `${id}: sitemap date`);
+    assert.equal(info.unlinked, 0, `${id}: a source without a link`);
     assert.match(info.start, code === 'en' ? /^\.\.\/\?start=[a-z0-9-]+$/ : new RegExp(`^\\.\\./\\.\\./\\?start=[a-z0-9-]+&lang=${code}$`), `${id}: start link`);
     assert.ok(info.width <= g.viewportSize().width, `${id} overflows sideways on a phone`);
     assert.equal(info.edge, 0, `${id}: text touches the screen edge on a phone`);
