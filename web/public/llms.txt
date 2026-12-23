@@ -61,4 +61,5 @@ Every guide is also available in Arabic, Spanish and French, under https://calmt
 - [Spanish version](https://calmtide.org/?lang=es)
 - [French version](https://calmtide.org/?lang=fr)
 - [Privacy](https://calmtide.org/privacy.html)
+- Contact: hello@calmtide.org
 - [Source code](https://github.com/sarabta/calmtide)

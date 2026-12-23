@@ -144,6 +144,10 @@ try {
     assert.ok(locs.includes(`https://calmtide.org/?lang=${code}`), `the "${code}" front page should be in the sitemap`);
     assert.equal((await fetch(`${base}privacy-${code}.html`)).status, 200, `privacy page in "${code}"`);
   }
+  // The contact address is on the guides and the privacy page of every language.
+  for (const at of ['privacy.html', 'box-breathing/', ...OTHER.flatMap((code) => [`privacy-${code}.html`, `${code}/box-breathing/`])]) {
+    assert.ok((await (await fetch(base + at)).text()).includes('href="mailto:hello@calmtide.org"'), `contact address on ${at}`);
+  }
   assert.equal((sitemap.match(/<video:video>/g) ?? []).length, 4, 'the tour page should be marked as a video in every language');
   assert.ok(locs.includes('https://calmtide.org/?lang=ar'), 'the Arabic address should be in the sitemap');
   assert.ok(locs.every((u) => u.startsWith('https://calmtide.org/')));
@@ -265,7 +269,7 @@ try {
       const copy = document.body.cloneNode(true);
       copy.querySelectorAll('[lang="en"], .mono, .kbd, select, input, textarea, noscript, script, style').forEach((el) => el.remove());
       const allowed = new Set(['Calmtide', 'EMDR', 'SUD', 'VoC', 'CSV', 'GitHub', 'BJPsych', 'Open', 'NICE', 'EMDRIA', 'Europe', 'English', 'calmtide', 'org', 'web', 'EFT', 'Apple', 'Intel']);
-      return [...new Set((copy.innerText.replaceAll('Calmtide', ' ').match(/[A-Za-z]{3,}/g) ?? []).filter((w) => !allowed.has(w)))];
+      return [...new Set((copy.innerText.replaceAll('hello@calmtide.org', ' ').replaceAll('Calmtide', ' ').match(/[A-Za-z]{3,}/g) ?? []).filter((w) => !allowed.has(w)))];
     });
     assert.deepEqual(words, [], `English text left on the Arabic ${where} screen`);
   };
