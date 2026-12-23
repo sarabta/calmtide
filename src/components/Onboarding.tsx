@@ -55,7 +55,7 @@ export function Onboarding({ startPage = 0 }: { startPage?: number }) {
                 <Icon name="wind" /> {t('Breathing and grounding for when anxiety spikes.')}
               </li>
               <li>
-                <Icon name="lock" /> {t('Private. Works offline. Nothing leaves {place}.', { place: t(bridge.place) })}
+                <Icon name="lock" /> {t('Private. Works offline. Nothing you enter leaves {place}.', { place: t(bridge.place) })}
               </li>
               <li>
                 <Icon name="heart" /> {t('Free for everyone. No subscription, no account, no adverts.')}

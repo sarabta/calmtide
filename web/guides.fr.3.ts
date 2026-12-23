@@ -280,7 +280,7 @@ export const GUIDE_PAGES_FR_3: Record<string, GuidePage> = {
     ],
     faq: [
       { q: "Est-ce gratuit pour les cabinets et les services de soins ?", a: "Oui. C'est gratuit pour tout le monde, sans licence, sans inscription et sans limite d'utilisation. Vous pouvez mettre un lien vers l'outil, imprimer la fiche et l'utiliser en séance." },
-      { q: "Puis-je voir les évaluations de mes patients ?", a: "Non. Rien ne quitte leur appareil. Ils peuvent vous montrer l'écran Progrès ou exporter un fichier s'ils le souhaitent." },
+      { q: "Puis-je voir les évaluations de mes patients ?", a: "Non. Rien de ce qu'ils saisissent ne quitte leur appareil. Ils peuvent vous montrer l'écran Progrès ou exporter un fichier s'ils le souhaitent." },
       { q: "Est-ce que cela fonctionne pour les séances à distance ?", a: "Oui. Le patient l'ouvre dans son propre navigateur. Le son gauche-droite nécessite des écouteurs." },
     ],
     sources: ["shapiro", "jarero", "hornsveld", "fincham"],

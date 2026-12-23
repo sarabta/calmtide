@@ -1253,7 +1253,7 @@ export const GUIDE_PAGES: Record<string, GuidePage> = {
     ],
     faq: [
       { q: "Is it free for clinics and services?", a: "Yes. It is free for everyone, with no licence, sign-up or limit on use. You can link to it, print the handout and use it in sessions." },
-      { q: "Can I see my clients’ ratings?", a: "No. Nothing leaves their device. They can show you the Progress screen or export a file if they choose to." },
+      { q: "Can I see my clients’ ratings?", a: "No. Nothing they enter leaves their device. They can show you the Progress screen or export a file if they choose to." },
       { q: "Does it work for remote sessions?", a: "Yes. The client opens it in their own browser. Left-right audio needs headphones." },
     ],
     sources: ["shapiro", "jarero", "hornsveld", "fincham"],
