@@ -306,7 +306,7 @@ export const GUIDE_PAGES_FR_1: Record<string, GuidePage> = {
       { q: "Est-ce vraiment gratuit ?", a: "Oui. Pas d'abonnement, pas d'essai qui expire, pas de compte, pas de publicité, et rien n'est bloqué derrière un paiement." },
       { q: "Fonctionne-t-il sur un téléphone ?", a: "Oui. Tenez le téléphone à l'horizontale pour un balayage plus large et touchez le bouton plein écran. Il s'installe aussi sur votre écran d'accueil." },
       { q: "Les thérapeutes peuvent-ils l'utiliser avec leurs patients ?", a: "Oui, librement, en personne ou en ligne. L'écran thérapeute propose des vitesses de retraitement et un journal de cotations simple." },
-      { q: "Dois-je installer quelque chose ?", a: "Non. Il fonctionne dans le navigateur. Une version pour ordinateur est aussi disponible sur la page du code source du projet." },
+      { q: "Dois-je installer quelque chose ?", a: "Non. Il fonctionne dans le navigateur." },
     ],
     sources: ['shapiro', 'waterman', 'dejongh'],
   },

@@ -309,7 +309,7 @@ export const GUIDE_PAGES_ES_1: Record<string, GuidePage> = {
       { q: '¿De verdad es gratis?', a: 'Sí. Sin suscripción, sin periodo de prueba que se acabe, sin cuenta, sin anuncios y sin nada bloqueado tras un pago.' },
       { q: '¿Funciona en un teléfono?', a: 'Sí. Sujeta el teléfono en horizontal para que el recorrido sea más amplio y toca el botón de pantalla completa. También se puede instalar en tu pantalla de inicio.' },
       { q: '¿Pueden usarla los terapeutas con sus pacientes?', a: 'Sí, libremente, en persona o en línea. La pantalla para terapeutas tiene velocidades de reprocesamiento y un registro sencillo de valoraciones.' },
-      { q: '¿Tengo que instalar algo?', a: 'No. Funciona en el navegador. También hay una versión de escritorio disponible en la página del código fuente del proyecto.' },
+      { q: '¿Tengo que instalar algo?', a: 'No. Funciona en el navegador.' },
     ],
     sources: ['shapiro', 'waterman', 'dejongh'],
   },

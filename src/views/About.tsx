@@ -12,10 +12,9 @@ import { Rich } from '../components/Rich';
 import { bridge } from '../lib/bridge';
 import { getLang, guideNames, t } from '../lib/i18n';
 
-const SOURCE = 'https://github.com/sarabta/calmtide';
 /** Set to true once the first desktop release has been published on GitHub, so the buttons have files to point at. */
 const DESKTOP_RELEASED = false;
-const DOWNLOAD = `${SOURCE}/releases/latest/download/`;
+const DOWNLOAD = 'https://github.com/sarabta/calmtide/releases/latest/download/';
 const DOWNLOADS: [string, string][] = [
   ['Windows', 'Calmtide-win-x64.exe'],
   ['Mac (Apple chip)', 'Calmtide-mac-arm64.dmg'],
@@ -230,17 +229,8 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
               place: t(bridge.place),
             })}
           </p>
-          {bridge.isDesktop ? (
+          {!bridge.isDesktop && (
             <p>
-              {t('The code is open for anyone to inspect:')} <span className="mono selectable">github.com/sarabta/calmtide</span>
-            </p>
-          ) : (
-            <p>
-              {t('The code is open for anyone to inspect:')}{' '}
-              <a className="link" href={SOURCE} target="_blank" rel="noreferrer noopener">
-                {t('source on GitHub')}
-              </a>
-              {' · '}
               <a className="link" href={getLang() === 'en' ? './privacy.html' : `./privacy-${getLang()}.html`}>
                 {t('Privacy details')}
               </a>

@@ -268,7 +268,7 @@ try {
     const words = await a.evaluate(() => {
       const copy = document.body.cloneNode(true);
       copy.querySelectorAll('[lang="en"], .mono, .kbd, select, input, textarea, noscript, script, style').forEach((el) => el.remove());
-      const allowed = new Set(['Calmtide', 'EMDR', 'SUD', 'VoC', 'CSV', 'GitHub', 'BJPsych', 'Open', 'NICE', 'EMDRIA', 'Europe', 'English', 'calmtide', 'org', 'web', 'EFT', 'Apple', 'Intel']);
+      const allowed = new Set(['Calmtide', 'EMDR', 'SUD', 'VoC', 'CSV', 'BJPsych', 'Open', 'NICE', 'EMDRIA', 'Europe', 'English', 'calmtide', 'org', 'web', 'EFT', 'Apple', 'Intel']);
       return [...new Set((copy.innerText.replaceAll('hello@calmtide.org', ' ').replaceAll('Calmtide', ' ').match(/[A-Za-z]{3,}/g) ?? []).filter((w) => !allowed.has(w)))];
     });
     assert.deepEqual(words, [], `English text left on the Arabic ${where} screen`);
