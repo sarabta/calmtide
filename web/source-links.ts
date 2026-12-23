@@ -6,6 +6,8 @@ export const SOURCE_LINKS: Record<string, string> = {
   yunitri: 'https://doi.org/10.1016/j.jpsychires.2020.01.005',
   umbrella: 'https://doi.org/10.1016/j.janxdis.2026.103243',
   waterman: 'https://doi.org/10.1192/bjo.2020.92',
+  kaptan: 'https://doi.org/10.3389/fpsyt.2023.1336569',
+  moench: 'https://doi.org/10.1891/EMDR-D-20-00047',
   dejongh: 'https://doi.org/10.1016/j.jbtep.2013.07.002',
   hornsveld: 'https://doi.org/10.1891/1933-3196.5.4.146',
   jarero: 'https://francineshapirolibrary.omeka.net/items/show/27518',

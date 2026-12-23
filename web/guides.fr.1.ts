@@ -168,7 +168,7 @@ export const GUIDE_PAGES_FR_1: Record<string, GuidePage> = {
       },
       {
         h: "Pourquoi certaines personnes les préfèrent",
-        html: `<p>Les tapotements ne demandent aucun écran et peuvent se faire les yeux fermés, ce qui convient aux personnes que les mouvements oculaires fatiguent ou qui ont mal à la tête en suivant une lumière en mouvement. En thérapie, le choix entre les yeux, les sons et les tapotements se fait généralement selon le confort.</p>`,
+        html: `<p>Les tapotements ne demandent aucun écran et peuvent se faire les yeux fermés, ce qui convient aux personnes que les mouvements oculaires fatiguent ou qui ont mal à la tête en suivant une lumière en mouvement. En thérapie, le choix entre les yeux, les sons et les tapotements se fait généralement selon le confort. À la maison, les tapotements servent seulement à apaiser ; voyez <a href="../self-emdr-at-home/">ce que l'on peut faire sur soi-même en sécurité</a>.</p>`,
       },
     ],
     faq: [
@@ -212,7 +212,7 @@ export const GUIDE_PAGES_FR_1: Record<string, GuidePage> = {
       },
       {
         h: "Puis-je la pratiquer par moi-même ?",
-        html: `<p>La partie consacrée au traitement des souvenirs doit se faire avec un thérapeute formé à l'EMDR. Les techniques de préparation sont différentes : elles sont enseignées précisément pour que l'on puisse s'en servir par soi-même. Calmtide propose ces techniques gratuitement et ne vous demande jamais d'évoquer un souvenir douloureux.</p>`,
+        html: `<p>La partie consacrée au traitement des souvenirs doit se faire avec un thérapeute formé à l'EMDR. Les techniques de préparation sont différentes : elles sont enseignées précisément pour que l'on puisse s'en servir par soi-même. Calmtide propose ces techniques gratuitement et ne vous demande jamais d'évoquer un souvenir douloureux. Pour en savoir plus : <a href="../self-emdr-at-home/">peut-on pratiquer l'EMDR sur soi-même ?</a></p>`,
       },
     ],
     faq: [
@@ -254,7 +254,7 @@ export const GUIDE_PAGES_FR_1: Record<string, GuidePage> = {
 <li><strong>La respiration lente.</strong> La démarche d'auto-soin la mieux étayée. Dans un essai de 2023, cinq minutes par jour de respiration à expiration longue ont amélioré l'humeur, et l'anxiété a baissé elle aussi.</li>
 <li><strong>L'ancrage dans le présent.</strong> Nommer ce que vous voyez, ce que vous ressentez et ce que vous entendez pour revenir au moment présent.</li>
 </ul>
-<p>Calmtide propose tout cela gratuitement, avec un court bilan avant et après pour que vous puissiez voir ce qui vous aide.</p>` + STOP_RULE,
+<p>Calmtide propose tout cela gratuitement, avec un court bilan avant et après pour que vous puissiez voir ce qui vous aide. En savoir plus sur <a href="../self-emdr-at-home/">l'EMDR pratiquée sur soi-même</a>, et où s'arrêter.</p>` + STOP_RULE,
       },
       {
         h: "Quand demander de l'aide",
@@ -358,36 +358,63 @@ export const GUIDE_PAGES_FR_1: Record<string, GuidePage> = {
   },
 
   'self-emdr-at-home': {
-    metaTitle: "Peut-on faire de l'EMDR seul chez soi ? Une réponse honnête",
+    metaTitle: "Peut-on faire de l'EMDR seul ? Ce qui est sûr chez soi",
     description:
-      "L'auto-EMDR est très peu étudiée et déconseillée pour les traumatismes. Ce qui est sûr à la maison, ce qui ne l'est pas, et des exercices apaisants gratuits.",
+      "Vous pouvez pratiquer seul la partie apaisante de l'EMDR, mais pas traiter un traumatisme. Ce que dit la recherche, des étapes simples et quand arrêter.",
     h1: "Peut-on pratiquer l'EMDR sur soi-même ?",
-    lead: "En partie. Les techniques d'apaisement issues de l'EMDR sont sûres et utiles à pratiquer par soi-même. Traiter des souvenirs traumatiques sans accompagnement est une autre affaire, et ce n'est pas conseillé.",
+    lead: "En partie. Vous pouvez pratiquer sur vous-même la partie apaisante de l'EMDR, comme des tapotements lents gauche-droite avec une image calme. Travailler sur un souvenir traumatique est différent : cette partie se fait avec un thérapeute formé.",
     start: 'calm-place',
-    startLabel: "Commencer par un exercice sûr, gratuitement",
+    startLabel: 'Commencer par un exercice apaisant, gratuitement',
     sections: [
       {
-        h: "Ce que dit la recherche",
-        html: `<p>Très peu de choses. Une revue publiée en 2020 dans BJPsych Open n'a trouvé qu'une seule petite étude sur l'EMDR auto-administrée et a conclu que ses risques et ses bénéfices sont inconnus. Les preuves de l'efficacité de l'EMDR proviennent de thérapies menées par des cliniciens formés.</p>`,
+        h: "Ce que vous pouvez faire seul, et ce qu'il faut laisser à un thérapeute",
+        html: `<p>La thérapie EMDR compte huit phases. Les techniques de la phase de préparation sont enseignées pour que l'on puisse s'en servir entre les séances :</p>
+<ul>
+<li>L'image d'un <a href="../calm-place-exercise/">lieu calme</a>, renforcée par une stimulation lente gauche-droite.</li>
+<li>Le <a href="../butterfly-hug/">câlin du papillon</a>, une façon de tapoter ses propres épaules ou le haut de sa poitrine.</li>
+<li>L'image d'un <a href="../container-exercise/">contenant</a> pour mettre les soucis de côté.</li>
+<li>La <a href="../breathing-exercises-for-anxiety/">respiration lente</a> et l'<a href="../grounding-techniques/">ancrage dans le présent</a>.</li>
+</ul>
+<p><strong>À laisser à un thérapeute :</strong> choisir un souvenir douloureux, le garder à l'esprit pendant les mouvements oculaires ou les tapotements, et suivre ce qui remonte. C'est la partie de l'EMDR qui traite les souvenirs, et copier les mouvements oculaires d'une vidéo ne la rend pas sûre à faire seul.</p>`,
       },
       {
-        h: "Pourquoi les thérapeutes déconseillent de la pratiquer seul",
+        h: 'Comment pratiquer la partie apaisante à la maison',
+        html: `<ol>
+<li>Asseyez-vous confortablement, les deux pieds au sol. Vérifiez que vous vous sentez à peu près stable avant de commencer.</li>
+<li>Pensez à quelque chose de calme ou de neutre : un lieu que vous aimez, ou simplement votre respiration. Ne choisissez pas un mauvais souvenir.</li>
+<li>Croisez les bras sur la poitrine et tapotez à gauche, à droite, à gauche, à droite, environ un tapotement par seconde, pendant environ huit paires.</li>
+<li>Arrêtez, prenez une respiration lente et observez ce que ressent votre corps.</li>
+<li>Si la sensation est agréable ou neutre, recommencez pendant deux ou trois séries. Regardez ensuite autour de vous avant de vous lever.</li>
+</ol>
+<p>C'est une façon de vous apaiser. Ce n'est pas une thérapie EMDR, et cela ne traite ni un traumatisme ni un trouble anxieux. Calmtide vous guide gratuitement, garde la stimulation lente et courte et affiche un bouton « Arrêter et m'ancrer » sur chaque écran.</p>` + STOP_RULE,
+      },
+      {
+        h: 'Pourquoi ne pas traiter un traumatisme seul',
         html: `<ul>
 <li><strong>Cela peut remuer des choses et les laisser en suspens.</strong> Une séance avec un thérapeute se termine par des étapes destinées à vous apaiser. Quand on est seul, il n'y a personne pour le faire.</li>
-<li><strong>La dissociation passe facilement inaperçue.</strong> Une impression d'éloignement, d'engourdissement ou d'irréalité pendant le traitement est un signal d'arrêt, et c'est difficile à remarquer chez soi-même.</li>
-<li><strong>La structure compte.</strong> L'EMDR, ce sont huit phases, et pas seulement des mouvements oculaires. Sauter les phases de préparation et de clôture supprime ce qui la rend sûre.</li>
+<li><strong>La dissociation passe facilement inaperçue.</strong> Une impression d'éloignement, d'engourdissement ou d'irréalité est un signal d'arrêt, et c'est difficile à remarquer chez soi-même.</li>
+<li><strong>La structure compte.</strong> L'EMDR ne se résume pas aux mouvements oculaires. Sauter les phases de préparation et de clôture supprime ce qui aide à la rendre sûre.</li>
 </ul>`,
       },
       {
-        h: "Ce que l'on peut faire en sécurité à la maison",
-        html: `<p>Les techniques de préparation sont enseignées pour que les patients puissent s'en servir entre les séances :</p>
+        h: "Quand parler d'abord à un professionnel",
+        html: `<p>Parlez à un médecin ou à un thérapeute avant d'essayer même les exercices apaisants si vous :</p>
 <ul>
-<li>Une image de <strong>lieu calme</strong>, renforcée par une stimulation lente gauche-droite.</li>
-<li>Le <strong>câlin du papillon</strong>.</li>
-<li>Une image de <strong>contenant</strong> pour mettre les soucis de côté.</li>
-<li>La <strong>respiration lente</strong> et l'<strong>ancrage dans le présent</strong>.</li>
+<li>avez des flashbacks, un trouble de stress post-traumatique ou un passé de traumatismes répétés ;</li>
+<li>vous sentez souvent irréel, engourdi ou coupé de vous-même ;</li>
+<li>êtes en crise, ou vous sentez plus mal après ce type d'exercices ;</li>
+<li>souffrez d'épilepsie ou avez des antécédents de crises convulsives, ou si les lumières en mouvement vous donnent des migraines ou des vertiges. Évitez tout ce qui bouge sur un écran.</li>
 </ul>
-<p>Calmtide les propose gratuitement. Quand vous pratiquez par vous-même, il garde la stimulation lente et courte, ne l'associe qu'à des contenus calmes et affiche un bouton « Arrêter et m'ancrer » sur chaque écran.</p>` + STOP_RULE,
+<p><strong>Si vous êtes en danger ou si vous pensez à vous faire du mal, appelez dès maintenant votre numéro d'urgence local.</strong></p>`,
+      },
+      {
+        h: "Ce que dit la recherche sur l'EMDR auto-administrée",
+        html: `<p>Il y en a très peu. Une revue publiée en 2020 dans BJPsych Open n'a trouvé qu'un seul petit essai d'EMDR en auto-assistance pour le stress post-traumatique. Il comptait 15 participants, aucun groupe de comparaison et un contact hebdomadaire avec un psychologue. Les symptômes ont baissé en moyenne, mais certaines personnes ont eu davantage de symptômes de reviviscence en cours de route. Les auteurs ont conclu que les risques et les bénéfices d'une pratique sans supervision ne sont pas connus.</p>
+<p>Des études plus récentes ont testé des séances enregistrées ou guidées par ordinateur. Dans un petit essai, 34 professionnels de la santé mentale ayant suivi une séance guidée par ordinateur, adaptée de l'EMDR, ont déclaré moins de stress, d'anxiété et de baisse de moral une semaine plus tard. C'étaient des professionnels : l'essai en dit donc peu sur les personnes qui l'utiliseraient seules pour un traumatisme. Ce n'est pas la même chose que de suivre une vidéo dans son coin.</p>`,
+      },
+      {
+        h: "L'EMDR à la maison avec un thérapeute en ligne",
+        html: `<p>Si vous souhaitez une véritable thérapie EMDR sans vous déplacer, de nombreux thérapeutes la proposent en visioconférence. Une revue de 2024 portant sur 16 études de l'EMDR à distance, menées pour la plupart par un thérapeute, l'a jugée faisable et prometteuse, même si beaucoup de ces études étaient petites. Voici <a href="../find-emdr-therapist/">comment trouver un thérapeute EMDR</a> et vérifier sa formation.</p>`,
       },
       {
         h: "Si vous n'avez pas les moyens de suivre une thérapie",
@@ -395,11 +422,11 @@ export const GUIDE_PAGES_FR_1: Record<string, GuidePage> = {
       },
     ],
     faq: [
-      { q: "L'auto-EMDR est-elle dangereuse ?", a: "Pour le stress du quotidien, associé à des images calmes, le risque est faible. Pour des souvenirs traumatiques, elle peut faire remonter des émotions fortes sans personne pour vous aider à vous apaiser ; c'est pourquoi les organisations professionnelles la déconseillent." },
+      { q: "Est-il sûr de pratiquer l'EMDR par soi-même ?", a: "Des tapotements lents associés à une image calme présentent peu de risques pour la plupart des gens face au stress du quotidien. Traiter seul un souvenir traumatique n'est pas conseillé : cela peut faire remonter des émotions fortes sans personne pour vous aider à vous apaiser. Francine Shapiro, qui a mis au point l'EMDR, disait que les souvenirs ne doivent être traités qu'avec un thérapeute formé." },
+      { q: "Puis-je faire de l'EMDR avec des vidéos YouTube ou une application ?", a: "Une vidéo ou une application peut fournir le mouvement, les sons ou les tapotements gauche-droite. Elle ne peut pas vous évaluer, remarquer que l'émotion vous submerge ni vous aider à vous apaiser. Utilisez-la seulement avec quelque chose de calme à l'esprit, jamais pour travailler sur un souvenir douloureux." },
       { q: "Que faire si l'émotion me submerge ?", a: "Arrêtez tout de suite. Ouvrez les yeux, appuyez vos pieds contre le sol, nommez cinq choses que vous voyez et expirez lentement. Si la détresse persiste, contactez une personne de confiance ou une ligne d'écoute en cas de crise." },
-      { q: "Les applications d'EMDR remplacent-elles une thérapie ?", a: "Non. Elles peuvent fournir la stimulation gauche-droite et des exercices apaisants, mais pas l'évaluation, l'accompagnement et la sécurité qu'apporte un thérapeute." },
     ],
-    sources: ['waterman', 'shapiro', 'yunitri'],
+    sources: ['waterman', 'kaptan', 'moench', 'shapiro'],
   },
 
   'box-breathing': {
