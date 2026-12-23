@@ -510,6 +510,54 @@ try {
   }
   step('box breathing: voice and music play in time with the picture, switch off separately, stop with Stop & ground, and are not needed offline');
 
+  /* ================= the cookie question ================= */
+  // It is asked on calmtide.org only, so this browser is told that the test server is calmtide.org.
+  const asLive = await chromium.launch({ args: [`--host-resolver-rules=MAP calmtide.org 127.0.0.1:${server.address().port}, MAP * ~NOTFOUND`, '--no-proxy-server'] });
+  try {
+    for (const code of ['en', ...OTHER]) {
+      const ui = code === 'en' ? null : JSON.parse(readFileSync(`src/i18n/${code}.json`, 'utf8'));
+      const say = (text) => (ui ? (ui[text] ?? ui[Object.keys(ui).find((k) => k.startsWith(text))]) : text);
+      const small = await asLive.newContext({ ...devices['iPhone SE'], locale: code });
+      const c = await small.newPage();
+      const ask = c.locator('body > div[role=region]');
+      // A normal click fails when something lies on top of the button, which is exactly what this looks for.
+      const press = (name) => c.getByRole('button', { name: say(name), exact: true }).click({ timeout: 4000 });
+      await c.goto(`http://calmtide.org/?lang=${code}`);
+      await ask.waitFor();
+      const front = await c.evaluate(() => {
+        const page = document.querySelector('.about.is-landing');
+        page.scrollTop = page.scrollHeight;
+        return document.querySelector('body > div[role=region]').getBoundingClientRect().top - page.getBoundingClientRect().bottom;
+      });
+      assert.ok(front >= 0, `${code}: the question covers the end of the front page by ${-front}px`);
+      await c.goto(`http://calmtide.org/?start=breath-box&lang=${code}`);
+      await ask.waitFor();
+      await press('Continue');
+      await c.getByText(say('I understand this is a self-care tool')).click({ timeout: 4000 });
+      if (code === 'ar') await shot(c, 'web-cookie-question');
+      await press('Begin');
+      await press('Skip and begin');
+      await press('Continue');
+      assert.equal(await ask.count(), 1, 'the question should still be open');
+      await ask.getByRole('button').first().click();
+      assert.equal(await c.evaluate(() => document.body.style.paddingBottom), '', 'the room is given back after the answer');
+      // On a long page, the last line can still be read above the question.
+      await c.evaluate(() => localStorage.removeItem('calmtide-analytics'));
+      await c.goto(`http://calmtide.org/${code === 'en' ? '' : `${code}/`}box-breathing/`);
+      await ask.waitFor();
+      const gap = await c.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        const last = [...document.querySelectorAll('footer a, footer p')].at(-1).getBoundingClientRect();
+        return document.querySelector('body > div[role=region]').getBoundingClientRect().top - last.bottom;
+      });
+      assert.ok(gap >= 0, `${code}: the question covers the end of a guide by ${-gap}px`);
+      await small.close();
+    }
+  } finally {
+    await asLive.close();
+  }
+  step('the cookie question never covers a button on a small phone, in any language');
+
   /* ================= Spanish and French ================= */
   for (const code of ['es', 'fr']) {
     const ui = JSON.parse(readFileSync(`src/i18n/${code}.json`, 'utf8'));
