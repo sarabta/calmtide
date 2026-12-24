@@ -64,7 +64,7 @@ network access at all.
 
 ### Languages
 
-The interface is in English and Arabic (right-to-left). Arabic is chosen automatically for browsers set to Arabic, with
+The interface is in English and Arabic (right-to-left). Arabic is chosen automatically for browsers set to Arabic,
 at its own address `/ar/`, or under Settings. Components keep their English wording wrapped in `t('...')`; Arabic lives in
 `src/i18n/ar.json`, keyed by the English text, and the exercise scripts are in `src/content/exercises.ar.ts`. Unit tests fail
 if any string lacks a translation, and the web test walks every screen in Arabic looking for leftover English.
