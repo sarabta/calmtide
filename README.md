@@ -65,7 +65,7 @@ network access at all.
 ### Languages
 
 The interface is in English and Arabic (right-to-left). Arabic is chosen automatically for browsers set to Arabic, with
-`?lang=ar` in the address, or under Settings. Components keep their English wording wrapped in `t('...')`; Arabic lives in
+at its own address `/ar/`, or under Settings. Components keep their English wording wrapped in `t('...')`; Arabic lives in
 `src/i18n/ar.json`, keyed by the English text, and the exercise scripts are in `src/content/exercises.ar.ts`. Unit tests fail
 if any string lacks a translation, and the web test walks every screen in Arabic looking for leftover English.
 
@@ -73,8 +73,9 @@ if any string lacks a translation, and the web test walks every screen in Arabic
 
 The web build also writes nineteen static guide pages in English (`/butterfly-hug/`, `/box-breathing/`, `/what-is-emdr/` and so
 on) and the same nineteen in Arabic under `/ar/`, each answering one group of real searches and linking into the matching
-exercise with `/?start=<exercise id>`. Their text lives in `web/guides.ts` and `web/guides.ar.ts`; the lists are in
-`web/guide-list.ts`. The build also writes `sitemap.xml`, and fails if a guide is too thin or its
+exercise with `/?start=<exercise id>` (`/ar/?start=<exercise id>` in Arabic). Their text lives in `web/guides.ts` and `web/guides.ar.ts`; the lists are in
+`web/guide-list.ts`. The home page exists once per language, at `/`, `/ar/`, `/es/` and `/fr/`, each with its own title and
+description (`web/home-pages.ts`); older `/?lang=ar` links move on to these. The build also writes `sitemap.xml`, and fails if a guide is too thin or its
 description is too long for a search snippet. Guide pages contain no JavaScript.
 
 Each guide shows when its text last changed. After editing a guide, run `npm run dates`: it dates only the pages that

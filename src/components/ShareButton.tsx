@@ -29,7 +29,7 @@ function copyQuietly(text: string): boolean {
  */
 export function ShareButton({ className = 'btn', label }: { className?: string; label?: string }) {
   const [copied, setCopied] = useState(false);
-  const url = getLang() === 'en' ? SITE : `${SITE}?lang=${getLang()}`;
+  const url = getLang() === 'en' ? SITE : `${SITE}${getLang()}/`;
 
   const share = async () => {
     const data = { title: 'Calmtide', text: t('A free tool to ease anxiety: slow left-right exercises, breathing and grounding.'), url };

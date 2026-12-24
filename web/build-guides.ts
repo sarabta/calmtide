@@ -114,12 +114,14 @@ function words(L: SiteLang, text: string): string {
 function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScript: string, styles: string): string {
   const t = L.text;
   const lang = L.code;
-  const en = lang === 'en';
   const tool = TOOLS[meta.slug];
   const root = L.prefix ? '../../' : '../';
   const url = `${site}${L.prefix}${meta.slug}/`;
-  const startHref = `${root}?start=${encodeURIComponent(g.start)}${en ? '' : `&amp;lang=${lang}`}`;
-  const home = en ? root : `${root}?lang=${lang}`;
+  // The home page of this language is one folder up, for every language.
+  const home = '../';
+  const startHref = `${home}?start=${encodeURIComponent(g.start)}`;
+  // Links in the guide texts name the language (../../?start=x&lang=ar); its own home page does not need that.
+  const ownHome = (html: string) => html.replace(new RegExp(`"\\.\\./\\.\\./\\?start=([a-z0-9-]+)&(?:amp;)?lang=${lang}"`, 'g'), `"${home}?start=$1"`);
   const others = L.guides.filter((x) => x.slug !== meta.slug);
   const dates = PAGE_DATES[`${lang}/${meta.slug}`]!;
   const day = new Intl.DateTimeFormat(DATE_LOCALE[lang] ?? lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${dates.updated}T00:00:00Z`));
@@ -153,7 +155,7 @@ function page(site: string, L: SiteLang, meta: GuideMeta, g: GuidePage, toolScri
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Calmtide', item: en ? site : `${site}?lang=${lang}` },
+        { '@type': 'ListItem', position: 1, name: 'Calmtide', item: site + L.prefix },
         { '@type': 'ListItem', position: 2, name: meta.title, item: url },
       ],
     },
@@ -236,7 +238,7 @@ ${
     : ''
 }        <p><a class="btn big" href="${startHref}">${esc(g.startLabel)} ${t.arrow}</a></p>
         <p class="note">${t.note}</p>
-${g.sections.map((s) => `        <section>\n          <h2>${esc(s.h)}</h2>\n          ${s.html}\n        </section>`).join('\n')}
+${g.sections.map((s) => `        <section>\n          <h2>${esc(s.h)}</h2>\n          ${ownHome(s.html)}\n        </section>`).join('\n')}
         <section>
           <h2>${t.faq}</h2>
           <dl class="faq">
@@ -286,7 +288,7 @@ export function buildGuides(outDir: string, site: string): void {
   writeFileSync(path.join(outDir, styles), css);
   // Only pages with a known date say when they changed; a date that moves on every release is one search engines learn to ignore.
   const changed = new Map<string, string>();
-  const urls = [site, ...SITE_LANGS.slice(1).map((L) => `${site}?lang=${L.code}`)];
+  const urls = [site, ...SITE_LANGS.slice(1).map((L) => site + L.prefix)];
   const videos = new Map<string, string>();
   const english = SITE_LANGS[0]!;
   for (const L of SITE_LANGS) {

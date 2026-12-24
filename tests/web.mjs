@@ -144,13 +144,13 @@ try {
   const sitemap = await (await fetch(`${base}sitemap.xml`)).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   assert.ok(locs.includes('https://calmtide.org/tv/'), 'the TV version should be in the sitemap');
-  const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u) && !u.endsWith('/tv/')).map((u) => u.split('/').at(-2));
+  const slugs = locs.filter((u) => /calmtide\.org\/[a-z0-9-]+\/$/.test(u) && !/\/(tv|ar|es|fr)\/$/.test(u)).map((u) => u.split('/').at(-2));
   assert.equal(slugs.length, 38, `expected 38 English guides in the sitemap, found ${slugs.length}`);
   const OTHER = ['ar', 'es', 'fr'];
   for (const code of OTHER) {
     const theirs = locs.filter((u) => new RegExp(`calmtide\\.org/${code}/[a-z0-9-]+/$`).test(u)).map((u) => u.split('/').at(-2));
     assert.deepEqual(theirs, slugs, `every guide should exist in "${code}"`);
-    assert.ok(locs.includes(`https://calmtide.org/?lang=${code}`), `the "${code}" front page should be in the sitemap`);
+    assert.ok(locs.includes(`https://calmtide.org/${code}/`), `the "${code}" front page should be in the sitemap`);
     assert.equal((await fetch(`${base}privacy-${code}.html`)).status, 200, `privacy page in "${code}"`);
   }
   // The contact address is on the guides and the privacy page of every language.
@@ -158,7 +158,7 @@ try {
     assert.ok((await (await fetch(base + at)).text()).includes('href="mailto:hello@calmtide.org"'), `contact address on ${at}`);
   }
   assert.equal((sitemap.match(/<video:video>/g) ?? []).length, 4, 'the tour page should be marked as a video in every language');
-  assert.ok(locs.includes('https://calmtide.org/?lang=ar'), 'the Arabic address should be in the sitemap');
+  assert.ok(!locs.some((u) => u.includes('?')), 'only real pages belong in the sitemap');
   assert.ok(locs.every((u) => u.startsWith('https://calmtide.org/')));
   assert.match(await (await fetch(`${base}robots.txt`)).text(), /Sitemap: https:\/\/calmtide\.org\/sitemap\.xml/);
 
@@ -207,7 +207,7 @@ try {
     assert.equal(info.modified, info.updated, `${id}: the date in the structured data differs from the one shown`);
     assert.ok(sitemap.includes(`<loc>https://calmtide.org/${id}/</loc><lastmod>${info.updated}</lastmod>`), `${id}: sitemap date`);
     assert.equal(info.unlinked, 0, `${id}: a source without a link`);
-    assert.match(info.start, code === 'en' ? /^\.\.\/\?start=[a-z0-9-]+$/ : new RegExp(`^\\.\\./\\.\\./\\?start=[a-z0-9-]+&lang=${code}$`), `${id}: start link`);
+    assert.match(info.start, /^\.\.\/\?start=[a-z0-9-]+$/, `${id}: start link`);
     assert.ok(info.width <= g.viewportSize().width, `${id} overflows sideways on a phone`);
     assert.equal(info.edge, 0, `${id}: text touches the screen edge on a phone`);
     assert.equal(info.toggleShown, false, `${id}: the day/night button needs JavaScript, so it must stay hidden without it`);
@@ -321,6 +321,9 @@ try {
   assert.equal(await a.evaluate(() => document.documentElement.dir), 'ltr');
   await a.goto(`${base}?lang=ar`);
   await arNav('الرئيسية').waitFor();
+  // Moving on from the older address must leave everything saved in place.
+  await arNav('التقدّم').click();
+  assert.equal(await a.locator('.history tbody tr').count(), 1, 'the saved session is still there');
   await a.goto(`${base}privacy-ar.html`);
   await a.getByRole('heading', { name: 'الخصوصية', level: 1 }).waitFor();
   await arabic.close();
@@ -557,6 +560,73 @@ try {
     await asLive.close();
   }
   step('the cookie question never covers a button on a small phone, in any language');
+
+  /* ================= a home page per language ================= */
+  const homeTitles = new Set();
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const h = await plain.newPage();
+  for (const code of ['en', ...OTHER]) {
+    // What a search engine reads before it runs any script.
+    await h.goto(base + (code === 'en' ? '' : `${code}/`));
+    const info = await h.evaluate(() => ({
+      title: document.title,
+      lang: document.documentElement.lang,
+      dir: document.documentElement.dir || 'ltr',
+      canonical: document.querySelector('link[rel=canonical]').href,
+      description: document.querySelector('meta[name=description]').content,
+      alternates: Object.fromEntries([...document.querySelectorAll('link[rel=alternate]')].map((l) => [l.hreflang, l.href])),
+    }));
+    const home = (c) => `https://calmtide.org/${c === 'en' ? '' : `${c}/`}`;
+    assert.deepEqual([info.lang, info.dir, info.canonical], [code, code === 'ar' ? 'rtl' : 'ltr', home(code)], `home page in "${code}"`);
+    assert.deepEqual(info.alternates, { en: home('en'), ar: home('ar'), es: home('es'), fr: home('fr'), 'x-default': home('en') });
+    homeTitles.add(info.title).add(info.description);
+  }
+  assert.equal(homeTitles.size, 8, 'every home page needs its own title and description');
+  await plain.close();
+  for (const code of OTHER) {
+    const ui = JSON.parse(readFileSync(`src/i18n/${code}.json`, 'utf8'));
+    // An English browser, like the one search engines use: the address alone decides.
+    const context = await browser.newContext({ viewport: { width: 1280, height: 820 }, locale: 'en-US' });
+    const p = await context.newPage();
+    const broken = [];
+    p.on('response', (r) => r.status() >= 400 && broken.push(`${r.status()} ${r.url()}`));
+    const heading = p.getByRole('heading', { name: ui['Calm for an anxious mind, without a subscription.'] });
+    await p.goto(`${base}${code}/`);
+    await heading.waitFor();
+    assert.equal(p.url(), `${base}${code}/`);
+    assert.deepEqual(await p.evaluate(() => [...window.calmtideMissingText]), [], `${code}: text left in English`);
+    // Everything the page points to on this site exists.
+    const links = await p.evaluate(() => [...document.querySelectorAll('a[href], video')].flatMap((el) => (el.poster ? [el.src, el.poster] : [el.href])).filter((u) => u.startsWith(location.origin)));
+    assert.ok(links.length >= 29, `${code}: guides are linked from the home page`);
+    for (const link of new Set(links)) assert.equal((await fetch(link, { method: 'HEAD' })).status, 200, link);
+    await shot(p, `web-home-${code}`);
+    // Older addresses move on to the language's own page and keep the exercise that was asked for.
+    await p.goto(`${base}?lang=${code}`);
+    await p.waitForURL(`${base}${code}/`);
+    await heading.waitFor();
+    await p.goto(`${base}?start=breath-box&lang=${code}`);
+    await p.waitForURL(`${base}${code}/`);
+    await p.getByRole('button', { name: ui['Continue'], exact: true }).waitFor();
+    // Choosing another language changes the address too, so a reload stays in it.
+    await p.goto(`${base}${code}/`);
+    await p.locator('select.lang-select').first().selectOption('en');
+    await p.waitForURL(base);
+    await p.reload();
+    await p.locator('html[lang=en]').waitFor();
+    await p.locator('select.lang-select').first().selectOption(code);
+    await p.waitForURL(`${base}${code}/`);
+    await heading.waitFor();
+    // It works with no connection, and there is only one offline worker, at the root of the site.
+    assert.equal(await p.evaluate(async () => (await navigator.serviceWorker.ready).scope), base);
+    await p.waitForFunction(async (url) => (await caches.match(url)) !== undefined, `${base}${code}/`);
+    await context.setOffline(true);
+    await p.reload();
+    await heading.waitFor();
+    await context.setOffline(false);
+    assert.deepEqual(broken, [], `${code}: broken files`);
+    await context.close();
+  }
+  step('each language has its own home page: own title and address, older ?lang= links move to it, works offline');
 
   /* ================= Spanish and French ================= */
   for (const code of ['es', 'fr']) {

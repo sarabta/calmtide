@@ -6,6 +6,8 @@
  * the middle of an exercise.
  */
 
+import { at } from './address';
+
 let busy = false;
 let waiting = false;
 
@@ -39,7 +41,7 @@ export function startOfflineSupport(): void {
 
   window.addEventListener('load', () => {
     // 'none': the check for a new release always goes to the network, never to the browser's own cache.
-    void sw.register('./sw.js', { updateViaCache: 'none' }).then(check).catch(() => undefined);
+    void sw.register(at('sw.js'), { updateViaCache: 'none' }).then(check).catch(() => undefined);
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') check();

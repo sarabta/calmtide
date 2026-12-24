@@ -6,6 +6,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { buildGuides } from './web/build-guides';
 import { buildTv } from './web/build-tv';
+import { buildHomes, homeHead, homeNoscript, homePath } from './web/home-pages';
 import { LANGS } from './src/lib/i18n';
 
 /**
@@ -15,8 +16,6 @@ import { LANGS } from './src/lib/i18n';
  */
 
 const SITE = 'https://calmtide.org/';
-const DESCRIPTION =
-  'A free tool for easing anxiety, open to everyone: slow left-right exercises from EMDR practice, paced breathing and grounding. No subscription, no account, no adverts. Private and works offline.';
 
 // Google Analytics (web/public/analytics.js) needs Google's tag script and its collection endpoints; the web build only.
 export const GA_CSP = {
@@ -34,11 +33,9 @@ const csp = (web: boolean) =>
   (web ? "; worker-src 'self'; manifest-src 'self'" : '');
 
 const WEB_HEAD = `
-    <meta name="description" content="${DESCRIPTION}" />
     <meta name="theme-color" content="#10151c" />
     <meta name="google-site-verification" content="nCBBCfghVBdG5kJRMVULTROADCyPU4QKl9HbpnEJO28" />
-    <link rel="canonical" href="${SITE}" />
-${LANGS.map((l) => `    <link rel="alternate" hreflang="${l.code}" href="${SITE}${l.code === 'en' ? '' : `?lang=${l.code}`}" />`).join('\n')}
+${LANGS.map((l) => `    <link rel="alternate" hreflang="${l.code}" href="${SITE}${homePath(l.code)}" />`).join('\n')}
     <link rel="alternate" hreflang="x-default" href="${SITE}" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
@@ -48,30 +45,13 @@ ${LANGS.map((l) => `    <link rel="alternate" hreflang="${l.code}" href="${SITE}
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="${SITE}" />
-    <meta property="og:title" content="Calmtide" />
-    <meta property="og:description" content="${DESCRIPTION}" />
     <meta property="og:image" content="${SITE}og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">${JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'Calmtide',
-      url: SITE,
-      description: DESCRIPTION,
-      applicationCategory: 'HealthApplication',
-      operatingSystem: 'Any',
-      browserRequirements: 'Requires JavaScript',
-      isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    })}</script>`;
+    <meta name="twitter:card" content="summary_large_image" />`;
 
 const NOSCRIPT = `
     <noscript>
       <div style="max-width:640px;margin:48px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#e6ecf2">
-        <h1>Calmtide</h1>
-        <p>${DESCRIPTION}</p>
-        <p>Calmtide is free for everyone. It runs entirely in your browser and needs JavaScript switched on.</p>
+        ${homeNoscript('en')}
       </div>
     </noscript>`;
 
@@ -84,7 +64,7 @@ function htmlPlugin(web: boolean, build: boolean): Plugin {
         .replace('<!-- csp -->', build ? `<meta http-equiv="Content-Security-Policy" content="${csp(web)}" />` : '')
         .replace('<!-- head -->', web ? WEB_HEAD.trim() : '')
         .replace('<!-- noscript -->', web ? NOSCRIPT.trim() : '')
-        .replace('<title>Calmtide</title>', web ? '<title>Calmtide · Free calming exercises for anxiety</title>' : '<title>Calmtide</title>'),
+        .replace('<title>Calmtide</title>', web ? homeHead(SITE, 'en') : '<title>Calmtide</title>'),
   };
 }
 
@@ -100,6 +80,7 @@ function offlineWorker(outDir: string): Plugin {
     name: 'calmtide-offline-worker',
     apply: 'build',
     closeBundle() {
+      buildHomes(outDir, SITE);
       buildGuides(outDir, SITE);
       buildTv(outDir);
       // Stored up front for offline use: the app itself and what the plain pages share. Guide pages are kept
@@ -110,7 +91,7 @@ function offlineWorker(outDir: string): Plugin {
       // Every page counts toward the version, so a change to any guide is still a new release.
       for (const f of all) hash.update(f).update(readFileSync(path.join(outDir, f)));
       const version = hash.digest('hex').slice(0, 12);
-      const assets = ['./', ...files.map((f) => `./${f}`)];
+      const assets = [...LANGS.map((l) => `./${homePath(l.code)}`), ...files.map((f) => `./${f}`)];
       const template = readFileSync('web/sw.template.js', 'utf8');
       writeFileSync(
         path.join(outDir, 'sw.js'),

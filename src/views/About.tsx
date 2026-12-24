@@ -9,6 +9,7 @@ import { Logo } from '../components/Logo';
 import { Scene } from '../components/Scene';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Rich } from '../components/Rich';
+import { at } from '../lib/address';
 import { bridge } from '../lib/bridge';
 import { getLang, guideNames, t } from '../lib/i18n';
 
@@ -147,7 +148,7 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
         <section className="about-split">
           <h2>{t('See it in one minute')}</h2>
           <div>
-            <video className="about-video" controls playsInline preload="none" poster={`./video/poster-${tour}.jpg`} src={`./video/calmtide-demo-${tour}.mp4`} />
+            <video className="about-video" controls playsInline preload="none" poster={at(`video/poster-${tour}.jpg`)} src={at(`video/calmtide-demo-${tour}.mp4`)} />
             <p>{t('A short tour of the exercises. The video is silent, with captions.')}</p>
           </div>
         </section>
@@ -231,7 +232,7 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
           </p>
           {!bridge.isDesktop && (
             <p>
-              <a className="link" href={getLang() === 'en' ? './privacy.html' : `./privacy-${getLang()}.html`}>
+              <a className="link" href={at(getLang() === 'en' ? 'privacy.html' : `privacy-${getLang()}.html`)}>
                 {t('Privacy details')}
               </a>
             </p>
@@ -265,7 +266,7 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
             <ul className="about-guides">
               {(guideNames() ?? GUIDES).map((g) => (
                 <li key={g.slug}>
-                  <a className="link" href={getLang() === 'en' ? `./${g.slug}/` : `./${getLang()}/${g.slug}/`}>
+                  <a className="link" href={at(getLang() === 'en' ? `${g.slug}/` : `${getLang()}/${g.slug}/`)}>
                     {g.title}
                   </a>
                   <span>{g.blurb}</span>
@@ -305,7 +306,7 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
       <footer className="about-foot">
         <span>{t('Calmtide · free for everyone · calmtide.org')}</span>
         {!bridge.isDesktop && (
-          <a className="link" href="./tv/">
+          <a className="link" href={at('tv/')}>
             {t('Calmtide for TV')}
           </a>
         )}
