@@ -37,7 +37,7 @@ function readStart(): View | null {
   const params = new URLSearchParams(window.location.search);
   const start = params.get('start');
   if (!start) return null;
-  // Remove only our marker; anything else in the address (such as ?lang=ar) stays.
+  // Remove only our marker; anything else in the address stays.
   params.delete('start');
   const rest = params.toString();
   window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''));
@@ -46,7 +46,10 @@ function readStart(): View | null {
   if (start === 'clinician') return { name: 'clinician' };
   return exerciseById(start) ? { name: 'run', id: start } : null;
 }
-const START = readStart();
+// Read when the app is first drawn, not when this file loads: an older ?lang= address moves on before that, and has to
+// take ?start= with it (see leaveOldAddress).
+let start: View | null | undefined;
+const startView = (): View | null => (start === undefined ? (start = readStart()) : start);
 
 const NAV: { name: Exclude<View['name'], 'run'>; label: string; icon: string }[] = [
   { name: 'home', label: 'Home', icon: 'home' },
@@ -61,11 +64,11 @@ const NAV: { name: Exclude<View['name'], 'run'>; label: string; icon: string }[]
 
 export function App() {
   const data = useData();
-  const [view, setView] = useState<View>(START ?? { name: 'home' });
+  const [view, setView] = useState<View>(() => startView() ?? { name: 'home' });
   const [runKey, setRunKey] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   // Someone arriving from a guide has already read what Calmtide is, so skip the front page for them.
-  const [entered, setEntered] = useState(START !== null);
+  const [entered, setEntered] = useState(() => startView() !== null);
 
   const go: Go = (v) => {
     setView(v);
@@ -92,11 +95,11 @@ export function App() {
   if (!data.onboardedAt) {
     // Website visitors first see what Calmtide is and that it is free; the desktop app goes straight to setup.
     if (!bridge.isDesktop && !entered) {
-      const start = (exercise?: string) => {
+      const enter = (exercise?: string) => {
         if (exercise) setView({ name: 'run', id: exercise });
         setEntered(true);
       };
-      return <About onStart={start} />;
+      return <About onStart={enter} />;
     }
     return <Onboarding startPage={bridge.isDesktop ? 0 : 1} />;
   }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LookPanel, Toggle } from '../components/LookPanel';
 import { Modal } from '../components/Support';
+import { at } from '../lib/address';
 import { bridge } from '../lib/bridge';
 import { chooseLang, eraseEverything, update, useData } from '../lib/store';
 import { DEFAULT_LOOK, type ThemeKind } from '../lib/types';
@@ -121,7 +122,7 @@ export function Settings() {
                 {!bridge.isDesktop && (
                   <>
                     {' · '}
-                    <a className="link" href={getLang() === 'en' ? './privacy.html' : `./privacy-${getLang()}.html`}>
+                    <a className="link" href={at(getLang() === 'en' ? 'privacy.html' : `privacy-${getLang()}.html`)}>
                       {t('Privacy')}
                     </a>
                   </>

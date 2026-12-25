@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { followLang } from './address';
 import { bridge } from './bridge';
 import { setLang, type Lang } from './i18n';
 import { migrate } from './data';
@@ -32,6 +33,8 @@ export async function loadStore(): Promise<void> {
 export async function flush(): Promise<void> {
   window.clearTimeout(saveTimer);
   saveTimer = undefined;
+  // Leaving before the saved data was read (an older ?lang= address moves on at once) must not write blanks over it.
+  if (!loaded) return;
   await bridge.save(JSON.stringify(data));
 }
 
@@ -45,7 +48,10 @@ export function update(fn: (d: AppData) => AppData): void {
 /** Switch the interface language now and remember the choice. */
 export function chooseLang(lang: Lang): void {
   // The words arrive first, then the saved choice changes, which redraws the screen in the new language.
-  void setLang(lang).then(() => update((d) => ({ ...d, settings: { ...d.settings, lang } })));
+  void setLang(lang).then(() => {
+    followLang();
+    update((d) => ({ ...d, settings: { ...d.settings, lang } }));
+  });
 }
 
 export function getData(): AppData {

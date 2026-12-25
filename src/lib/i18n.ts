@@ -61,10 +61,22 @@ export async function setLang(lang: Lang): Promise<void> {
   document.documentElement.dir = isRtl() ? 'rtl' : 'ltr';
 }
 
-/** ?lang=xx in the address wins, then the saved choice, then the browser's languages in order. */
-export function detectLang(saved: Lang | null): Lang {
+/** The language whose own home page this is (/ar/ and so on); null at the root, which serves everyone. */
+export function folderLang(): Lang | null {
+  const folder = window.location.pathname.split('/').at(-2);
+  return isLang(folder) && folder !== 'en' ? folder : null;
+}
+
+/** The language the address asks for: ?lang=xx, or the folder of a language's own home page. */
+export function askedLang(): Lang | null {
   const param = new URLSearchParams(window.location.search).get('lang');
-  if (isLang(param)) return param;
+  return isLang(param) ? param : folderLang();
+}
+
+/** The address wins, then the saved choice, then the browser's languages in order. */
+export function detectLang(saved: Lang | null): Lang {
+  const asked = askedLang();
+  if (asked) return asked;
   if (saved) return saved;
   for (const wanted of navigator.languages ?? [navigator.language ?? '']) {
     const code = wanted.toLowerCase().split('-')[0];

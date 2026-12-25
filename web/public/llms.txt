@@ -60,8 +60,8 @@ Every guide is also available in Arabic, Spanish and French, under https://calmt
 
 ## Other
 
-- [Arabic version](https://calmtide.org/?lang=ar)
-- [Spanish version](https://calmtide.org/?lang=es)
-- [French version](https://calmtide.org/?lang=fr)
+- [Arabic version](https://calmtide.org/ar/)
+- [Spanish version](https://calmtide.org/es/)
+- [French version](https://calmtide.org/fr/)
 - [Privacy](https://calmtide.org/privacy.html)
 - Contact: hello@calmtide.org
