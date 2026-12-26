@@ -1,14 +1,10 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
   slug: 'stress-relief',
   sources: {},
-  meta: {
-    en: { title: "How to relieve stress", blurb: "Signs of stress, quick ways to calm down, and when to get help." },
-    ar: { title: "كيف تتخلص من التوتر", blurb: "علامات التوتر، وطرق سريعة للهدوء، ومتى تطلب المساعدة." },
-    es: { title: "Cómo reducir el estrés", blurb: "Señales del estrés, formas rápidas de calmarte y cuándo pedir ayuda." },
-    fr: { title: "Comment gérer le stress", blurb: "Les signes du stress, des moyens rapides de vous calmer, et quand demander de l'aide." },
-  },
+  meta: EXTRA_META['stress-relief'],
   pages: {
     en: {
       metaTitle: "How to relieve stress: symptoms and what helps right now",

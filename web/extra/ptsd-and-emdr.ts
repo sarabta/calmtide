@@ -1,14 +1,10 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
   slug: 'ptsd-and-emdr',
   sources: {},
-  meta: {
-    en: { title: 'PTSD and EMDR', blurb: 'The symptoms, the treatments that work, and what is safe to do meanwhile.' },
-    ar: { title: 'اضطراب ما بعد الصدمة وEMDR', blurb: 'الأعراض، والعلاجات التي تنجح، وما الآمن فعله ريثما تبدأ العلاج.' },
-    es: { title: 'Estrés postraumático y EMDR', blurb: 'Los síntomas, los tratamientos que funcionan y lo que es seguro hacer mientras tanto.' },
-    fr: { title: 'Stress post-traumatique et EMDR', blurb: 'Les symptômes, les traitements qui marchent, et ce qui est sûr en attendant.' },
-  },
+  meta: EXTRA_META['ptsd-and-emdr'],
   pages: {
     en: {
       metaTitle: "PTSD symptoms and treatment: how EMDR therapy can help",

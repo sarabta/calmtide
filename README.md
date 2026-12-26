@@ -78,7 +78,9 @@ exercise with `/?start=<exercise id>` (`/ar/?start=<exercise id>` in Arabic). Th
 description (`web/home-pages.ts`); older `/?lang=ar` links move on to these. The build also writes `sitemap.xml`, and fails if a guide is too thin or its
 description is too long for a search snippet. Guide pages contain no JavaScript.
 
-Each guide shows when its text last changed. After editing a guide, run `npm run dates`: it dates only the pages that
+Guides added later have a file each in `web/extra/`, with their names for the guide lists in `web/extra/meta.ts`.
+
+Each guide shows when its text last changed. After editing a guide or a home page, run `npm run dates`: it dates only the pages that
 changed, in `web/page-dates.json`, and `npm test` fails if it was forgotten. Every source needs a link in
 `web/source-links.ts`.
 

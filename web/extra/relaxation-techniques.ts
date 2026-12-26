@@ -1,14 +1,10 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
   slug: 'relaxation-techniques',
   sources: {},
-  meta: {
-    en: { title: "Relaxation techniques", blurb: "Six simple ways to relax body and mind after everyday stress." },
-    ar: { title: "طرق الاسترخاء", blurb: "ست طرق بسيطة لإرخاء الجسم والذهن بعد ضغوط اليوم." },
-    es: { title: "Técnicas de relajación", blurb: "Seis formas sencillas de relajar el cuerpo y la mente frente al estrés diario." },
-    fr: { title: "Techniques de relaxation", blurb: "Six façons simples de détendre le corps et l'esprit face au stress du quotidien." },
-  },
+  meta: EXTRA_META['relaxation-techniques'],
   pages: {
     en: {
       metaTitle: "Relaxation techniques: 6 easy ways to relax body and mind",

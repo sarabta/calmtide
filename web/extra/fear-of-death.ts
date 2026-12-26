@@ -1,3 +1,4 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
@@ -6,12 +7,7 @@ export const GUIDE: ExtraGuide = {
     menziesDeath:
       'Menzies R.E., Menzies R.G. (2020). Death anxiety in the time of COVID-19: theoretical explanations and clinical implications. The Cognitive Behaviour Therapist, 13, e19.',
   },
-  meta: {
-    en: { title: "Fear of death", blurb: "What to do when the thought grips you, and what loosens it over time." },
-    ar: { title: "الخوف من الموت", blurb: "ماذا تفعل حين تتملّكك الفكرة، وما الذي يخفّفها مع الوقت." },
-    es: { title: "Miedo a la muerte", blurb: "Qué hacer cuando la idea te atrapa y qué la afloja con el tiempo." },
-    fr: { title: "Peur de la mort", blurb: "Que faire quand la pensée vous saisit, et ce qui l'apaise avec le temps." },
-  },
+  meta: EXTRA_META['fear-of-death'],
   pages: {
     en: {
       metaTitle: "Fear of death: how to calm it when the thought won't stop",

@@ -1,14 +1,10 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
   slug: 'social-anxiety',
   sources: {},
-  meta: {
-    en: { title: "Social anxiety", blurb: "What it is, what helps in the moment, and when to get help." },
-    ar: { title: "الرهاب الاجتماعي", blurb: "ما هو، وما الذي يساعد في اللحظة، ومتى تطلب المساعدة." },
-    es: { title: "Ansiedad social", blurb: "Qué es, qué ayuda en el momento y cuándo pedir ayuda." },
-    fr: { title: "Anxiété sociale", blurb: "Ce que c'est, ce qui aide sur le moment, et quand demander de l'aide." },
-  },
+  meta: EXTRA_META['social-anxiety'],
   pages: {
     en: {
       metaTitle: "Social anxiety: signs, what helps and how to overcome it",

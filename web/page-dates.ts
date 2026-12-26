@@ -3,9 +3,9 @@ import DATES from './page-dates.json';
 import type { GuidePage } from './guides';
 
 /**
- * When each guide was first published and when its text last changed, per language, kept in page-dates.json.
+ * When each guide and home page was first published and when its text last changed, per language, kept in page-dates.json.
  * The file is written by `npm run dates`, which gives a new date only to the pages whose text is different;
- * a test fails when a guide was edited and that was forgotten. So the date a reader sees is always a real one.
+ * a test fails when a page was edited and that was forgotten. So the date a reader sees is always a real one.
  */
 export interface PageDate {
   published: string;
