@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changed.outputs.urls }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +31,20 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:web
+      # Which addresses are new, or carry a new date, compared with the sitemap that is live now.
+      - name: List changed pages
+        id: changed
+        run: |
+          entries() { grep -o '<url>.*</url>' "$1" | sort; }
+          if curl -fsS https://calmtide.org/sitemap.xml -o live.xml && [ -n "$(entries live.xml)" ]; then
+            entries live.xml > live.txt
+            entries dist-web/sitemap.xml > new.txt
+            urls=$(comm -13 live.txt new.txt | sed 's/.*<loc>//; s/<\/loc>.*//; s/&amp;/\&/g' | jq -R . | jq -sc .)
+          else
+            urls='[]'
+          fi
+          echo "$urls"
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-web
@@ -43,9 +59,12 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
       # Tell Bing and other IndexNow search engines which pages changed, so they recrawl without waiting.
+      # Only those: IndexNow asks sites not to resend unchanged pages, and every address counts toward the crawl quota.
       - name: Notify search engines
+        if: needs.build.outputs.changed != '[]'
         continue-on-error: true
+        env:
+          URLS: ${{ needs.build.outputs.changed }}
         run: |
-          urls=$(curl -fsS https://calmtide.org/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<loc>//; s/<\/loc>//; s/&amp;/\&/g' | jq -R . | jq -s .)
-          jq -n --argjson urls "$urls" '{host: "calmtide.org", key: "331ee2c13ed1c98cae2240a85c648f7f", keyLocation: "https://calmtide.org/331ee2c13ed1c98cae2240a85c648f7f.txt", urlList: $urls}' > body.json
+          jq -n --argjson urls "$URLS" '{host: "calmtide.org", key: "331ee2c13ed1c98cae2240a85c648f7f", keyLocation: "https://calmtide.org/331ee2c13ed1c98cae2240a85c648f7f.txt", urlList: $urls}' > body.json
           curl -sS -o /dev/null -w "IndexNow answered %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json
