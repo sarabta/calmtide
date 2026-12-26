@@ -1,3 +1,4 @@
+import { extraGuideList } from '../../web/extra/meta';
 import { GUIDES } from '../../web/guide-list';
 import { BreatheHero } from '../components/BreatheHero';
 import { ContactAddress } from '../components/ContactAddress';
@@ -264,7 +265,7 @@ export function About({ onStart }: { onStart?: (exercise?: string) => void }) {
           <h2>{t('Guides')}</h2>
           <div>
             <ul className="about-guides">
-              {(guideNames() ?? GUIDES).map((g) => (
+              {(guideNames() ?? [...GUIDES, ...extraGuideList('en')]).map((g) => (
                 <li key={g.slug}>
                   <a className="link" href={at(getLang() === 'en' ? `${g.slug}/` : `${getLang()}/${g.slug}/`)}>
                     {g.title}

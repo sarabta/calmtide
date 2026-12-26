@@ -1,9 +1,11 @@
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import ar from '../src/i18n/pack.ar';
 import es from '../src/i18n/pack.es';
 import fr from '../src/i18n/pack.fr';
 import { LANGS, type Lang, type Pack } from '../src/lib/i18n';
+import { extraGuideList } from './extra/meta';
 import { GUIDES } from './guide-list';
 
 /**
@@ -96,10 +98,14 @@ export function homeOpening(code: Lang): string {
       <noscript><p>${esc(HOME_TEXT[code].noscript)}</p></noscript>
       <h2>${t('Guides')}</h2>
       <ul class="about-guides">
-${(pack?.guides ?? GUIDES).map((g) => `        <li><a class="link" href="${g.slug}/">${esc(g.title)}</a> <span>${esc(g.blurb)}</span></li>`).join('\n')}
+${(pack?.guides ?? [...GUIDES, ...extraGuideList('en')]).map((g) => `        <li><a class="link" href="${g.slug}/">${esc(g.title)}</a> <span>${esc(g.blurb)}</span></li>`).join('\n')}
       </ul>
     </div>`;
 }
+
+/** Fingerprint of what search engines read on a home page, for its date in page-dates.json (see page-dates.ts). */
+export const homeHash = (code: Lang): string =>
+  createHash('sha256').update(JSON.stringify([HOME_TEXT[code], homeOpening(code)])).digest('hex').slice(0, 12);
 
 /** Writes /<code>/index.html for every language but English, from the finished English page. */
 export function buildHomes(outDir: string, site: string): void {

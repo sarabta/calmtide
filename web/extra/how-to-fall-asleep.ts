@@ -1,14 +1,10 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
   slug: 'how-to-fall-asleep',
   sources: {},
-  meta: {
-    en: { title: "How to fall asleep", blurb: "What to do tonight when you cannot sleep, and habits that ease insomnia." },
-    ar: { title: "كيف تنام بسرعة", blurb: "ماذا تفعل الليلة حين لا يأتيك النوم، وعادات تخفّف الأرق." },
-    es: { title: "Cómo dormir rápido", blurb: "Qué hacer esta noche si no puedes dormir y hábitos que alivian el insomnio." },
-    fr: { title: "Comment s'endormir", blurb: "Que faire ce soir quand le sommeil ne vient pas, et les habitudes qui apaisent l'insomnie." },
-  },
+  meta: EXTRA_META['how-to-fall-asleep'],
   pages: {
     en: {
       metaTitle: "How to fall asleep fast: what to do when you can't sleep",

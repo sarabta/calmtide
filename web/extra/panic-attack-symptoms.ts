@@ -1,14 +1,10 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
   slug: 'panic-attack-symptoms',
   sources: {},
-  meta: {
-    en: { title: 'Panic attack symptoms', blurb: 'What a panic attack feels like, and when to get urgent help.' },
-    ar: { title: 'أعراض نوبة الهلع', blurb: 'كيف تبدو نوبة الهلع، ومتى تطلب مساعدة طبية عاجلة.' },
-    es: { title: 'Síntomas de un ataque de pánico', blurb: 'Cómo se siente un ataque de pánico y cuándo pedir ayuda urgente.' },
-    fr: { title: "Symptômes d'une crise de panique", blurb: "Ce que l'on ressent pendant une crise de panique, et quand demander une aide urgente." },
-  },
+  meta: EXTRA_META['panic-attack-symptoms'],
   pages: {
     en: {
       metaTitle: 'Panic attack symptoms: what it feels like and what to do',

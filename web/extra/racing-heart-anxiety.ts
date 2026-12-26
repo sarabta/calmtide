@@ -1,3 +1,4 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
@@ -5,12 +6,7 @@ export const GUIDE: ExtraGuide = {
   sources: {
     nhsPalpitations: 'NHS. Heart palpitations. nhs.uk.',
   },
-  meta: {
-    en: { title: "Racing heart from anxiety", blurb: "What to do when your heart pounds, and when to get it checked." },
-    ar: { title: "خفقان القلب بسبب القلق", blurb: "ماذا تفعل حين يتسارع قلبك، ومتى يجب أن تفحصه." },
-    es: { title: "Palpitaciones por ansiedad", blurb: "Qué hacer cuando el corazón se acelera y cuándo revisarlo." },
-    fr: { title: "Palpitations et anxiété", blurb: "Que faire quand le cœur s'emballe, et quand le faire contrôler." },
-  },
+  meta: EXTRA_META['racing-heart-anxiety'],
   pages: {
     en: {
       metaTitle: "Heart palpitations from anxiety: what to do and when to worry",

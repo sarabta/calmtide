@@ -581,13 +581,14 @@ try {
     const words = code === 'en' ? null : JSON.parse(readFileSync(`src/i18n/${code}.json`, 'utf8'));
     const main = 'Calm for an anxious mind, without a subscription.';
     assert.deepEqual(info.headings, [words ? words[main] : main], `home page in "${code}": one main heading, in its own language`);
-    assert.ok(info.guides.length >= 29, `home page in "${code}": guides are linked without JavaScript`);
+    assert.ok(new Set(info.guides).size === slugs.length, `home page in "${code}": every guide is linked without JavaScript`);
     for (const link of info.guides) assert.equal((await fetch(link, { method: 'HEAD' })).status, 200, link);
     assert.ok(await h.locator('.opening noscript').isVisible(), `home page in "${code}": says that JavaScript is needed`);
     await h.waitForTimeout(1300); // it fades in
     await shot(h, `web-home-plain-${code}`);
     const home = (c) => `https://calmtide.org/${c === 'en' ? '' : `${c}/`}`;
     assert.deepEqual([info.lang, info.dir, info.canonical], [code, code === 'ar' ? 'rtl' : 'ltr', home(code)], `home page in "${code}"`);
+    assert.match(sitemap, new RegExp(`<loc>${home(code)}</loc><lastmod>\\d{4}-\\d\\d-\\d\\d</lastmod>`), `home page in "${code}": sitemap date`);
     assert.deepEqual(info.alternates, { en: home('en'), ar: home('ar'), es: home('es'), fr: home('fr'), 'x-default': home('en') });
     homeTitles.add(info.title).add(info.description);
   }
@@ -607,7 +608,7 @@ try {
     assert.deepEqual(await p.evaluate(() => [...window.calmtideMissingText]), [], `${code}: text left in English`);
     // Everything the page points to on this site exists.
     const links = await p.evaluate(() => [...document.querySelectorAll('a[href], video')].flatMap((el) => (el.poster ? [el.src, el.poster] : [el.href])).filter((u) => u.startsWith(location.origin)));
-    assert.ok(links.length >= 29, `${code}: guides are linked from the home page`);
+    for (const slug of slugs) assert.ok(links.includes(`${base}${code}/${slug}/`), `${code}: the home page does not link to ${slug}`);
     for (const link of new Set(links)) assert.equal((await fetch(link, { method: 'HEAD' })).status, 200, link);
     await shot(p, `web-home-${code}`);
     // Older addresses move on to the language's own page and keep the exercise that was asked for.

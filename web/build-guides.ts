@@ -289,6 +289,11 @@ export function buildGuides(outDir: string, site: string): void {
   // Only pages with a known date say when they changed; a date that moves on every release is one search engines learn to ignore.
   const changed = new Map<string, string>();
   const urls = [site, ...SITE_LANGS.slice(1).map((L) => site + L.prefix)];
+  // The home pages, kept under the language's code alone.
+  for (const L of SITE_LANGS) {
+    if (!PAGE_DATES[L.code]) throw new Error(`Home page "${L.code}" has no date; run: npm run dates`);
+    changed.set(site + L.prefix, PAGE_DATES[L.code]!.updated);
+  }
   const videos = new Map<string, string>();
   const english = SITE_LANGS[0]!;
   for (const L of SITE_LANGS) {

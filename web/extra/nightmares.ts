@@ -1,3 +1,4 @@
+import { EXTRA_META } from './meta';
 import type { ExtraGuide } from './types';
 
 export const GUIDE: ExtraGuide = {
@@ -7,12 +8,7 @@ export const GUIDE: ExtraGuide = {
       'Morgenthaler T. et al. (2018). Position paper for the treatment of nightmare disorder in adults: an American Academy of Sleep Medicine position paper. Journal of Clinical Sleep Medicine, 14(6).',
     mayoNightmares: 'Mayo Clinic. Nightmare disorder: symptoms and causes. mayoclinic.org.',
   },
-  meta: {
-    en: { title: "Nightmares", blurb: "How to settle after a bad dream, and how to have fewer of them." },
-    ar: { title: "الكوابيس", blurb: "كيف تهدأ بعد حلم مزعج، وكيف تقلّ الكوابيس مع الوقت." },
-    es: { title: "Pesadillas", blurb: "Cómo calmarte después de un mal sueño y cómo tener menos." },
-    fr: { title: "Cauchemars", blurb: "Comment s'apaiser après un mauvais rêve, et en faire moins souvent." },
-  },
+  meta: EXTRA_META['nightmares'],
   pages: {
     en: {
       metaTitle: "Nightmares: how to calm down after one and have fewer",
