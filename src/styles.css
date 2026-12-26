@@ -1866,6 +1866,31 @@ a.link {
   }
 }
 
+/* ---------- the opening text in the page itself (web/home-pages.ts), until the app starts ---------- */
+.opening {
+  height: 100%;
+  overflow: auto;
+  padding: clamp(32px, 8vh, 88px) max(20px, calc((100% - 860px) / 2));
+  user-select: text;
+  /* The app usually starts sooner than this and replaces it, so it only shows on slow connections. */
+  animation: opening-in 0.4s ease 0.8s both;
+}
+.opening h1 {
+  font-size: clamp(30px, 5vw, 44px);
+}
+.opening .lead,
+.opening noscript p {
+  margin-top: 16px;
+}
+.opening h2 {
+  margin: 40px 0 16px;
+}
+@keyframes opening-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ---------- Arabic and right-to-left ---------- */
 :lang(ar) body,
 html[lang='ar'] body {

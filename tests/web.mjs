@@ -575,7 +575,17 @@ try {
       canonical: document.querySelector('link[rel=canonical]').href,
       description: document.querySelector('meta[name=description]').content,
       alternates: Object.fromEntries([...document.querySelectorAll('link[rel=alternate]')].map((l) => [l.hreflang, l.href])),
+      headings: [...document.querySelectorAll('h1')].map((el) => el.textContent),
+      guides: [...document.querySelectorAll('.opening a')].map((a) => a.href),
     }));
+    const words = code === 'en' ? null : JSON.parse(readFileSync(`src/i18n/${code}.json`, 'utf8'));
+    const main = 'Calm for an anxious mind, without a subscription.';
+    assert.deepEqual(info.headings, [words ? words[main] : main], `home page in "${code}": one main heading, in its own language`);
+    assert.ok(info.guides.length >= 29, `home page in "${code}": guides are linked without JavaScript`);
+    for (const link of info.guides) assert.equal((await fetch(link, { method: 'HEAD' })).status, 200, link);
+    assert.ok(await h.locator('.opening noscript').isVisible(), `home page in "${code}": says that JavaScript is needed`);
+    await h.waitForTimeout(1300); // it fades in
+    await shot(h, `web-home-plain-${code}`);
     const home = (c) => `https://calmtide.org/${c === 'en' ? '' : `${c}/`}`;
     assert.deepEqual([info.lang, info.dir, info.canonical], [code, code === 'ar' ? 'rtl' : 'ltr', home(code)], `home page in "${code}"`);
     assert.deepEqual(info.alternates, { en: home('en'), ar: home('ar'), es: home('es'), fr: home('fr'), 'x-default': home('en') });
@@ -590,7 +600,7 @@ try {
     const p = await context.newPage();
     const broken = [];
     p.on('response', (r) => r.status() >= 400 && broken.push(`${r.status()} ${r.url()}`));
-    const heading = p.getByRole('heading', { name: ui['Calm for an anxious mind, without a subscription.'] });
+    const heading = p.locator('.about').getByRole('heading', { name: ui['Calm for an anxious mind, without a subscription.'] });
     await p.goto(`${base}${code}/`);
     await heading.waitFor();
     assert.equal(p.url(), `${base}${code}/`);

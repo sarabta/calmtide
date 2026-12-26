@@ -6,7 +6,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { buildGuides } from './web/build-guides';
 import { buildTv } from './web/build-tv';
-import { buildHomes, homeHead, homeNoscript, homePath } from './web/home-pages';
+import { buildHomes, homeHead, homeOpening, homePath } from './web/home-pages';
 import { LANGS } from './src/lib/i18n';
 
 /**
@@ -48,13 +48,6 @@ ${LANGS.map((l) => `    <link rel="alternate" hreflang="${l.code}" href="${SITE}
     <meta property="og:image" content="${SITE}og.png" />
     <meta name="twitter:card" content="summary_large_image" />`;
 
-const NOSCRIPT = `
-    <noscript>
-      <div style="max-width:640px;margin:48px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#e6ecf2">
-        ${homeNoscript('en')}
-      </div>
-    </noscript>`;
-
 function htmlPlugin(web: boolean, build: boolean): Plugin {
   return {
     name: 'calmtide-html',
@@ -63,7 +56,7 @@ function htmlPlugin(web: boolean, build: boolean): Plugin {
         // The strict policy is left out of the dev server, where hot reload needs inline scripts and a websocket.
         .replace('<!-- csp -->', build ? `<meta http-equiv="Content-Security-Policy" content="${csp(web)}" />` : '')
         .replace('<!-- head -->', web ? WEB_HEAD.trim() : '')
-        .replace('<!-- noscript -->', web ? NOSCRIPT.trim() : '')
+        .replace('<div id="root"></div>', web ? `<div id="root">${homeOpening('en')}</div>` : '<div id="root"></div>')
         .replace('<title>Calmtide</title>', web ? homeHead(SITE, 'en') : '<title>Calmtide</title>'),
   };
 }

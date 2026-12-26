@@ -1,6 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { LANGS, type Lang } from '../src/lib/i18n';
+import ar from '../src/i18n/pack.ar';
+import es from '../src/i18n/pack.es';
+import fr from '../src/i18n/pack.fr';
+import { LANGS, type Lang, type Pack } from '../src/lib/i18n';
+import { GUIDES } from './guide-list';
 
 /**
  * The home page of each language: English at /, the others at /<code>/. They all open the same app, but search engines
@@ -11,7 +15,7 @@ interface HomeText {
   title: string;
   /** at most 160 characters, or Bing reports it as too long */
   description: string;
-  /** shown under the description when JavaScript is switched off */
+  /** shown under the opening text when JavaScript is switched off */
   noscript: string;
 }
 
@@ -70,9 +74,32 @@ export function homeHead(site: string, code: Lang): string {
     })}</script>`;
 }
 
-export const homeNoscript = (code: Lang): string => `<h1>Calmtide</h1>
-        <p>${HOME_TEXT[code].description}</p>
-        <p>${HOME_TEXT[code].noscript}</p>`;
+const PACKS: Record<Lang, Pack | null> = { en: null, ar, es, fr };
+
+const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * The opening of the front page (src/views/About.tsx) as plain HTML, in the app's own words. Search engines that read
+ * the file without running it find the heading, the text and the guides here; the app replaces it as soon as it starts.
+ */
+export function homeOpening(code: Lang): string {
+  const pack = PACKS[code];
+  const t = (text: string): string => {
+    const words = pack ? pack.ui[text] : text;
+    if (!words) throw new Error(`Home page in "${code}": no translation for "${text}"`);
+    return esc(words);
+  };
+  // Guide addresses are relative to the page itself: /box-breathing/ from /, /ar/box-breathing/ from /ar/.
+  return `<div class="opening">
+      <h1>${t('Calm for an anxious mind, without a subscription.')}</h1>
+      <p class="lead">${t('Calmtide is a free tool for easing anxiety: slow left-right exercises drawn from EMDR practice, paced breathing and grounding. Open it and begin. Nobody asks for your email or your card.')}</p>
+      <noscript><p>${esc(HOME_TEXT[code].noscript)}</p></noscript>
+      <h2>${t('Guides')}</h2>
+      <ul class="about-guides">
+${(pack?.guides ?? GUIDES).map((g) => `        <li><a class="link" href="${g.slug}/">${esc(g.title)}</a> <span>${esc(g.blurb)}</span></li>`).join('\n')}
+      </ul>
+    </div>`;
+}
 
 /** Writes /<code>/index.html for every language but English, from the finished English page. */
 export function buildHomes(outDir: string, site: string): void {
@@ -86,7 +113,7 @@ export function buildHomes(outDir: string, site: string): void {
     };
     swap('<html lang="en"', `<html lang="${code}" dir="${rtl ? 'rtl' : 'ltr'}"`);
     swap(homeHead(site, 'en'), homeHead(site, code));
-    swap(homeNoscript('en'), homeNoscript(code));
+    swap(homeOpening('en'), homeOpening(code));
     // The page sits one folder deeper than the files it uses.
     html = html.replaceAll('="./', '="../');
     mkdirSync(path.join(outDir, code), { recursive: true });
