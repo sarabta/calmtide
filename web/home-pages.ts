@@ -9,6 +9,7 @@ import { LANGS, type Lang } from '../src/lib/i18n';
 
 interface HomeText {
   title: string;
+  /** at most 160 characters, or Bing reports it as too long */
   description: string;
   /** shown under the description when JavaScript is switched off */
   noscript: string;
@@ -18,25 +19,25 @@ export const HOME_TEXT: Record<Lang, HomeText> = {
   en: {
     title: 'Calmtide · Free calming exercises for anxiety',
     description:
-      'A free tool for easing anxiety, open to everyone: slow left-right exercises from EMDR practice, paced breathing and grounding. No subscription, no account, no adverts. Private and works offline.',
+      'A free tool for easing anxiety: slow left-right exercises from EMDR practice, paced breathing and grounding. No subscription, no account, no adverts.',
     noscript: 'Calmtide is free for everyone. It runs entirely in your browser and needs JavaScript switched on.',
   },
   ar: {
     title: 'Calmtide · تمارين مجانية لتهدئة القلق',
     description:
-      'أداة مجانية لتخفيف القلق، مفتوحة للجميع: تمارين بطيئة يمينًا ويسارًا مستمدة من ممارسة EMDR، وتنفّس منتظم وتأريض. بلا اشتراك، بلا حساب، بلا إعلانات. خاصة وتعمل بلا إنترنت.',
+      'أداة مجانية لتخفيف القلق: تمارين بطيئة يمينًا ويسارًا مستمدة من ممارسة EMDR، وتنفّس منتظم وتأريض. بلا اشتراك، بلا حساب، بلا إعلانات.',
     noscript: 'Calmtide مجاني للجميع. يعمل بالكامل داخل متصفحك ويحتاج إلى تفعيل JavaScript.',
   },
   es: {
     title: 'Calmtide · Ejercicios gratuitos para calmar la ansiedad',
     description:
-      'Herramienta gratuita para aliviar la ansiedad: ejercicios lentos de izquierda a derecha tomados de la práctica de EMDR, respiración guiada y anclaje al presente. Sin suscripción, sin cuenta, sin anuncios.',
+      'Herramienta gratuita para aliviar la ansiedad: ejercicios lentos de la práctica de EMDR, respiración guiada y anclaje al presente. Sin suscripción ni anuncios.',
     noscript: 'Calmtide es gratis para todos. Funciona por completo en tu navegador y necesita que JavaScript esté activado.',
   },
   fr: {
     title: "Calmtide · Exercices gratuits pour apaiser l'anxiété",
     description:
-      "Un outil gratuit pour apaiser l'anxiété : exercices gauche-droite lents issus de la pratique de l'EMDR, respiration guidée et ancrage dans le présent. Sans abonnement, sans compte, sans publicité.",
+      "Un outil gratuit pour apaiser l'anxiété : exercices lents issus de l'EMDR, respiration guidée et ancrage dans le présent. Sans abonnement ni publicité.",
     noscript: "Calmtide est gratuit pour tous. Il fonctionne entièrement dans votre navigateur et nécessite l'activation de JavaScript.",
   },
 };
